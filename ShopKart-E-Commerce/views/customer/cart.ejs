@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= typeof settings !== 'undefined' && settings.storeName ? settings.storeName : 'ShopKart' %> — My Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!-- Toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --navy-3:#1C3560;
+    --gold:#C99A3E; --gold-light:#E4BC6B; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+    --shadow-lg:0 24px 60px rgba(11,26,51,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .topbar{ background:var(--navy); color:#B9C4D6; font-size:12px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:36px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); flex-shrink:0; }
+  .logo span{ color:var(--coral); }
+  .search-bar{ flex:1; max-width:540px; display:flex; align-items:center; border:1.5px solid var(--line); border-radius:10px; padding:0 6px 0 16px; height:44px; background:var(--paper-2); }
+  .search-bar input{ border:none; outline:none; background:transparent; flex:1; font-size:14px; }
+  .search-bar button{ background:var(--navy); color:#fff; border:none; height:33px; padding:0 16px; border-radius:7px; font-weight:600; font-size:13px; cursor:pointer; }
+  .nav-actions{ display:flex; align-items:center; gap:28px; }
+  .nav-icon{ display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--text-soft); font-weight:600; cursor:pointer; position:relative;}
+  .nav-icon.current{ color:var(--navy); }
+  .nav-icon .badge{ position:absolute; top:-4px; right:-11px; background:var(--coral); color:#fff; font-size:9.5px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  /* progress steps */
+  .checkout-steps{ background:#fff; border-bottom:1px solid var(--line); padding:20px 0; }
+  .steps-row{ display:flex; align-items:center; justify-content:center; gap:0; max-width:560px; margin:0 auto; }
+  .step{ display:flex; align-items:center; gap:10px; }
+  .step-dot{ width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;}
+  .step.pending .step-dot{ background:var(--paper-2); color:var(--text-soft); }
+  .step b{ font-size:12.5px; color:var(--navy); }
+  .step.pending b{ color:var(--text-soft); }
+  .step-line{ width:70px; height:2px; background:var(--line); margin:0 10px; }
+
+  .page-head{ padding:28px 0 8px; }
+  .page-head h1{ font-size:26px; color:var(--navy); }
+  .page-head .sub{ font-size:13px; color:var(--text-soft); margin-top:4px;}
+
+  .cart-layout{ display:grid; grid-template-columns:1fr 380px; gap:28px; padding:24px 0 70px; }
+
+  .cart-panel{ background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .cart-item{ display:flex; gap:18px; padding:22px; border-bottom:1px solid var(--paper-2); align-items:center; }
+  .cart-item:last-child{ border-bottom:none; }
+  
+  .ci-img { width: 88px; height: 88px; border-radius: 12px; background-size: cover; background-position: center; border: 1px solid var(--line); flex-shrink: 0; display: flex; align-items: center; justify-content: center; background-color: #f1f0ec; }
+  
+  .ci-info{ flex:1; }
+  .ci-cat{ font-size:10.5px; color:var(--text-soft); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:5px;}
+  .ci-name{ font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:6px;}
+  .ci-variant{ font-size:11.5px; color:var(--text-soft); margin-bottom:10px; }
+  .ci-actions{ display:flex; gap:16px; font-size:12px; font-weight:700; }
+  .ci-actions a{ color:var(--text-soft); cursor:pointer; display:flex; align-items:center; gap:5px; text-decoration:none;}
+  .ci-actions a.danger:hover{ color:var(--coral); }
+  .ci-actions a:hover{ color:var(--navy); }
+
+  .ci-qty{ display:flex; align-items:center; border:1.5px solid var(--line); border-radius:9px; overflow:hidden; flex-shrink:0;}
+  .qty-btn{ width:32px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:var(--navy); background:var(--paper-2); border:none;}
+  .qty-val{ width:36px; text-align:center; font-weight:700; font-family:'IBM Plex Mono'; font-size:13px;}
+
+  .ci-price{ text-align:right; flex-shrink:0; width:100px; }
+  .ci-price .now{ font-family:'IBM Plex Mono'; font-weight:700; color:var(--navy); font-size:15px; display:block;}
+  .ci-price .old{ font-family:'IBM Plex Mono'; font-size:11.5px; color:#B4B0A5; text-decoration:line-through; }
+
+  .oos-item{ opacity:.6; }
+  .oos-tag{ font-size:11px; font-weight:700; color:var(--coral); background:#FCEEEC; padding:3px 9px; border-radius:20px; display:inline-block; margin-top:6px;}
+
+  /* coupon input row */
+  .coupon-row{ display:flex; gap:10px; padding:18px 22px; border-top:1px solid var(--paper-2); }
+  .coupon-row input{ flex:1; border:1.5px solid var(--line); border-radius:9px; padding:11px 14px; font-size:13px; outline:none; text-transform: uppercase; }
+  .coupon-row input:focus{ border-color:var(--navy); }
+  .btn-apply-coupon{ background:var(--navy); border:none; color:#fff; font-weight:700; font-size:12.5px; padding:0 20px; border-radius:9px; cursor:pointer;}
+  
+  .applied-coupon{ display:flex; justify-content:space-between; align-items:center; background:#E9F9F0; border:1px solid #C3EAD3; border-radius:9px; padding:12px 16px; margin:18px 22px 0;}
+  .applied-coupon b{ font-size:12.5px; color:var(--sage); font-family:'IBM Plex Mono';}
+  .applied-coupon span{ font-size:11.5px; color:var(--text-soft); }
+  .applied-coupon .remove{ font-size:12px; font-weight:700; color:var(--coral); text-decoration:none; cursor:pointer;}
+
+  /* summary sidebar */
+  .summary-panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; align-self:start; position:sticky; top:96px;}
+  .summary-panel h3{ font-size:16px; font-weight:700; margin-bottom:20px; }
+  .sum-row{ display:flex; justify-content:space-between; font-size:13.5px; color:var(--text-soft); padding:9px 0; }
+  .sum-row b{ color:var(--text); font-family:'IBM Plex Mono'; font-weight:600; }
+  .sum-row.discount b{ color:var(--sage); }
+  .sum-row.total{ border-top:1px solid var(--line); margin-top:10px; padding-top:16px; font-size:16px; font-weight:700; color:var(--navy);}
+  .sum-row.total b{ font-size:20px; color:var(--navy); }
+
+  .btn-checkout{ display:block; width:100%; text-align:center; background:var(--gold); color:var(--navy); border:none; padding:15px; border-radius:10px; font-weight:700; font-size:14.5px; cursor:pointer; margin:20px 0 14px; transition:.15s; text-decoration:none;}
+  .btn-checkout:hover{ background:var(--gold-light); }
+
+  .secure-note{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:11.5px; color:var(--text-soft); }
+
+  .delivery-est{ background:var(--paper-2); border-radius:10px; padding:14px 16px; margin-top:18px; font-size:12px; color:var(--text-soft); display:flex; gap:10px; align-items:flex-start;}
+  .delivery-est b{ color:var(--navy); display:block; margin-bottom:2px; }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+
+  @media(max-width:1000px){
+    .cart-layout{ grid-template-columns:1fr; }
+    .steps-row{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Free delivery on orders above ₹<%= typeof settings !== 'undefined' && settings.freeDeliveryLimit ? settings.freeDeliveryLimit : 499 %> · Track your order anytime</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo"><%= typeof settings !== 'undefined' && settings.storeName ? settings.storeName.split(' ')[0] : 'Shop' %><span><%= typeof settings !== 'undefined' && settings.storeName ? settings.storeName.split(' ').slice(1).join(' ') : 'Kart' %></span></a>
+      
+      <form action="/admin/products/shop" method="GET" class="search-bar">
+        <input type="text" name="search" placeholder="Search for products, brands and categories" value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="nav-actions">
+        <!-- Wishlist -->
+        <a href="/wishlist" class="nav-icon">
+          <span class="ic" style="font-size:18px;">♡</span>
+          <span>Wishlist</span>
+          <% if (locals.user && typeof wishlistCount !== 'undefined' && wishlistCount > 0) { %>
+            <span class="badge" id="wishlistBadge"><%= wishlistCount %></span>
+          <% } else { %>
+            <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+          <% } %>
+        </a>
+
+        <!-- User Account -->
+        <div class="nav-icon" style="position: relative;">
+          <% if (locals.user) { %>
+            <div class="user-dropdown-toggle" onclick="toggleUserDropdown(event)" style="display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center;">
+              <img src="<%= user.avatar || '/uploads/default-avatar.png' %>" alt="User" width="36" height="36" style="object-fit: cover; border-radius: 50%; border: 1px solid #ddd; margin-bottom: 2px;" />
+              <span style="font-size: 11px; font-weight: 600; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= user.name ? user.name.split(' ')[0] : 'Account' %></span>
+            </div>
+
+            <div id="userDropdownMenu" style="display: none; position: absolute; right: 0; top: 50px; background: #fff; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); border-radius: 8px; width: 140px; z-index: 1000; overflow: hidden;">
+              <a href="/account" style="display: block; padding: 10px 14px; color: #333; text-decoration: none; font-size: 13px; border-bottom: 1px solid #eee;">My Account</a>
+               <a href="/orders/my-orders" style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  ">📦 My Orders</a>
+              <a href="/wishlist"style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  " >♡ Wishlist</a>
+              <a href="/account/addresses"style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  " >📍 Addresses</a>
+              <a href="/logout" style="display: block; padding: 10px 14px; color: #e74c3c; text-decoration: none; font-size: 13px;">Logout</a>
+            </div>
+          <% } else { %>
+            <a href="/login" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; text-align: center;">
+              <span class="ic" style="font-size: 18px; margin-bottom: 2px">👤</span>
+              <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                <span style="color: var(--text-soft); font-weight: 700; font-size: 11px">Login</span>
+                <span style="color: var(--line); font-size: 11px">/</span>
+                <span style="color: var(--navy); font-weight: 700; font-size: 11px">Register</span>
+              </div>
+            </a>
+          <% } %>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="nav-icon current">
+          <span class="ic" style="font-size:18px;">🛒</span>
+          <span>Cart</span>
+          <% if (locals.user && typeof cartCount !== 'undefined' && cartCount > 0) { %>
+            <span class="badge"><%= cartCount %></span>
+          <% } %>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="checkout-steps">
+  <div class="steps-row">
+    <div class="step"><div class="step-dot">1</div><b>Cart</b></div>
+    <div class="step-line"></div>
+    <div class="step pending"><div class="step-dot">2</div><b>Address</b></div>
+    <div class="step-line"></div>
+    <div class="step pending"><div class="step-dot">3</div><b>Payment</b></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="page-head">
+    <h1>My Cart</h1>
+    <div class="sub"><%= cart && cart.items ? cart.items.length : 0 %> items in your cart</div>
+  </div>
+
+  <% if (!cart || !cart.items || cart.items.length === 0) { %>
+    <div class="cart-panel" style="margin-top: 20px; padding: 40px; text-align: center;">
+      <h3>Your cart is empty!</h3>
+      <p style="color:var(--text-soft); margin: 10px 0 20px;">Looks like you haven't added anything to your cart yet.</p>
+      <a href="/admin/products/shop" style="background:var(--navy); color:#fff; padding:10px 20px; border-radius:8px; font-weight:600;">Start Shopping</a>
+    </div>
+  <% } else { %>
+    <div class="cart-layout">
+      <div>
+        <div class="cart-panel">
+
+          <% cart.items.forEach(item => { %>
+            <% const prod = item.product || item.productId || {}; %>
+            <div class="cart-item <%= prod.stock === 0 ? 'oos-item' : '' %>">
+              
+              <% if (prod.images && prod.images.length > 0) { %>
+                <div class="ci-img" style="background-image: url('<%= prod.images[0] %>');"></div>
+              <% } else { %>
+                <div class="ci-img"><span class="glyph">🛍️</span></div>
+              <% } %>
+
+              <div class="ci-info">
+                <div class="ci-cat"><%= prod.category || 'General' %></div>
+                <div class="ci-name"><%= prod.name || 'Product Name' %></div>
+                <div class="ci-variant">
+                  <% if (item.size) { %>Size: <%= item.size %> <% } %>
+                  <% if (item.color) { %>· Color: <%= item.color %> <% } %>
+                </div>
+                <div class="ci-actions">
+                  <!-- Save for Later with class for AJAX handling -->
+                  <a href="/cart/save-for-later/<%= item._id %>" class="save-later-btn" data-id="<%= item._id %>">♡ Save for Later</a>
+                  <a href="/cart/remove/<%= prod._id || item._id %>" class="danger">🗑 Remove</a>
+                </div>
+              </div>
+
+              <% if (prod.stock !== 0) { %>
+                <div class="ci-qty">
+                  <button type="button" class="qty-btn" onclick="updateQuantity('<%= prod._id %>', <%= item.quantity - 1 %>)">−</button>
+                  <div class="qty-val"><%= item.quantity %></div>
+                  <button type="button" class="qty-btn" onclick="updateQuantity('<%= prod._id %>', <%= item.quantity + 1 %>)">+</button>
+                </div>
+                <div class="ci-price">
+                  <span class="now">₹<%= (item.price * item.quantity).toLocaleString('en-IN') %></span>
+                  <% if (item.oldPrice) { %>
+                    <span class="old">₹<%= (item.oldPrice * item.quantity).toLocaleString('en-IN') %></span>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <div class="ci-price">
+                  <span class="oos-tag">Out of Stock</span>
+                </div>
+              <% } %>
+            </div>
+          <% }) %>
+
+          <!-- Applied Coupon Banner -->
+          <% if (cart.appliedCoupon) { %>
+            <div class="applied-coupon">
+              <div><b><%= cart.appliedCoupon.code %> Applied</b><span> — You saved ₹<%= cart.appliedCoupon.discountAmount %></span></div>
+              <a href="/cart/coupon/remove" class="remove">Remove</a>
+            </div>
+          <% } %>
+
+          <!-- Apply Coupon Section -->
+          <div class="coupon-row">
+            <input type="text" id="couponInputCode" placeholder="Have a coupon code? (e.g. SAVE50)" />
+            <button type="button" id="applyCouponBtn" class="btn-apply-coupon">Apply</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Order Summary Panel -->
+      <div class="summary-panel">
+        <h3>Order Summary</h3>
+        <div class="sum-row">
+          <span>Subtotal (<%= cart.items.length %> items)</span>
+          <b>₹<%= typeof subtotal !== 'undefined' ? subtotal.toLocaleString('en-IN') : '0' %></b>
+        </div>
+        
+        <% if (cart.appliedCoupon && cart.appliedCoupon.discountAmount) { %>
+          <div class="sum-row discount">
+            <span>Coupon Discount (<%= cart.appliedCoupon.code %>)</span>
+            <b>-₹<%= cart.appliedCoupon.discountAmount.toLocaleString('en-IN') %></b>
+          </div>
+        <% } %>
+
+        <div class="sum-row">
+          <span>Delivery Charge</span>
+          <% const freeLimit = typeof settings !== 'undefined' && settings.freeDeliveryLimit ? settings.freeDeliveryLimit : 499; %>
+          <% const deliveryFee = typeof settings !== 'undefined' && settings.deliveryCharge ? settings.deliveryCharge : 50; %>
+          <% if (typeof subtotal !== 'undefined' && subtotal >= freeLimit) { %>
+            <b style="color:var(--sage);">FREE</b>
+          <% } else { %>
+            <b>₹<%= deliveryFee %></b>
+          <% } %>
+        </div>
+
+        <div class="sum-row">
+  <span>
+    Tax 
+    <% if (settings && settings.taxCalculationMethod && settings.taxCalculationMethod.toLowerCase().includes('exclusive')) { %>
+      (Exclusive)
+    <% } else { %>
+      (Included)
+    <% } %>
+  </span>
+  <b>₹<%= typeof taxAmount !== 'undefined' ? taxAmount.toLocaleString('en-IN') : '0' %></b>
+</div>
+        
+        <div class="sum-row total">
+          <span>Total</span>
+          <b>₹<%= typeof grandTotal !== 'undefined' ? grandTotal.toLocaleString('en-IN') : '0' %></b>
+        </div>
+
+        <a href="/cart/checkout" class="btn-checkout">Proceed to Checkout →</a>
+        <div class="secure-note">🔒 Safe and secure checkout</div>
+
+        <div class="delivery-est">
+          <span>🚚</span>
+          <div>
+            <b>Estimated Delivery</b>
+            Get it in <%= settings && settings.defaultDeliveryDays ? settings.defaultDeliveryDays : 3 %> days if you order soon
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<footer><div class="wrap">© 2026 <%= typeof settings !== 'undefined' && settings.storeName ? settings.storeName : 'ShopKart' %>. All rights reserved.</div></footer>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script>
+  // User Profile Dropdown Toggle
+  function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) {
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+
+  window.addEventListener('click', () => {
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
+  });
+
+  function showToast(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      backgroundColor: type === 'success' ? "#3E8E6F" : "#E85D4E",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+  function updateQuantity(productId, quantity) {
+    fetch('/cart/update', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId, quantity })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showToast("Cart updated successfully", "success");
+        setTimeout(() => location.reload(), 500);
+      } else {
+        showToast(data.message || "Failed to update quantity", "error");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      showToast("Something went wrong!", "error");
+    });
+  }
+
+  // Save for Later AJAX Handler (Updates Wishlist Count instantly)
+  document.querySelectorAll('.save-later-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const url = this.getAttribute('href');
+
+      fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast(data.message || "Item moved to wishlist", "success");
+          
+          // রিয়েল-টাইমে উইশলিস্ট ব্যাজ আপডেট করা
+          const badge = document.getElementById('wishlistBadge');
+          if (badge && typeof data.wishlistCount !== 'undefined') {
+            badge.innerText = data.wishlistCount;
+            badge.style.display = data.wishlistCount > 0 ? 'flex' : 'none';
+          }
+
+          // অল্প সময় পর পেজ রিলোড করা যাতে কার্ট লিস্ট থেকেও আইটেমটি সরে যায়
+          setTimeout(() => {
+            location.reload();
+          }, 600);
+        } else {
+          showToast(data.message || "Failed to save item", "error");
+        }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        // ফেইল করলে ডিরেক্ট লিংকে রিডাইরেক্ট করবে
+        window.location.href = url;
+      });
+    });
+  });
+
+  // Apply Coupon Script
+  const applyBtn = document.getElementById('applyCouponBtn');
+  if (applyBtn) {
+    applyBtn.addEventListener('click', function() {
+      const couponCodeInput = document.getElementById('couponInputCode');
+      const couponCode = couponCodeInput ? couponCodeInput.value.trim() : '';
+      
+      if (!couponCode) {
+        showToast("Please enter a coupon code", "error");
+        return;
+      }
+      
+      fetch('/cart/coupon/apply', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ couponCode: couponCode })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast(data.message || "Coupon applied successfully", "success");
+          setTimeout(() => {
+            location.reload();
+          }, 800);
+        } else {
+          showToast(data.message || "Failed to apply coupon", "error");
+        }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        showToast("Something went wrong!", "error");
+      });
+    });
+  }
+</script>
+</body>
+</html>

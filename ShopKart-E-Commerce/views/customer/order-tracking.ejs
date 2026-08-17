@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order — ShopKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#1B1130; --violet:#6E3AC9; --teal-pop:#17B394; --paper:#FAF9FC;
+      --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF;
+    }
+    body { font-family: 'Manrope', sans-serif; background: var(--paper); color: var(--text); margin: 0; padding: 0; }
+    header { background: #fff; border-bottom: 1px solid var(--line); padding: 15px 30px; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; max-width: 800px; margin: 0 auto; }
+    .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+    .logo span { color: #FF4B72; }
+    .wrap { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .track-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+    .track-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .track-header h2 { font-family: 'Space Grotesk'; font-size: 22px; margin: 0; }
+    .track-header span { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--violet); font-weight: 600; background: #EFE7FB; padding: 4px 10px; border-radius: 6px; }
+    
+    /* Tracking Timeline Steps Style */
+    .tracking-steps { margin-top: 30px; position: relative; padding-left: 20px; border-left: 2px solid var(--line); }
+    .t-step { position: relative; margin-bottom: 30px; padding-left: 20px; }
+    .t-step:last-child { margin-bottom: 0; }
+    .t-dot { position: absolute; left: -31px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--line); color: var(--text-soft); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 3px solid #fff; }
+    
+    /* States */
+    .t-step.completed .t-dot { background: var(--teal-pop); color: #fff; }
+    .t-step.completed b { color: var(--text); }
+    .t-step.active .t-dot { background: var(--violet); color: #fff; box-shadow: 0 0 0 4px #EFE7FB; }
+    .t-step.active b { color: var(--violet); }
+    
+    .t-info b { display: block; font-size: 15px; margin-bottom: 4px; color: var(--text-soft); }
+    .t-info span { font-size: 13px; color: var(--text-soft); }
+
+    .back-btn { display: inline-block; margin-top: 30px; background: var(--violet); color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back-btn:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-flex">
+    <a class="logo" href="/">Shop<span>Kart</span></a>
+    <a href="/orders/confirmation/<%= order._id %>" style="font-size:13px; font-weight:600; color:var(--text-soft); text-decoration:none;">← Back to Order Summary</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="track-card">
+    <div class="track-header">
+      <h2>Live Order Tracking</h2>
+      <span>ID: #<%= order.orderId || order._id %></span>
+    </div>
+
+    <% 
+      // বর্তমান স্ট্যাটাস সেট করা (currentStatus দিয়ে চেক করা হচ্ছে)
+      const status = order.currentStatus || 'Ready to Dispatch';
+    %>
+
+    <p style="margin-bottom: 25px; font-size: 14px; color: var(--text-soft);">
+      Current Status: <b style="color: var(--violet); text-transform: uppercase;"><%= status %></b>
+    </p>
+
+    <div class="tracking-steps">
+      <!-- Step 1: Placed / Ready to Dispatch -->
+      <div class="t-step <%= ['Ready to Dispatch', 'In Transit', 'Delivered'].includes(status) ? 'completed' : 'active' %>">
+        <div class="t-dot">✓</div>
+        <div class="t-info">
+          <b>Order Placed & Verified</b>
+          <span>Your order has been successfully received and ready in inventory.</span>
+        </div>
+      </div>
+
+      <!-- Step 2: In Transit / Shipped -->
+      <div class="t-step <%= ['In Transit', 'Delivered'].includes(status) ? 'completed' : (status === 'Ready to Dispatch' ? 'active' : '') %>">
+        <div class="t-dot">2</div>
+        <div class="t-info">
+          <b>Out for Delivery (In Transit)</b>
+          <span>Your package is on the way with our delivery partner (<%= order.assignedStaff ? order.assignedStaff.name : 'Assigned Staff' %>).</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Delivered -->
+      <div class="t-step <%= status === 'Delivered' ? 'completed' : (status === 'In Transit' ? 'active' : '') %>">
+        <div class="t-dot">3</div>
+        <div class="t-info">
+          <b>Delivered</b>
+          <span>Package successfully handed over to you.</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="/" class="back-btn">Continue Shopping</a>
+  </div>
+</div>
+
+</body>
+</html>

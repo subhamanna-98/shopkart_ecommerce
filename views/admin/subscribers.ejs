@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopKart Admin — Newsletter Subscribers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1b1130;
+        --ink-2: #2a1b47;
+        --violet: #6e3ac9;
+        --violet-soft: #8b5fe0;
+        --marigold: #ffb238;
+        --marigold-deep: #e89a1c;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+        --sidebar-w: 256px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: var(--sidebar-w) 1fr;
+        min-height: 100vh;
+      }
+
+      /* ---- sidebar ---- */
+      .sidebar {
+        background: var(--ink);
+        color: #bba9de;
+        padding: 26px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .logo {
+        font-family: "Space Grotesk";
+        font-weight: 700;
+        font-size: 21px;
+        color: #fff;
+        padding: 0 10px 28px;
+        display: block;
+      }
+      .logo span {
+        color: var(--rose);
+      }
+      .role-chip {
+        margin: 0 10px 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9px;
+        padding: 11px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .role-chip .av {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--marigold);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .role-chip b {
+        font-size: 12.5px;
+        color: #fff;
+        display: block;
+      }
+      .role-chip span {
+        font-size: 10.5px;
+        color: #9585b8;
+      }
+      .nav-group {
+        margin-bottom: 22px;
+      }
+      .nav-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5f5286;
+        padding: 0 10px;
+        margin-bottom: 9px;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        cursor: pointer;
+        color: #bba9de;
+      }
+      .nav-item .ic {
+        width: 18px;
+        text-align: center;
+        opacity: 0.9;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--violet);
+        color: #fff;
+      }
+      .nav-item .count {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+      .nav-item .count.new {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      /* ---- main ---- */
+      .main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .topbar {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .topbar h1 {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .topbar .sub {
+        font-size: 12px;
+        color: var(--text-soft);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      /* ---- panel & table ---- */
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .panel-head h3 {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-soft);
+        font-weight: 700;
+        padding: 0 14px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 15px 14px;
+        border-bottom: 1px solid var(--paper-2);
+        font-size: 13px;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .email-text {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        color: var(--violet);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !== '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ? user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"><span class="ic">▦</span> Dashboard</a>
+          <a href="/admin/reports" class="nav-item"><span class="ic">📊</span> Reports & Analytics</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item">
+            <span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts   %></span>
+          </a>
+          <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+          <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+          <a href="/admin/inventory" class="nav-item">
+            <span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount  %></span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrdersCount   %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item"><span class="ic">👥</span> Customers</a>
+          <a href="/admin/coupons" class="nav-item"><span class="ic">🎟</span> Coupons</a>
+          <a href="/admin/offers" class="nav-item"><span class="ic">🔥</span> Offers</a>
+          <a href="/reviews/admin/reviews" class="nav-item"><span class="ic">⭐</span> Reviews</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"><span class="ic">🖼</span> Banners & CMS</a>
+          
+          <!-- Subscribers Menu Active -->
+          <a href="/admin/subscribers" class="nav-item active">
+            <span class="ic">📬</span> Subscribers
+            <% if (typeof totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+              <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages 
+            <% if (typeof unreadCount !== 'undefined' && unreadCount > 0) { %>
+              <span class="count new"><%= unreadCount %></span>
+            <% } %>
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"><span class="ic">🚚</span> Delivery Staff</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"><span class="ic">⚙</span> Settings</a>
+          <a href="/logout" class="nav-item"><span class="ic">↩</span> Logout</a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1>Newsletter Subscribers</h1>
+            <div class="sub">Manage users who subscribed for early access & deals</div>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>All Subscribers (<%= subscribers.length %>)</h3>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Email Address</th>
+                    <th>Subscribed Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (subscribers && subscribers.length > 0) { %>
+                    <% subscribers.forEach((sub, index) => { %>
+                      <tr>
+                        <td><%= index + 1 %></td>
+                        <td class="email-text"><%= sub.email %></td>
+                        <td><%= new Date(sub.createdAt).toLocaleString() %></td>
+                      </tr>
+                    <% }) %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="3" style="text-align: center; color: var(--text-soft); padding: 30px;">
+                        No subscribers found yet.
+                      </td>
+                    </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

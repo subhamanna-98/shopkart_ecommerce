@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Returns & Exchanges - ShopKart</title>
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <style>
+    :root {
+      --primary: #3E8E6F;
+      --primary-dark: #2F6D54;
+      --accent: #E85D4E;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #333333;
+      --text-soft: #666666;
+      --border-color: #E2E8F0;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; }
+
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-main); text-decoration: none; }
+    .logo span { color: var(--primary); }
+
+    .wrap {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* Return Card Style */
+    .return-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .return-card:hover {
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+
+    .card-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .order-id {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .status-badge.completed {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .card-body-content {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .product-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .reason-text {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .btn-view {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-view:hover {
+      background: var(--primary-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+    }
+
+    .empty-state h3 { font-size: 18px; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-soft); font-size: 14px; margin-bottom: 20px; }
+    
+    .btn-shop {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-flex">
+    <a class="logo" href="/">Shop<span>Kart</span></a>
+    <a href="/" style="font-size:13px; font-weight:600; color:var(--text-soft); text-decoration:none;">← Back to Home</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page-title">My Returns & Exchanges</h1>
+  <p class="page-sub">Track the status of your requested returns and item exchanges.</p>
+
+  <% if (returnOrders && returnOrders.length > 0) { %>
+    <% returnOrders.forEach(order => { %>
+      <div class="return-card">
+        
+        <div class="card-header-top">
+          <span class="order-id">Order ID: #<%= order.orderId || order._id %></span>
+          <span class="status-badge <%= order.currentStatus === 'Delivered' ? 'completed' : '' %>">
+            <%= order.currentStatus %>
+          </span>
+        </div>
+
+        <div class="card-body-content">
+          <% if (order.items && order.items.length > 0 && order.items[0].productImage) { %>
+            <img src="<%= order.items[0].productImage %>" alt="Product" class="product-img">
+          <% } else { %>
+            <img src="/images/placeholder.png" alt="Product" class="product-img">
+          <% } %>
+
+          <div class="product-info">
+            <div class="product-name">
+              <%= order.items && order.items.length > 0 ? order.items[0].productName : 'Multiple Items' %>
+            </div>
+            <div class="reason-text">
+              <strong>Details:</strong> <%= order.returnReason || 'No specific reason provided' %>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <span>Requested on: <%= new Date(order.updatedAt).toLocaleDateString() %></span>
+          <a href="/orders/confirmation/<%= order._id %>" class="btn-view">View Order</a>
+        </div>
+
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No Return/Exchange Requests</h3>
+      <p>You haven't requested any returns or exchanges yet.</p>
+      <a href="/" class="btn-shop">Continue Shopping</a>
+    </div>
+  <% } %>
+
+</div>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</body>
+</html>

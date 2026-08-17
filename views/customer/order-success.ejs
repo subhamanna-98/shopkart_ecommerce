@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Order Confirmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --navy-3:#1C3560;
+    --gold:#C99A3E; --gold-light:#E4BC6B; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  .swatch{ position:relative; height:100%; width:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .swatch .glyph{ font-size:26px; opacity:.85; }
+  .sw-1{ background:linear-gradient(150deg,#E4EEE7 0%,#B9D3C1 100%); }
+  .sw-3{ background:linear-gradient(150deg,#EAECF3 0%,#C3CBE6 100%); }
+  .sw-4{ background:linear-gradient(150deg,#F6E4DE 0%,#EBB6A5 100%); }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+
+  .nav-user-profile { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: var(--navy); }
+  .nav-user-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--paper-2); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  .checkout-steps{ background:#fff; border-bottom:1px solid var(--line); padding:20px 0; }
+  .steps-row{ display:flex; align-items:center; justify-content:center; max-width:560px; margin:0 auto; }
+  .step{ display:flex; align-items:center; gap:10px; }
+  .step-dot{ width:30px; height:30px; border-radius:50%; background:var(--sage); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;}
+  .step b{ font-size:12.5px; color:var(--navy); }
+  .step-line{ width:70px; height:2px; background:var(--sage); margin:0 10px; }
+
+  .success-section{ padding:56px 0 40px; text-align:center; }
+  .success-icon{ width:88px; height:88px; border-radius:50%; background:linear-gradient(135deg, var(--sage), #2E7A5A); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; box-shadow:0 16px 32px rgba(62,142,111,0.28); position:relative;}
+  .success-icon::before{ content:''; position:absolute; inset:-8px; border:2px solid var(--sage); border-radius:50%; opacity:.3;}
+  .success-icon svg{ width:40px; height:40px; }
+  .success-section h1{ font-size:30px; color:var(--navy); margin-bottom:10px; }
+  .success-section p{ font-size:14.5px; color:var(--text-soft); max-width:440px; margin:0 auto; }
+  .order-id-chip{ display:inline-flex; align-items:center; gap:10px; background:var(--paper-2); border-radius:30px; padding:10px 20px; margin-top:22px; }
+  .order-id-chip span{ font-size:12.5px; color:var(--text-soft); }
+  .order-id-chip b{ font-family:'IBM Plex Mono'; font-size:14px; color:var(--navy); }
+  .copy-link{ font-size:11.5px; font-weight:700; color:var(--navy); cursor:pointer; margin-left:6px; }
+
+  .content-layout{ display:grid; grid-template-columns:1fr 380px; gap:28px; padding:20px 0 70px; }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .panel-head h3{ font-size:15.5px; font-weight:700; color:var(--navy); }
+
+  .est-timeline{ display:flex; justify-content:space-between; position:relative; padding:10px 0 4px;}
+  .est-timeline::before{ content:''; position:absolute; top:14px; left:5%; right:5%; height:2px; background:var(--paper-2); }
+  .est-fill{ position:absolute; top:14px; left:5%; height:2px; background:var(--sage); width:22%; z-index:1;}
+  .et-step{ position:relative; z-index:2; text-align:center; flex:1; }
+  .et-dot{ width:30px; height:30px; border-radius:50%; background:var(--sage); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:13px;}
+  .et-step.pending .et-dot{ background:var(--paper-2); color:var(--text-soft); }
+  .et-step b{ font-size:11.5px; display:block; }
+  .et-step span{ font-size:10px; color:var(--text-soft); }
+
+  .delivery-window{ background:#E9F9F0; border:1px solid #C3EAD3; border-radius:12px; padding:14px 18px; margin-top:20px; display:flex; align-items:center; gap:12px;}
+  .delivery-window .ic{ font-size:20px; }
+  .delivery-window b{ font-size:13.5px; color:var(--navy); display:block; }
+  .delivery-window span{ font-size:12px; color:var(--text-soft); }
+
+  .review-item{ display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--paper-2); }
+  .review-item:last-child{ border-bottom:none; }
+  .ri-img{ width:52px; height:52px; border-radius:9px; flex-shrink:0;}
+  .ri-info{ flex:1; }
+  .ri-info b{ font-size:13px; display:block; color:var(--navy);}
+  .ri-info span{ font-size:11.5px; color:var(--text-soft); }
+  .ri-price{ font-family:'IBM Plex Mono'; font-weight:700; font-size:13px; color:var(--navy); }
+
+  .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .info-item span{ font-size:11px; color:var(--text-soft); font-weight:700; text-transform:uppercase; letter-spacing:.04em; display:block; margin-bottom:6px;}
+  .info-item p{ font-size:13px; color:var(--text); line-height:1.6; }
+  .info-item b.mono{ font-size:13px; color:var(--navy); }
+
+  .action-row{ display:flex; gap:12px; margin-top:20px; }
+  .btn-outline{ flex:1; background:#fff; border:1.5px solid var(--line); color:var(--navy); font-weight:700; font-size:13.5px; padding:13px; border-radius:10px; cursor:pointer; text-align:center; transition:.15s;}
+  .btn-outline:hover{ border-color:var(--navy); }
+  .btn-primary{ flex:1; background:var(--navy); color:#fff; border:none; font-weight:700; font-size:13.5px; padding:13px; border-radius:10px; cursor:pointer; text-align:center;}
+  .btn-primary:hover{ background:#000; }
+
+  .summary-panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; align-self:start; position:sticky; top:96px;}
+  .summary-panel h3{ font-size:16px; font-weight:700; margin-bottom:18px; }
+  .sum-row{ display:flex; justify-content:space-between; font-size:13.5px; color:var(--text-soft); padding:8px 0; }
+  .sum-row b{ color:var(--text); font-family:'IBM Plex Mono'; font-weight:600; }
+  .sum-row.discount b{ color:var(--sage); }
+  .sum-row.total{ border-top:1px solid var(--line); margin-top:10px; padding-top:16px; font-weight:700; color:var(--navy);}
+  .sum-row.total b{ font-size:20px; color:var(--navy); }
+  .payment-status{ display:flex; align-items:center; gap:8px; background:#E9F9F0; border-radius:9px; padding:12px 14px; margin-top:18px; font-size:12.5px; font-weight:700; color:var(--sage);}
+
+  .continue-shop{ display:block; text-align:center; margin-top:20px; font-size:13px; font-weight:700; color:var(--navy); }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+
+  @media(max-width:1000px){ .content-layout{ grid-template-columns:1fr; } .info-grid{ grid-template-columns:1fr;} .action-row{ flex-direction:column;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="/">Shop<span>Kart</span></a>
+      <div class="nav-actions">
+        <div class="nav-icon" style="position: relative;">
+          <% if (locals.user) { %>
+            <div class="user-dropdown-toggle" onclick="toggleUserDropdown(event)" style="display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center;">
+              <img src="<%= user.avatar || '/uploads/default-avatar.png' %>" alt="User" width="36" height="36" style="object-fit: cover; border-radius: 50%; border: 1px solid #ddd; margin-bottom: 2px;" />
+              <span style="font-size: 11px; font-weight: 600; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= user.name ? user.name.split(' ')[0] : 'Account' %></span>
+            </div>
+
+            <div id="userDropdownMenu" style="display: none; position: absolute; right: 0; top: 50px; background: #fff; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); border-radius: 8px; width: 140px; z-index: 1000; overflow: hidden;">
+              <a href="/account" style="display: block; padding: 10px 14px; color: #333; text-decoration: none; font-size: 13px; border-bottom: 1px solid #eee;">My Account</a>
+              <a href="/logout" style="display: block; padding: 10px 14px; color: #e74c3c; text-decoration: none; font-size: 13px;">Logout</a>
+            </div>
+          <% } else { %>
+            <a href="/login" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; text-align: center;">
+              <span class="ic" style="font-size: 18px; margin-bottom: 2px">👤</span>
+              <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                <span style="color: var(--text-soft); font-weight: 700; font-size: 11px">Login</span>
+                <span style="color: var(--line); font-size: 11px">/</span>
+                <span style="color: var(--navy); font-weight: 700; font-size: 11px">Register</span>
+              </div>
+            </a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="checkout-steps">
+  <div class="steps-row">
+    <div class="step"><div class="step-dot">✓</div><b>Cart</b></div>
+    <div class="step-line"></div>
+    <div class="step"><div class="step-dot">✓</div><b>Address & Payment</b></div>
+    <div class="step-line"></div>
+    <div class="step"><div class="step-dot">✓</div><b>Confirmation</b></div>
+  </div>
+</div>
+
+<section class="success-section">
+  <div class="wrap">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>Order Placed Successfully!</h1>
+    <p>Thank you, <%= order.deliveryAddress && order.deliveryAddress.fullName ? order.deliveryAddress.fullName : (order.customer ? order.customer.name : 'Valued Customer') %> — your order has been confirmed.</p>
+    <div class="order-id-chip">
+      <span>Order ID</span>
+      <b>#<%= order.orderId || order._id %></b>
+      <span class="copy-link" onclick="navigator.clipboard.writeText('<%= order.orderId || order._id %>'); alert('Order ID Copied!');">Copy</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="content-layout">
+    <div>
+
+      <!-- ডেলিভারি প্রোগ্রেস ও ডেট -->
+      <div class="panel">
+        <div class="panel-head"><h3>Delivery Progress</h3></div>
+        <div class="est-timeline">
+          <div class="est-fill"></div>
+          <div class="et-step"><div class="et-dot">✓</div><b>Order Placed</b><span>Just now</span></div>
+          <div class="et-step pending"><div class="et-dot">2</div><b>Confirmed</b><span>Pending</span></div>
+          <div class="et-step pending"><div class="et-dot">3</div><b>Shipped</b><span>Pending</span></div>
+          <div class="et-step pending"><div class="et-dot">4</div><b>Delivered</b><span>Pending</span></div>
+        </div>
+        <div class="delivery-window">
+          <span class="ic">🚚</span>
+          <div>
+            <b>Estimated Delivery: <%= order.estimatedDelivery || 'Within 4-5 Business Days' %></b>
+            <span>You'll get tracking updates via SMS and email</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- অর্ডার আইটেম লিস্ট -->
+      <!-- অর্ডার আইটেম লিস্ট -->
+      <div class="panel">
+        <div class="panel-head"><h3>Order Items (<%= order.items ? order.items.length : 0 %>)</h3></div>
+        <% if (order.items && order.items.length > 0) { %>
+          <% order.items.forEach((item, index) => { %>
+            <div class="review-item" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <!-- 👈 এখানে প্রোডাক্টের আসল ছবি শো করবে -->
+              <% if (item.productImage) { %>
+                <img src="<%= item.productImage %>" alt="Product" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;">
+              <% } else { %>
+                <div class="ri-img swatch sw-<%= (index % 3) + 1 %>"><span class="glyph">📦</span></div>
+              <% } %>
+              
+              <div class="ri-info" style="flex: 1;">
+                <b><%= item.productName || 'Product Item' %></b>
+                <span>Qty: <%= item.quantity %> <%= item.size ? '• Size: ' + item.size : '' %></span>
+              </div>
+              <div class="ri-price">₹<%= (item.price || 0) * item.quantity %></div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <!-- অর্ডার ডিটেইলস (শিপিং অ্যাড্রেস ও পেমেন্ট মেথড) -->
+      <div class="panel">
+        <div class="panel-head"><h3>Order Details</h3></div>
+        <div class="info-grid">
+          <div class="info-item">
+  <span>Shipping Address</span>
+  <% if (order.deliveryAddress) { %>
+    <p>
+      <%= order.deliveryAddress.fullName || order.deliveryAddress.name || 'N/A' %><br>
+      <%= order.deliveryAddress.street || order.deliveryAddress.address || order.deliveryAddress.addressLine1 || 'N/A' %><br>
+      <%= order.deliveryAddress.city || order.deliveryAddress.town || 'N/A' %>, <%= order.deliveryAddress.state || 'N/A' %> — <%= order.deliveryAddress.zipCode || order.deliveryAddress.pincode || order.deliveryAddress.zip || 'N/A' %><br>
+      Phone: <%= order.deliveryAddress.phone || order.deliveryAddress.mobile || 'N/A' %>
+    </p>
+  <% } else { %>
+    <p>Address information not available</p>
+  <% } %>
+</div>
+          <div class="info-item">
+            <span>Payment Method</span>
+            <p><%= order.paymentMethod || 'Online Secured Payment' %><br>Paid & Verified Successfully</p>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="/orders/invoice/<%= order._id %>" class="btn-outline">📄 Download Invoice</a>
+          <a href="/orders/track/<%= order._id %>" class="btn-primary">Track Order</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- পেমেন্ট সামারি প্যানেল -->
+    <div class="summary-panel">
+      <h3>Payment Summary</h3>
+      <div class="sum-row">
+        <span>Subtotal (<%= order.items ? order.items.length : 0 %> items)</span>
+        <b>₹<%= order.subtotal || order.totalAmount %></b>
+      </div>
+      
+      <% if (order.discount && order.discount > 0) { %>
+        <div class="sum-row discount">
+          <span>Discount</span>
+          <b>-₹<%= order.discount %></b>
+        </div>
+      <% } %>
+
+      <div class="sum-row">
+        <span>Delivery Charge</span>
+        <b style="color:var(--sage);">
+          <%= (order.deliveryCharge === 0 || order.deliveryCharge === '0' || !order.deliveryCharge) ? 'FREE' : '₹' + order.deliveryCharge %>
+        </b>
+      </div>
+
+      <% if (order.tax && order.tax > 0) { %>
+        <div class="sum-row">
+          <span>Tax</span>
+          <b>₹<%= order.tax %></b>
+        </div>
+      <% } %>
+
+      <div class="sum-row total">
+        <span>Total Paid</span>
+        <b>₹<%= order.totalAmount %></b>
+      </div>
+
+      <div class="payment-status">✓ Payment Successful</div>
+
+      <a class="continue-shop" href="/shop">Continue Shopping →</a>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+<script>
+    // User Profile Dropdown Toggle
+  function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  window.addEventListener('click', () => {
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 🟢 Toastify CSS CDN -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-main: #f8fafc;
+    --paper: #ffffff;
+    --paper-2: #f1f5f9;
+    --border: #e2e8f0;
+    --line: #e2e8f0;
+    --ink: #0f172a;
+    --text: #0f172a;
+    --text-soft: #64748b;
+    --text-light: #666666;
+    --success-bg: #d1fae5;
+    --success-color: #065f46;
+    --danger-bg: #fee2e2;
+    --danger-color: #991b1b;
+    --rose: #f43f5e;
+    --marigold: #fbbf24;
+    --violet: #4f46e5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  a { text-decoration: none; color: inherit; }
+
+  .sidebar {
+    background: var(--ink);
+    color: #bba9de;
+    padding: 26px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .logo {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: #fff;
+    padding: 0 10px 28px;
+    display: block;
+  }
+
+  .logo span { color: var(--rose); }
+
+  .role-chip {
+    margin: 0 10px 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .role-chip .av {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--marigold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+  .role-chip span { font-size: 10.5px; color: #9585b8; }
+
+  .nav-group { margin-bottom: 22px; }
+  .nav-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5f5286;
+    padding: 0 10px;
+    margin-bottom: 9px;
+    font-weight: 700;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    cursor: pointer;
+    color: #bba9de;
+  }
+
+  .nav-item .ic { width: 18px; text-align: center; opacity: 0.9; flex-shrink: 0; }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+  .nav-item.active { background: var(--violet); color: #fff; }
+  .nav-item .count {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .nav-item .count.new { background: var(--rose); color: #fff; }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .topbar h1 { font-size: 24px; margin: 0; }
+  .topbar .sub { font-size: 13px; color: var(--text-soft); margin-top: 4px; }
+
+  .btn-save-top, .btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-save-top:hover, .btn-primary:hover { background-color: var(--primary-hover); }
+
+  .settings-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--paper);
+    padding: 20px;
+    border-radius: 12px 0 0 12px;
+    border-right: 1px solid var(--border);
+  }
+
+  .snav-item {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .snav-item:hover { background: var(--paper-2); color: var(--ink); }
+  .snav-item.active { background: var(--primary); color: white; }
+
+  .tab-pane { display: none; background: var(--paper); padding: 30px; border-radius: 0 12px 12px 0; }
+  .tab-pane.active { display: block; }
+
+  .panel { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+  .panel h3 { font-size: 16px; margin-top: 0; margin-bottom: 4px; }
+
+  .desc { font-size: 13px; color: var(--text-soft); margin-bottom: 20px; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+  .field label, label { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    box-sizing: border-box;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .panel-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+  .conn-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    background: var(--success-bg);
+    color: var(--success-color);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .conn-status .dot { width: 8px; height: 8px; background-color: var(--success-color); border-radius: 50%; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  th, td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; color: var(--text-soft); background: var(--paper-2); }
+
+  .template-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .template-row:last-child { border-bottom: none; }
+  .template-icon { font-size: 20px; margin-right: 15px; }
+  .template-info { flex: 1; }
+  .template-info b { display: block; font-size: 14px; }
+  .template-info span { font-size: 12px; color: var(--text-soft); }
+/* Custom Toggle Switch Style */
+/* Custom Toggle Switch Style */
+.template-toggle {
+  width: 44px;
+  height: 22px;
+  background-color: var(--border);
+  border-radius: 20px;
+  position: relative;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.template-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Active state for toggle */
+.template-toggle.active {
+  background-color: var(--primary);
+}
+
+.template-toggle.active::after {
+  transform: translateX(22px);
+}
+
+/* Preview & Test Buttons */
+.btn-preview, .btn-test {
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.2s ease;
+}
+
+.btn-preview:hover, .btn-test:hover {
+  background: var(--border);
+}
+
+
+
+
+
+  .zone-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: var(--paper-2);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .zone-icon { font-size: 24px; }
+  .zone-info { flex: 1; }
+  .zone-covers { font-size: 12.5px; color: var(--text-soft); margin: 4px 0 10px 0; }
+  .zone-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .zone-tag { font-size: 11.5px; background: var(--paper); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border); }
+  .zone-status { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--success-bg); color: var(--success-color); }
+
+  .row-actions { display: flex; gap: 8px; }
+  .icon-action {
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .icon-action:hover { background: var(--border); }
+
+  .shipping-sub-view { display: none; }
+  .shipping-sub-view.active { display: block; }
+
+  .sub-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .sub-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+
+  .btn-back, .btn-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-soft);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .btn-back:hover, .btn-delete:hover { color: var(--danger-color); }
+
+  /* ADD TAX RATE MODAL STYLES */
+  #add-tax-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 17, 48, 0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 30px;
+  }
+
+  #add-tax-modal .modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+
+  #add-tax-modal .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #add-tax-modal .modal-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  #add-tax-modal .modal-head .subtitle {
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  #add-tax-modal .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--paper-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  #add-tax-modal .modal-body {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #add-tax-modal .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #add-tax-modal .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  #add-tax-modal .field .req { color: #e53e3e; }
+
+  #add-tax-modal .field select,
+  #add-tax-modal .field input {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  #add-tax-modal .field .hint { font-size: 11.5px; color: var(--text-light); }
+
+  #add-tax-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 26px;
+    border-top: 1px solid var(--line);
+    background: #fafafa;
+  }
+
+  #add-tax-modal .btn-cancel {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  #add-tax-modal .btn-save {
+    background: var(--violet);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 11px 24px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="app" style="display: flex; min-height: 100vh;">
+  <aside class="sidebar" class="sidebar" style="width: 260px; flex-shrink: 0;">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+          </a>
+          
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories</a
+          >
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands</a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            </a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item"
+            ><span class="ic">🧾</span> Orders
+            </a>
+          
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers</a
+          >
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons</a
+          >
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers</a
+          >
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/contact-messages"  class="nav-item">
+        <span class="ic">✉</span> Contact Messages 
+        <% if (typeof unreadCount !== 'undefined' && unreadCount > 0) { %>
+          <span class="count new"><%= unreadCount %></span>
+        <% } %>
+      </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item active"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+  <div class="main" style="flex-grow: 1; overflow-x: hidden;">
+    <div class="topbar">
+      <div><h1>Settings</h1><div class="sub">Configure your store preferences</div></div>
+      <button type="submit" form="main-settings-form" class="btn-save-top">Save Changes</button>
+    </div>
+
+    <div class="content" style="grid-column: 1 / -1; display: grid; grid-template-columns: 230px 1fr; padding: 30px; gap: 20px;">
+      
+      <!-- Left Tab Navigation -->
+      <div class="settings-nav">
+        <div class="snav-item active" data-target="general">🏬 Store Information</div>
+        <div class="snav-item" data-target="gateways">💳 Payment Gateways</div>
+        <div class="snav-item" data-target="shipping">🚚 Shipping</div>
+        <div class="snav-item" data-target="tax">🧾 Tax Settings</div>
+        <div class="snav-item" data-target="smtp">✉ Email (SMTP)</div>
+        <div class="snav-item" data-target="notifications">🔔 Notifications</div>
+      </div>
+
+      <div style="min-width: 0;">
+
+        <!-- MAIN FORM FOR GENERAL & OTHER TABS -->
+        <form id="main-settings-form" action="/admin/settings/update" method="POST">
+
+          <!-- 1. GENERAL TAB (Store Information) -->
+          <div class="tab-pane active" id="general">
+            <div class="panel">
+              <h3>Store Information</h3>
+              <div class="desc">Basic details shown across your storefront</div>
+              <div class="field-row">
+                <div class="field"><label>Store Name</label><input type="text" name="storeName" value="<%= settings.storeName %>" /></div>
+                <div class="field"><label>Support Email</label><input type="email" name="supportEmail" value="<%= settings.supportEmail %>" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label>Support Phone</label><input type="text" name="supportPhone" value="<%= settings.supportPhone %>" /></div>
+                <div class="field"><label>Currency</label><input type="text" name="currency" value="<%= settings.currency %>" /></div>
+              </div>
+              <div class="field">
+                <label>Store Address</label>
+                <textarea name="storeAddress"><%= settings.storeAddress %></textarea>
+              </div>
+
+              <!-- ======================================================== -->
+              <!-- EKHANE DEAL OF THE DAY SETTINGS CODE-TI BOSIYE DIN -->
+              <!-- ======================================================== -->
+              <h3 style="margin-top: 25px; border-top: 1px solid var(--border); padding-top: 20px;">Deal of the Day Settings</h3>
+              <div class="desc">Configure the active deal banner and countdown timer on your landing page</div>
+              
+              <div class="field-row">
+                <div class="field">
+                  <label>Deal Badge Text</label>
+                  <input type="text" name="dealBadgeText" value="<%= settings.dealBadgeText || 'DEAL OF THE DAY' %>" placeholder="e.g. DEAL OF THE DAY" />
+                </div>
+                <div class="field">
+                  <label>Coupon Code</label>
+                  <input type="text" name="dealCouponCode" value="<%= settings.dealCouponCode || 'SAVE40' %>" placeholder="e.g. SAVE40" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Deal Title / Headline</label>
+                <input type="text" name="dealTitle" value="<%= settings.dealTitle || 'Home Theatre System — flat 40% off' %>" placeholder="e.g. Home Theatre System — flat 40% off" />
+              </div>
+
+              <div class="field">
+                <label>Deal Description</label>
+                <textarea name="dealDescription" placeholder="Enter short description..."><%= settings.dealDescription || 'Limited stock. Grab it before the timer runs out and the price resets.' %></textarea>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label>Deal End Time (Timer Target)</label>
+                  <input type="datetime-local" name="dealEndTime" value="<%= settings.dealEndTime ? new Date(settings.dealEndTime).toISOString().slice(0, 16) : '' %>" />
+                </div>
+                <div class="field">
+                  <label>Button Link / Redirect URL</label>
+                  <input type="text" name="dealLink" value="<%= settings.dealLink || '#' %>" placeholder="e.g. /products/home-theatre" />
+                </div>
+              </div>
+              <!-- ===== Free Delivery & Return Days (Agei chilo)===== -->
+              <div class="field-row" style="margin-top: 15px;">
+                <div class="field">
+                  <label>Free Delivery Limit (₹)</label>
+                  <input type="number" name="freeDeliveryLimit" value="<%= settings.freeDeliveryLimit || 499 %>" required />
+                </div>
+                <div class="field">
+                  <label>Easy Return Days</label>
+                  <input type="number" name="returnDays" value="<%= settings.returnDays || 7 %>" required />
+                </div>
+              </div>
+              <!-- NEW FIELDS: Default Delivery Days & Countdown Hours -->
+              <div class="field-row" style="margin-top: 15px;">
+                <div class="field">
+                  <label>Default Delivery Days (e.g. 3 Days)</label>
+                  <input type="number" name="defaultDeliveryDays" value="<%= settings.defaultDeliveryDays || 3 %>" required />
+                </div>
+                <div class="field">
+                  <label>Delivery Countdown Hours (e.g. 3 Hours)</label>
+                  <input type="number" name="deliveryCountdownHours" value="<%= settings.deliveryCountdownHours || 3 %>" required />
+                </div>
+              </div>
+              <!-- ================================================================== -->
+              <!-- =============================== -->
+               <!-- ======================================================== -->
+              <!-- NEWSLETTER SETTINGS -->
+              <!-- ======================================================== -->
+              <h3 style="margin-top: 25px; border-top: 1px solid var(--border); padding-top: 20px;">Newsletter Section Settings</h3>
+              <div class="desc">Configure the newsletter title and description on your landing page</div>
+              
+              <div class="field">
+                <label>Newsletter Title</label>
+                <input type="text" name="newsletterTitle" value="<%= settings.newsletterTitle || 'Get ₹100 off your first order' %>" placeholder="e.g. Get ₹100 off your first order" />
+              </div>
+
+              <div class="field">
+                <label>Newsletter Description</label>
+                <textarea name="newsletterDescription" placeholder="Enter short description..."><%= settings.newsletterDescription || 'Subscribe for early access to deals, restocks and price drops.' %></textarea>
+              </div>
+              <!-- ======================================================== -->
+            </div>
+          </div>
+
+          
+          
+          
+<!-- 2. PAYMENT GATEWAYS TAB -->
+      
+<!-- 2. PAYMENT GATEWAYS TAB WITH VIEW & EDIT -->
+<div class="tab-pane" id="gateways">
+
+  <!-- ================= 1. VIEW SUMMARY SECTION  ================= -->
+  <div class="panel" style="margin-bottom: 25px; border-left: 4px solid #4f46e5;">
+    <h3 style="margin-bottom: 15px; font-size: 16px; color: var(--ink);">Payment Gateways Overview (Current Status)</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+      
+      <!-- Razorpay View Card -->
+      <div style="background: var(--paper-2); padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h4 style="font-size: 14px; font-weight: 700;">Razorpay</h4>
+          <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: <%= settings.paymentGateways?.razorpay?.enabled ? '#d1fae5' : '#fee2e2' %>; color: <%= settings.paymentGateways?.razorpay?.enabled ? '#065f46' : '#991b1b' %>; font-weight: 600;">
+            <%= settings.paymentGateways?.razorpay?.enabled ? 'Enabled' : 'Disabled' %>
+          </span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Mode:</b> <%= settings.paymentGateways?.razorpay?.mode || 'Test Mode' %></p>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Key ID:</b> <%= settings.paymentGateways?.razorpay?.keyId ? settings.paymentGateways.razorpay.keyId : 'Not Configured' %></p>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Key Secret:</b> <%= settings.paymentGateways?.razorpay?.keySecret ? '••••••••••••' : 'Not Configured' %></p>
+      </div>
+
+      <!-- Stripe View Card -->
+      <div style="background: var(--paper-2); padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h4 style="font-size: 14px; font-weight: 700;">Stripe</h4>
+          <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: <%= settings.paymentGateways?.stripe?.enabled ? '#d1fae5' : '#fee2e2' %>; color: <%= settings.paymentGateways?.stripe?.enabled ? '#065f46' : '#991b1b' %>; font-weight: 600;">
+            <%= settings.paymentGateways?.stripe?.enabled ? 'Enabled' : 'Disabled' %>
+          </span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Mode:</b> <%= settings.paymentGateways?.stripe?.mode || 'Test Mode' %></p>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Publishable Key:</b> <%= settings.paymentGateways?.stripe?.publishableKey ? settings.paymentGateways.stripe.publishableKey : 'Not Configured' %></p>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Secret Key:</b> <%= settings.paymentGateways?.stripe?.secretKey ? '••••••••••••' : 'Not Configured' %></p>
+      </div>
+
+      <!-- COD View Card -->
+      <div style="background: var(--paper-2); padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h4 style="font-size: 14px; font-weight: 700;">Cash on Delivery</h4>
+          <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: <%= settings.paymentGateways?.cod?.enabled ? '#d1fae5' : '#fee2e2' %>; color: <%= settings.paymentGateways?.cod?.enabled ? '#065f46' : '#991b1b' %>; font-weight: 600;">
+            <%= settings.paymentGateways?.cod?.enabled ? 'Enabled' : 'Disabled' %>
+          </span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-soft); margin: 4px 0;"><b>Extra Charge:</b> ₹<%= settings.paymentGateways?.cod?.additionalCharge || 0 %></p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= 2. EDIT FORM SECTION  ================= -->
+  <form action="/admin/settings/payment/update" method="POST">
+    
+    <!-- Razorpay Panel -->
+    <div class="panel">
+      <div class="panel-head-row">
+        <h3>Edit Razorpay Configuration</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700;">
+          <!-- value="true" যোগ করা হয়েছে -->
+          <input type="checkbox" name="razorpay[enabled]" value="true" <%= settings.paymentGateways?.razorpay?.enabled ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Enable Razorpay
+        </label>
+      </div>
+      <div class="desc">Accept payments via Credit Cards, UPI, Netbanking through Razorpay</div>
+      
+      <div class="field">
+        <label>Environment Mode</label>
+        <select name="razorpay[mode]">
+          <option value="Test Mode" <%= settings.paymentGateways?.razorpay?.mode === 'Test Mode' ? 'selected' : '' %>>Test Mode</option>
+          <option value="Live Mode" <%= settings.paymentGateways?.razorpay?.mode === 'Live Mode' ? 'selected' : '' %>>Live Mode</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label>Key ID</label><input type="text" name="razorpay[keyId]" value="<%= settings.paymentGateways?.razorpay?.keyId || '' %>" placeholder="rzp_test_..." /></div>
+        <div class="field"><label>Key Secret</label><input type="password" name="razorpay[keySecret]" value="<%= settings.paymentGateways?.razorpay?.keySecret || '' %>" placeholder="Enter key secret" /></div>
+      </div>
+    </div>
+
+    <!-- Stripe Panel -->
+    <div class="panel">
+      <div class="panel-head-row">
+        <h3>Edit Stripe Configuration</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700;">
+          <!-- value="true" যোগ করা হয়েছে -->
+          <input type="checkbox" name="stripe[enabled]" value="true" <%= settings.paymentGateways?.stripe?.enabled ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Enable Stripe
+        </label>
+      </div>
+      <div class="desc">Accept international credit or debit card payments securely via Stripe</div>
+      
+      <div class="field">
+        <label>Environment Mode</label>
+        <select name="stripe[mode]">
+          <option value="Test Mode" <%= settings.paymentGateways?.stripe?.mode === 'Test Mode' ? 'selected' : '' %>>Test Mode</option>
+          <option value="Live Mode" <%= settings.paymentGateways?.stripe?.mode === 'Live Mode' ? 'selected' : '' %>>Live Mode</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label>Publishable Key</label><input type="text" name="stripe[publishableKey]" value="<%= settings.paymentGateways?.stripe?.publishableKey || '' %>" placeholder="pk_test_..." /></div>
+        <div class="field"><label>Secret Key</label><input type="password" name="stripe[secretKey]" value="<%= settings.paymentGateways?.stripe?.secretKey || '' %>" placeholder="sk_test_..." /></div>
+      </div>
+      <div class="field">
+        <label>Webhook Secret</label><input type="password" name="stripe[webhookSecret]" value="<%= settings.paymentGateways?.stripe?.webhookSecret || '' %>" placeholder="whsec_..." />
+      </div>
+    </div>
+
+    <!-- Cash on Delivery (COD) Panel -->
+    <div class="panel">
+      <div class="panel-head-row">
+        <h3>Edit Cash on Delivery (COD)</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700;">
+          <!-- value="true" যোগ করা হয়েছে -->
+          <input type="checkbox" name="cod[enabled]" value="true" <%= settings.paymentGateways?.cod?.enabled ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Enable COD
+        </label>
+      </div>
+      <div class="desc">Allow customers to pay with cash upon order delivery</div>
+      
+      <div class="field">
+        <label>Additional COD Charge (₹)</label>
+        <input type="number" name="cod[additionalCharge]" value="<%= settings.paymentGateways?.cod?.additionalCharge || 0 %>" placeholder="0" />
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div style="text-align: right; margin-bottom: 30px;">
+      <button type="submit" class="btn-primary" style="padding: 12px 24px; font-size: 14px; cursor: pointer;">Update Payment Gateways</button>
+    </div>
+
+</form>
+</div>
+         
+          <!-- 4. TAX SETTINGS TAB -->
+          <div class="tab-pane" id="tax">
+            <div class="panel">
+              <h3>Tax Configuration</h3>
+              <div class="desc">Set how GST and other taxes apply across your store</div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Tax Calculation Method</label>
+                  <select name="taxCalculationMethod">
+                    <option value="Inclusive (price includes tax)" <%= settings.taxCalculationMethod === 'Inclusive (price includes tax)' ? 'selected' : '' %>>Inclusive (price includes tax)</option>
+                    <option value="Exclusive (tax added at checkout)" <%= settings.taxCalculationMethod === 'Exclusive (tax added at checkout)' ? 'selected' : '' %>>Exclusive (tax added at checkout)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Default Tax Rate</label>
+                  <input type="text" name="defaultTaxRate" value="<%= settings.defaultTaxRate %>" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Category-wise Tax Rates Panel -->
+            <div class="panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <div>
+                  <h3>Category-wise Tax Rates</h3>
+                  <div class="desc" style="margin-bottom:0;">Override the default tax rate for specific categories</div>
+                </div>
+                <button type="button" class="btn-primary" id="btn-open-add-tax" style="padding: 9px 16px; font-size: 12.5px;">+ Add Category Rate</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Tax Rate</th>
+                      <th>HSN Code</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (settings.categoryTaxRates && settings.categoryTaxRates.length > 0) { %>
+                      <% settings.categoryTaxRates.forEach(tax => { %>
+                        <tr>
+                          <td><b><%= tax.category %></b></td>
+                          <td><span class="mono"><%= tax.taxRate %></span></td>
+                          <td><span class="mono"><%= tax.hsnCode %></span></td>
+                          <td style="text-align: right;">
+                            <a href="/admin/settings/tax/delete/<%= tax._id %>" class="row-del" title="Delete" onclick="return confirm('Are you sure you want to delete this tax rule?');">🗑</a>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    <% } else { %>
+                      <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-soft); padding: 20px;">No custom category tax rules found.</td>
+                      </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Marquee / Announcement Bar Settings Card (Ekhane bosiye din) -->
+    <div class="panel" style="margin-top: 20px;">
+        <h3>Marquee / Announcement Bar Settings</h3>
+        <div class="desc">Add or remove top announcement texts shown on website store</div>
+
+        <!-- Add Announcement Form -->
+        <form action="/admin/settings/marquee/add" method="POST" style="margin-bottom: 25px;">
+            <div class="field" style="margin-bottom: 12px;">
+                <label>Announcement Text (HTML tags like &lt;b&gt; allowed)</label>
+                <input type="text" name="text" placeholder="<b>60% OFF</b> Electronics · <b>FREE DELIVERY</b>" required />
+            </div>
+            <button type="submit" class="btn-primary" style="padding: 10px 20px; font-size: 13px; cursor: pointer;">Add Announcement</button>
+        </form>
+
+        <!-- List of Existing Announcements -->
+        <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 10px;">Active Announcements</h4>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Announcement Text</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (settings.marqueeAnnouncements && settings.marqueeAnnouncements.length > 0) { %>
+                        <% settings.marqueeAnnouncements.forEach(item => { %>
+                            <tr>
+                                <td><span><%- item.text %></span></td>
+                                <td style="text-align: right;">
+                                    <a href="/admin/settings/marquee/delete/<%= item._id %>" class="row-del" title="Delete" onclick="return confirm('Are you sure you want to delete this announcement?');">🗑</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="2" style="text-align: center; color: var(--text-soft); padding: 20px;">No announcements added yet.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+            <!-- Business Tax Details Panel -->
+            <div class="panel">
+              <h3>Business Tax Details</h3>
+              <div class="desc">Used on invoices and tax filing documents</div>
+              <div class="field-row">
+                <div class="field"><label>GSTIN</label><input type="text" name="gstin" value="<%= settings.gstin %>" /></div>
+                <div class="field"><label>PAN Number</label><input type="text" name="panNumber" value="<%= settings.panNumber %>" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. EMAIL SMTP TAB -->
+         <!-- 5. EMAIL SMTP TAB -->
+<div class="tab-pane active" id="smtp">
+  <div class="panel">
+    <h3>SMTP Configuration</h3>
+    <div class="desc">Used to send order confirmations, OTPs, and notification emails via Nodemailer</div>
+
+    <div class="conn-status"><span class="dot"></span> Connected — Last test email sent successfully</div>
+
+    <div class="field-row">
+      <div class="field"><label>SMTP Host</label><input type="text" name="smtpHost" class="mono" value="<%= settings.smtpHost %>" /></div>
+      <div class="field"><label>SMTP Port</label><input type="number" name="smtpPort" class="mono" value="<%= settings.smtpPort %>" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>SMTP Username</label><input type="text" name="smtpUsername" value="<%= settings.smtpUsername %>" /></div>
+      <div class="field">
+        <label>SMTP Password</label>
+        <div class="password-field">
+          <input type="password" name="smtpPassword" value="<%= settings.smtpPassword %>" />
+          <span class="eye">👁</span>
+        </div>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>From Name</label><input type="text" name="smtpFromName" value="<%= settings.smtpFromName %>" /></div>
+      <div class="field">
+        <label>Encryption</label>
+        <select name="smtpEncryption">
+          <option value="TLS" <%= settings.smtpEncryption === 'TLS' ? 'selected' : '' %>>TLS</option>
+          <option value="SSL" <%= settings.smtpEncryption === 'SSL' ? 'selected' : '' %>>SSL</option>
+          <option value="None" <%= settings.smtpEncryption === 'None' ? 'selected' : '' %>>None</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn-test">Send Test Email</button>
+  </div>
+
+  <!-- Email Notification Templates Panel -->
+ <!-- Email Notification Templates Panel -->
+  <div class="panel">
+    <h3>Email Notification Templates</h3>
+    <div class="desc">Enable or disable automated emails sent to customers</div>
+
+    <!-- Order Confirmation -->
+    <div class="template-row">
+      <div class="template-icon">✅</div>
+      <div class="template-info"><b>Order Confirmation</b><span>Sent immediately after order is placed</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[orderConfirmation]" value="true" <%= settings.emailTemplates?.orderConfirmation ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.orderConfirmation ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+
+    <!-- Payment Success -->
+    <div class="template-row">
+      <div class="template-icon">💳</div>
+      <div class="template-info"><b>Payment Success</b><span>Sent when payment is confirmed</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[paymentSuccess]" value="true" <%= settings.emailTemplates?.paymentSuccess ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.paymentSuccess ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+
+    <!-- Shipping Notification -->
+    <div class="template-row">
+      <div class="template-icon">📦</div>
+      <div class="template-info"><b>Shipping Notification</b><span>Sent when order is dispatched</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[shippingNotification]" value="true" <%= settings.emailTemplates?.shippingNotification ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.shippingNotification ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+
+    <!-- Delivery Notification -->
+    <div class="template-row">
+      <div class="template-icon">🏠</div>
+      <div class="template-info"><b>Delivery Notification</b><span>Sent when order is delivered</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[deliveryNotification]" value="true" <%= settings.emailTemplates?.deliveryNotification ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.deliveryNotification ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+
+    <!-- OTP Verification -->
+    <div class="template-row">
+      <div class="template-icon">🔑</div>
+      <div class="template-info"><b>OTP Verification</b><span>Sent during registration and password reset</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[otpVerification]" value="true" <%= settings.emailTemplates?.otpVerification ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.otpVerification ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+
+    <!-- Promotional Emails -->
+    <div class="template-row">
+      <div class="template-icon">🎉</div>
+      <div class="template-info"><b>Promotional Emails</b><span>Deals and discount alerts to subscribed customers</span></div>
+      <label style="cursor: pointer; display: flex; align-items: center;" onclick="toggleSwitch(this, event)">
+        <input type="checkbox" name="emailTemplates[promotionalEmails]" value="true" <%= settings.emailTemplates?.promotionalEmails ? 'checked' : '' %> style="display: none;" />
+        <div class="template-toggle <%= settings.emailTemplates?.promotionalEmails ? 'active' : '' %>"></div>
+      </label>
+      <button type="button" class="btn-preview">Preview</button>
+    </div>
+  </div>
+</div>
+         
+
+          <!-- 7. NOTIFICATIONS TAB -->
+          <!-- 7. NOTIFICATIONS TAB -->
+          <div class="tab-pane" id="notifications">
+            <div class="panel">
+              <h3>Admin Alerts Settings</h3>
+              <div class="desc">Configure stock and order alert events for administrators</div>
+              
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[newOrder]" <%= settings.adminAlerts?.newOrder ? 'checked' : '' %> style="width: 16px; height: 16px;" /> New Order Alert
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[lowStock]" <%= settings.adminAlerts?.lowStock ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Low Stock Alert
+                </label>
+                <div class="field" style="max-width: 300px; margin-left: 26px;">
+                  <label>Low Stock Threshold</label>
+                  <input type="number" name="adminAlerts[lowStockThreshold]" value="<%= settings.adminAlerts?.lowStockThreshold || 10 %>" class="form-control" />
+                </div>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[paymentFailed]" <%= settings.adminAlerts?.paymentFailed ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Payment Failed Alert
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[contactMessage]" <%= settings.adminAlerts?.contactMessage ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Contact Message Alert
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[newReview]" <%= settings.adminAlerts?.newReview ? 'checked' : '' %> style="width: 16px; height: 16px;" /> New Review Alert
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                  <input type="checkbox" name="adminAlerts[returnRefund]" <%= settings.adminAlerts?.returnRefund ? 'checked' : '' %> style="width: 16px; height: 16px;" /> Return / Refund Request Alert
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- 3. SHIPPING TAB (Dedicated Separate Section) -->
+        <div class="tab-pane" id="shipping">
+          
+          <!-- Shipping List View -->
+          <div class="shipping-sub-view active" id="shipping-list-view">
+            <div class="panel">
+              <div class="panel-head-row">
+                <h3 style="margin-bottom:0;">Shipping Zones & Rules</h3>
+                <button type="button" class="btn-primary" id="btn-open-add-shipping">+ Add Shipping Rule</button>
+              </div>
+              <div class="desc">Set delivery charges, timelines, and COD availability per zone</div>
+
+              <% if (settings.shippingZones && settings.shippingZones.length > 0) { %>
+                <% settings.shippingZones.forEach(zone => { %>
+                  <div class="zone-card">
+                    <div class="zone-icon"><%= zone.icon %></div>
+                    <div class="zone-info">
+                      <b><%= zone.zoneName %></b>
+                      <div class="zone-covers"><%= zone.coveredAreas %></div>
+                      <div class="zone-tags">
+                        <div class="zone-tag">Charge: <b>₹<%= zone.deliveryCharge %></b></div>
+                        <div class="zone-tag">Free above: <b>₹<%= zone.freeDeliveryAbove %></b></div>
+                        <div class="zone-tag">Delivery: <b><%= zone.minDays %>–<%= zone.maxDays %> days</b></div>
+                        <div class="zone-tag">COD: <b><%= zone.codType %></b></div>
+                      </div>
+                    </div>
+                    <span class="zone-status"><%= zone.isActive ? 'Active' : 'Paused' %></span>
+                    <div class="row-actions">
+                      <div class="icon-action btn-open-edit-shipping" 
+                           title="Edit"
+                           data-id="<%= zone._id %>"
+                           data-name="<%= zone.zoneName %>"
+                           data-covers="<%= zone.coveredAreas %>"
+                           data-charge="<%= zone.deliveryCharge %>"
+                           data-free="<%= zone.freeDeliveryAbove %>"
+                           data-mindays="<%= zone.minDays %>"
+                           data-maxdays="<%= zone.maxDays %>"
+                           data-cod="<%= zone.codType %>">✎</div>
+                      <a href="/admin/settings/shipping/delete/<%= zone._id %>" class="icon-action" title="Delete">🗑</a>
+                    </div>
+                  </div>
+                <% }) %>
+              <% } else { %>
+                <p style="color: var(--text-soft); font-size: 13px; text-align: center; padding: 20px;">No shipping zones found. Click "+ Add Shipping Rule" to create one.</p>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Add Shipping Rule View -->
+          <div class="shipping-sub-view" id="shipping-add-view">
+            <form action="/admin/settings/shipping/add" method="POST" class="panel">
+              <div class="sub-header-bar">
+                <div>
+                  <h3 style="font-size:18px;">Add Shipping Rule</h3>
+                  <div class="desc" style="margin-bottom:0;">Create a new delivery zone with its own charges</div>
+                </div>
+                <button type="button" class="btn-back" id="btn-back-from-add">← Back to List</button>
+              </div>
+
+              <div class="field"><label>Zone Name <span class="req">*</span></label><input type="text" name="zoneName" placeholder="e.g. South India Zone" required /></div>
+              <div class="field"><label>Covered Areas <span class="req">*</span></label><textarea name="coveredAreas" placeholder="Enter cities or pincodes" required></textarea></div>
+              
+              <div class="field-row">
+                <div class="field"><label>Delivery Charge <span class="req">*</span></label><input type="number" name="deliveryCharge" placeholder="49" required /></div>
+                <div class="field"><label>Free Delivery Above</label><input type="number" name="freeDeliveryAbove" placeholder="499" /></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field"><label>Min Days</label><input type="number" name="minDays" value="2" /></div>
+                <div class="field"><label>Max Days</label><input type="number" name="maxDays" value="5" /></div>
+              </div>
+
+              <div class="field">
+                <label>COD Availability</label>
+                <select name="codType">
+                  <option value="Available">Available</option>
+                  <option value="Limited">Limited</option>
+                  <option value="Not Available">Not Available</option>
+                </select>
+              </div>
+
+              <div class="sub-footer">
+                <button type="button" class="btn-back" id="btn-cancel-add">Cancel</button>
+                <button type="submit" class="btn-primary">Create Shipping Rule</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Edit Shipping Rule View -->
+          <div class="shipping-sub-view" id="shipping-edit-view">
+            <form id="edit-shipping-form" action="" method="POST" class="panel">
+              <div class="sub-header-bar">
+                <div>
+                  <h3 style="font-size:17px;">Edit Shipping Rule</h3>
+                  <div class="desc" style="margin-bottom:0;" id="edit-view-subtitle">Update zone parameters</div>
+                </div>
+                <button type="button" class="btn-back" id="btn-back-from-edit">← Back to List</button>
+              </div>
+
+              <div class="field"><label>Zone Name <span class="req">*</span></label><input type="text" id="edit-zoneName" name="zoneName" required /></div>
+              <div class="field"><label>Covered Areas <span class="req">*</span></label><textarea id="edit-coveredAreas" name="coveredAreas" required></textarea></div>
+              
+              <div class="field-row">
+                <div class="field"><label>Delivery Charge <span class="req">*</span></label><input type="number" id="edit-deliveryCharge" name="deliveryCharge" required /></div>
+                <div class="field"><label>Free Delivery Above</label><input type="number" id="edit-freeDeliveryAbove" name="freeDeliveryAbove" /></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field"><label>Min Days</label><input type="number" id="edit-minDays" name="minDays" /></div>
+                <div class="field"><label>Max Days</label><input type="number" id="edit-maxDays" name="maxDays" /></div>
+              </div>
+
+              <div class="field">
+                <label>COD Availability</label>
+                <select name="codType" id="edit-codType">
+                  <option value="Available">Available</option>
+                  <option value="Limited">Limited</option>
+                  <option value="Not Available">Not Available</option>
+                </select>
+              </div>
+
+              <div class="sub-footer">
+                <a id="delete-zone-link" href="#" class="btn-delete">🗑 Delete Zone</a>
+                <div style="display:flex; gap:10px;">
+                  <button type="button" class="btn-back" id="btn-cancel-edit">Cancel</button>
+                  <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- ADD TAX RATE MODAL (Popup Form) --> 
+<!-- ADD TAX RATE MODAL (Popup Form) -->
+<div class="overlay" id="add-tax-modal" style="display: none; position: fixed; inset:0; background: rgba(27,17,48,0.45); align-items: center; justify-content: center; z-index: 100; padding: 30px;">
+  <div class="modal" style="background:#fff; border-radius:18px; width:100%; max-width:480px; box-shadow:0 30px 70px rgba(0,0,0,0.3);">
+    <form action="/admin/settings/tax/add" method="POST">
+      <div class="modal-head" style="display:flex; justify-content:space-between; align-items:center; padding:22px 26px; border-bottom:1px solid var(--line);">
+        <div>
+          <h2>Add Tax Rate</h2>
+          <div class="subtitle">Set a custom GST rate for a product category</div>
+        </div>
+        <div class="modal-close" id="modal-close-btn" style="width:32px; height:32px; border-radius:8px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px;">✕</div>
+      </div>
+      <div class="modal-body" style="padding:24px 26px;">
+
+        <div class="field">
+          <label>Category <span class="req">*</span></label>
+          <select name="category" required style="width:100%; border:1.5px solid var(--line); border-radius:9px; padding:11px 13px; font-size:13.5px; font-family:'Manrope'; outline:none;">
+            <option value="">Select a category...</option>
+            <% if (categories && categories.length > 0) { %>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat.name %>"><%= cat.name %></option>
+              <% }) %>
+            <% } %>
+          </select>
+          <div class="hint">Only active database categories are shown</div>
+        </div>
+
+        <div class="field">
+          <label>Tax Rate (%) <span class="req">*</span></label>
+          <input class="mono" type="text" name="taxRate" placeholder="e.g. 18%" required style="width:100%; border:1.5px solid var(--line); border-radius:9px; padding:11px 13px; font-size:13.5px;" />
+        </div>
+
+        <div class="field">
+          <label>HSN / SAC Code <span class="req">*</span></label>
+          <input class="mono" type="text" name="hsnCode" placeholder="e.g. 9506" required style="width:100%; border:1.5px solid var(--line); border-radius:9px; padding:11px 13px; font-size:13.5px;" />
+          <div class="hint">Required for GST-compliant invoices</div>
+        </div>
+
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; padding:18px 26px; border-top:1px solid var(--line);">
+        <button type="button" class="btn-cancel" id="modal-cancel-btn" style="background:#fff; border:1.5px solid var(--line); color:var(--text); font-weight:700; font-size:13.5px; padding:11px 20px; border-radius:9px; cursor:pointer;">Cancel</button>
+        <button type="submit" class="btn-save" style="background:var(--violet); color:#fff; border:none; font-weight:700; font-size:13.5px; padding:11px 24px; border-radius:9px; cursor:pointer;">Add Tax Rate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- 🟢 Toastify JS CDN -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+
+<script>
+  // 🟢 Toastify Flash Messages Integration (Flexible check for both success_msg & success)
+// 🟢 Safely extract Flash Messages using JSON.stringify to prevent script injection & parsing errors
+  const successMsg = <%- JSON.stringify(success_msg && success_msg.length > 0 ? success_msg[0] : '') %>;
+  const errorMsg = <%- JSON.stringify(error_msg && error_msg.length > 0 ? error_msg[0] : (error && error.length > 0 ? error[0] : '')) %>;
+
+  if (successMsg && successMsg.trim() !== '') {
+    Toastify({
+      text: successMsg,
+      duration: 3500,
+      close: true,
+      gravity: "top",
+      position: "right",
+      style: {
+        background: "#17B394",
+        color: "#ffffff",
+        fontWeight: "600",
+        borderRadius: "8px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
+      }
+    }).showToast();
+  }
+
+  if (errorMsg && errorMsg.trim() !== '') {
+    Toastify({
+      text: errorMsg,
+      duration: 4000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      style: {
+        background: "#FF4B72",
+        color: "#ffffff",
+        fontWeight: "600",
+        borderRadius: "8px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
+      }
+    }).showToast();
+  }
+  
+   
+
+  
+   
+  
+  // Sidebar Tabs Switching
+  const snavItems = document.querySelectorAll('.snav-item');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+
+  snavItems.forEach(item => {
+    item.addEventListener('click', () => {
+      snavItems.forEach(nav => nav.classList.remove('active'));
+      tabPanes.forEach(pane => pane.classList.remove('active'));
+
+      item.classList.add('active');
+      const targetId = item.getAttribute('data-target');
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) targetPane.classList.add('active');
+    });
+  });
+
+  // Shipping Sub-Views Logic
+  const shippingSubViews = document.querySelectorAll('.shipping-sub-view');
+  function showShippingSubView(viewId) {
+    shippingSubViews.forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+  }
+
+  document.getElementById('btn-open-add-shipping').addEventListener('click', () => showShippingSubView('shipping-add-view'));
+  document.getElementById('btn-back-from-add').addEventListener('click', () => showShippingSubView('shipping-list-view'));
+  document.getElementById('btn-cancel-add').addEventListener('click', () => showShippingSubView('shipping-list-view'));
+
+  document.querySelectorAll('.btn-open-edit-shipping').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      document.getElementById('edit-shipping-form').action = `/admin/settings/shipping/update/${id}`;
+      document.getElementById('edit-zoneName').value = btn.getAttribute('data-name');
+      document.getElementById('edit-view-subtitle').innerText = btn.getAttribute('data-name');
+      document.getElementById('edit-coveredAreas').value = btn.getAttribute('data-covers');
+      document.getElementById('edit-deliveryCharge').value = btn.getAttribute('data-charge');
+      document.getElementById('edit-freeDeliveryAbove').value = btn.getAttribute('data-free');
+      document.getElementById('edit-minDays').value = btn.getAttribute('data-mindays');
+      document.getElementById('edit-maxDays').value = btn.getAttribute('data-maxdays');
+      document.getElementById('edit-codType').value = btn.getAttribute('data-cod');
+      document.getElementById('delete-zone-link').href = `/admin/settings/shipping/delete/${id}`;
+
+      showShippingSubView('shipping-edit-view');
+    });
+  });
+
+  document.getElementById('btn-back-from-edit').addEventListener('click', () => showShippingSubView('shipping-list-view'));
+  document.getElementById('btn-cancel-edit').addEventListener('click', () => showShippingSubView('shipping-list-view'));
+
+  // Tax Modal Logic
+  const addTaxModal = document.getElementById('add-tax-modal');
+  const btnOpenAddTax = document.getElementById('btn-open-add-tax');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+  const modalCancelBtn = document.getElementById('modal-cancel-btn');
+
+  if (btnOpenAddTax) {
+    btnOpenAddTax.addEventListener('click', () => {
+      addTaxModal.style.display = 'flex';
+    });
+  }
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', () => {
+      addTaxModal.style.display = 'none';
+    });
+  }
+  if (modalCancelBtn) {
+    modalCancelBtn.addEventListener('click', () => {
+      addTaxModal.style.display = 'none';
+    });
+  }
+  window.addEventListener('click', (e) => {
+    if (e.target === addTaxModal) {
+      addTaxModal.style.display = 'none';
+    }
+  });
+
+  // 
+  function toggleSwitch(labelEl, event) {
+    event.preventDefault();
+    const checkbox = labelEl.querySelector('input[type="checkbox"]');
+    const toggleDiv = labelEl.querySelector('.template-toggle');
+    
+    checkbox.checked = !checkbox.checked;
+    
+    if (checkbox.checked) {
+      toggleDiv.classList.add('active');
+    } else {
+      toggleDiv.classList.remove('active');
+    }
+  }
+  
+</script>
+
+</body>
+</html>

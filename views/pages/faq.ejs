@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-3:#1C3560; --gold:#C99A3E; --gold-light:#E4BC6B;
+    --coral:#E85D4E; --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF; --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; cursor: pointer; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 44px; }
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .nav{ max-width:1100px; margin:0 auto; padding:0 44px; display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+  .nav-links{ display:flex; gap:30px; font-size:13.5px; font-weight:600; color:var(--text-soft); }
+  .nav-links a:hover{ color:var(--navy); }
+  .hero{ background:linear-gradient(120deg, var(--navy) 0%, var(--navy-3) 100%); color:#fff; padding:56px 0; text-align:center; }
+  .crumb{ font-size:12.5px; color:#8FA0BC; margin-bottom:16px; }
+  .crumb span{ color:var(--gold-light); font-weight:600; }
+  .hero h1{ font-size:34px; margin-bottom:20px; }
+  .search-faq{ max-width:440px; margin:0 auto; display:flex; align-items:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); border-radius:11px; padding:0 16px; height:48px;}
+  .search-faq input{ background:transparent; border:none; outline:none; color:#fff; flex:1; font-size:13.5px; }
+  .search-faq input::placeholder{ color:#8FA0BC; }
+  .section{ padding:56px 0; }
+  .cat-tabs{ display:flex; gap:8px; justify-content:center; margin-bottom:34px; flex-wrap:wrap;}
+  .ctab{ padding:9px 18px; border-radius:20px; font-size:13px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft); }
+  .ctab.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .faq-group{ margin-bottom:32px; }
+  .faq-group-title{ font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); margin-bottom:14px;}
+  .faq-item{ background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden;}
+  .faq-q{ display:flex; justify-content:space-between; align-items:center; padding:18px 20px; cursor:pointer; font-size:14.5px; font-weight:700; color:var(--navy);}
+  .faq-q .arrow{ font-size:13px; color:var(--text-soft); transition:.2s; flex-shrink:0; margin-left:16px;}
+  .faq-item.open .faq-q .arrow{ transform:rotate(180deg); color:var(--gold); }
+  .faq-a{ padding:0 20px 20px; font-size:13.5px; color:var(--text-soft); display:none; }
+  .faq-item.open .faq-a{ display:block; }
+  .cta-band{ background:var(--paper-2); border-radius:16px; padding:34px; text-align:center; margin-top:20px; }
+  .cta-band b{ font-size:15px; color:var(--navy); display:block; margin-bottom:6px;}
+  .cta-band span{ font-size:13px; color:var(--text-soft); }
+  .cta-band .btn{ margin-top:16px; background:var(--navy); color:#fff; font-weight:700; font-size:13px; padding:11px 22px; border-radius:9px; border:none; cursor:pointer;}
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px; margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/" class="logo">Shop<span>Kart</span></a>
+    <div class="nav-links">
+      <a href="/page/about-us">About Us</a>
+      <a href="/page/contact-us">Contact Us</a>
+      <a href="/page/faq">FAQ</a>
+       <a href="/page/privacy-policy">Privacy Policy</a>
+       <a href="/page/terms-conditions">Terms & Conditions</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="crumb">Home / <span>FAQ</span></div>
+    <h1>Frequently Asked Questions</h1>
+    <div class="search-faq">🔍<input type="text" id="faqSearch" placeholder="Search for a question..." /></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <!-- Category Tabs -->
+    <div class="cat-tabs">
+      <div class="ctab active" data-category="all">All</div>
+      <div class="ctab" data-category="orders">Orders</div>
+      <div class="ctab" data-category="payments">Payments</div>
+      <div class="ctab" data-category="delivery">Delivery</div>
+      <div class="ctab" data-category="returns">Returns</div>
+      <div class="ctab" data-category="account">Account</div>
+    </div>
+
+    <!-- FAQ Group: Orders -->
+    <div class="faq-group" data-section="orders">
+      <div class="faq-group-title">Orders</div>
+      <div class="faq-item">
+        <div class="faq-q">Can I cancel an order after placing it? <span class="arrow">▾</span></div>
+        <div class="faq-a">Yes, you can cancel an order before it's marked as "Shipped" from your Order History page. Once shipped, you'll need to request a return instead after delivery.</div>
+      </div>
+    </div>
+
+    <!-- FAQ Group: Payments -->
+    <div class="faq-group" data-section="payments">
+      <div class="faq-group-title">Payments</div>
+      <div class="faq-item">
+        <div class="faq-q">What payment methods do you accept? <span class="arrow">▾</span></div>
+        <div class="faq-a">We accept credit/debit cards, UPI, net banking through Razorpay and Stripe, along with Cash on Delivery (COD) for eligible orders.</div>
+      </div>
+    </div>
+
+    <!-- FAQ Group: Delivery -->
+    <div class="faq-group" data-section="delivery">
+      <div class="faq-group-title">Delivery</div>
+      <div class="faq-item">
+        <div class="faq-q">How do I track my order? <span class="arrow">▾</span></div>
+        <div class="faq-a">Go to My Account → My Orders, select the order you want to track, and you'll see real-time delivery status along with the estimated delivery date.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does delivery take? <span class="arrow">▾</span></div>
+        <div class="faq-a">Standard delivery takes 3–5 business days depending on your location. Metro cities typically receive orders within 2–3 days.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is delivery free? <span class="arrow">▾</span></div>
+        <div class="faq-a">Delivery is free on all orders above ₹499. Orders below this amount incur a flat delivery charge shown at checkout.</div>
+      </div>
+    </div>
+
+    <!-- FAQ Group: Returns -->
+    <div class="faq-group" data-section="returns">
+      <div class="faq-group-title">Returns & Refunds</div>
+      <div class="faq-item">
+        <div class="faq-q">What is your return policy? <span class="arrow">▾</span></div>
+        <div class="faq-a">Most products are eligible for a 7-day return window from the date of delivery, provided the item is unused and in its original packaging.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does a refund take? <span class="arrow">▾</span></div>
+        <div class="faq-a">Refunds are processed within 5–7 business days after we receive and inspect the returned item. The amount is credited to your original payment method.</div>
+      </div>
+    </div>
+
+    <!-- FAQ Group: Account -->
+    <div class="faq-group" data-section="account">
+      <div class="faq-group-title">Account</div>
+      <div class="faq-item">
+        <div class="faq-q">How do I reset my password? <span class="arrow">▾</span></div>
+        <div class="faq-a">Click on "Login", select "Forgot Password", and enter your registered email to receive a secure reset link.</div>
+      </div>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="cta-band">
+      <b>Still have questions?</b>
+      <span>Our support team is available 24/7 to help you out.</span>
+      <button class="btn" onclick="window.location.href='/page/contact-us'">Contact Support</button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+
+<script>
+  // Accordion Toggle
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Category Filtering
+  const tabs = document.querySelectorAll('.ctab');
+  const groups = document.querySelectorAll('.faq-group');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const category = tab.getAttribute('data-category');
+
+      groups.forEach(group => {
+        if (category === 'all' || group.getAttribute('data-section') === category) {
+          group.style.display = 'block';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Dynamic Live Search
+  const searchInput = document.getElementById('faqSearch');
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    groups.forEach(group => {
+      let hasVisibleItem = false;
+      group.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(term)) {
+          item.style.display = 'block';
+          hasVisibleItem = true;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      group.style.display = hasVisibleItem ? 'block' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

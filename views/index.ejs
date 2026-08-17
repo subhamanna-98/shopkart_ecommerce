@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      <%= settings.storeName || 'ShopKart' %> — Shop Smart, Save More
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ink: #1b1130;
+        --ink-2: #2a1b47;
+        --violet: #6e3ac9;
+        --violet-soft: #8b5fe0;
+        --marigold: #ffb238;
+        --marigold-deep: #e89a1c;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      .display {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      ::selection {
+        background: var(--marigold);
+        color: var(--ink);
+      }
+
+      /* ================= signature: coupon-stub perforation ================= */
+      .stub {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 20px;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        border-radius: 5px;
+        border: 1.5px dashed currentColor;
+      }
+      .stub::before,
+      .stub::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--paper);
+        transform: translateY(-50%);
+      }
+      .stub::before {
+        left: -5px;
+      }
+      .stub::after {
+        right: -5px;
+      }
+
+      /* ================= product swatch ================= */
+      .swatch {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .swatch .glyph {
+        font-size: 42px;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+      }
+      .sw-1 {
+        background: linear-gradient(150deg, #ede4fb 0%, #c9aef2 100%);
+      }
+      .sw-2 {
+        background: linear-gradient(150deg, #fff0da 0%, #ffce85 100%);
+      }
+      .sw-3 {
+        background: linear-gradient(150deg, #ffe1e9 0%, #ffaac0 100%);
+      }
+      .sw-4 {
+        background: linear-gradient(150deg, #dff7ef 0%, #9ce6cc 100%);
+      }
+      .sw-5 {
+        background: linear-gradient(150deg, #e7e9fb 0%, #b9bff3 100%);
+      }
+      .sw-6 {
+        background: linear-gradient(150deg, #fbe7f5 0%, #f0bee0 100%);
+      }
+
+      /* ================= header ================= */
+      header {
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .topbar {
+        background: var(--ink);
+        color: #cbb8f0;
+        font-size: 12px;
+      }
+      .topbar .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 36px;
+      }
+      .topbar a {
+        color: #cbb8f0;
+        opacity: 0.85;
+      }
+      .topbar a:hover {
+        opacity: 1;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 80px;
+        gap: 36px;
+      }
+      .logo {
+        font-family: "Space Grotesk";
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--ink);
+        display: flex;
+        align-items: baseline;
+        gap: 1px;
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: var(--rose);
+      }
+      .search-bar {
+        flex: 1;
+        max-width: 540px;
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0 6px 0 16px;
+        height: 47px;
+        background: var(--paper-2);
+        transition: 0.15s;
+      }
+      .search-bar:focus-within {
+        border-color: var(--violet);
+        background: #fff;
+      }
+      .search-bar input {
+        border: none;
+        outline: none;
+        background: transparent;
+        flex: 1;
+        font-family: "Manrope";
+        font-size: 14px;
+        color: var(--text);
+      }
+      .search-bar button {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        height: 35px;
+        padding: 0 18px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+      }
+      .nav-icon .ic {
+        font-size: 19px;
+      }
+      .nav-icon .badge {
+        position: absolute;
+        top: -4px;
+        right: -11px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cat-strip {
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 30px;
+        height: 48px;
+        align-items: center;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-soft);
+        overflow-x: auto;
+      }
+      .cat-strip a {
+        white-space: nowrap;
+      }
+      .cat-strip a:hover {
+        color: var(--ink);
+      }
+
+      /* ================= marquee brand strip ================= */
+      .marquee-wrap {
+        background: var(--ink);
+        overflow: hidden;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--ink-2);
+      }
+      .marquee {
+        display: flex;
+        gap: 56px;
+        white-space: nowrap;
+        animation: scroll 26s linear infinite;
+        width: max-content;
+      }
+      .marquee span {
+        font-family: "Space Grotesk";
+        font-weight: 600;
+        font-size: 14px;
+        color: #7a6c9c;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .marquee span b {
+        color: #b79ce8;
+      }
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ================= hero ================= */
+      /* ================= Flipkart Style Hero Banner Slider ================= */
+      /* ================= Flipkart Style Clean Hero Section ================= */
+      .hero-banner-section {
+        background: var(--ink, #0f172a);
+        color: #fff;
+        padding: 50px 0 70px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 40px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hero-text-content .stub {
+        display: inline-block;
+        background: rgba(255, 183, 3, 0.15);
+        color: var(--marigold, #ffb703);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .hero-text-content h1 {
+        font-size: 46px;
+        line-height: 1.1;
+        margin: 16px 0 14px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .hero-text-content h1 em {
+        font-style: normal;
+        color: var(--marigold, #ffb703);
+      }
+
+      .hero-text-content p {
+        font-size: 15px;
+        line-height: 1.5;
+        color: #b7a9d9;
+        max-width: 440px;
+        margin-bottom: 24px;
+      }
+
+      /* Buttons Styling */
+      .hero-ctas {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+
+      .btn-primary {
+        background: var(--marigold, #ffb703);
+        color: var(--ink, #0f172a);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 13px 26px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: #e5a402;
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 13px 24px;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #fff;
+      }
+
+      /* Stats Styling */
+      .hero-stats {
+        display: flex;
+        gap: 30px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-stats div b {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .hero-stats div span {
+        font-size: 11px;
+        color: #9585b8;
+        letter-spacing: 0.3px;
+      }
+
+      /* Flipkart Wide Banner Slider Box */
+      .flipkart-slider-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        height: 320px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #201842 0%, #100b24 100%);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .flipkart-slider-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      .f-slide {
+        min-width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 25px 35px;
+        box-sizing: border-box;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .f-slide-info {
+        max-width: 52%;
+        z-index: 2;
+      }
+
+      .f-brand {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: #b7a9d9;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .f-slide-info h3 {
+        font-size: 22px;
+        line-height: 1.25;
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 8px 0;
+      }
+
+      .f-price-tag {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--marigold, #ffb703);
+        margin-bottom: 8px;
+      }
+
+      .f-cta-link {
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        opacity: 0.9;
+      }
+
+      .f-slide-img-box {
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .f-slide-img-box img {
+        max-width: 100%;
+        max-height: 250px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+        transition: transform 0.3s ease;
+      }
+
+      .f-slide:hover .f-slide-img-box img {
+        transform: scale(1.04);
+      }
+
+      .f-slide-img-box .glyph {
+        font-size: 54px;
+      }
+
+      .f-ad-badge {
+        position: absolute;
+        bottom: 10px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.5);
+        color: #bbb;
+        font-size: 8px;
+        font-weight: 700;
+        padding: 2px 5px;
+        border-radius: 3px;
+        letter-spacing: 0.5px;
+      }
+
+      /* Flipkart Style Pagination Dots */
+      .f-dots {
+        position: absolute;
+        bottom: 10px;
+        left: 35px;
+        display: flex;
+        gap: 5px;
+        z-index: 10;
+      }
+
+      .f-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .f-dot.active {
+        background: var(--marigold, #ffb703);
+        width: 16px;
+        border-radius: 3px;
+      }
+
+      /* ================= trust bar ================= */
+      .trust {
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .trust .wrap {
+        display: flex;
+        justify-content: space-between;
+        padding: 24px 40px;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-size: 13.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+      }
+      .trust-item .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--paper-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--violet);
+        flex-shrink: 0;
+        font-size: 16px;
+      }
+      .trust-item b {
+        color: var(--text);
+      }
+
+      /* ================= section rhythm ================= */
+      .section {
+        padding: 78px 0;
+      }
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 34px;
+      }
+      .sec-head h2 {
+        font-size: 33px;
+        font-weight: 700;
+      }
+      .sec-head .sub {
+        color: var(--text-soft);
+        font-size: 14.5px;
+        margin-top: 8px;
+      }
+      .see-all {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--violet);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* ================= categories (DYNAMIC WITH PADDING & IMAGES) ================= */
+      .cat-scroll {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+      }
+      .cat-card {
+        position: relative;
+        border-radius: 14px;
+        padding: 16px;
+        text-align: left;
+        cursor: pointer;
+        transition: 0.18s;
+        overflow: hidden;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: #fff;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+      }
+      .cat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(27, 17, 48, 0.1);
+      }
+
+      .cat-img-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 12px 12px 36px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+      .cat-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      }
+
+      .cat-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background: linear-gradient(
+          to top,
+          rgba(27, 17, 48, 0.85) 0%,
+          transparent 100%
+        );
+        z-index: 1;
+      }
+
+      .cat-card .name {
+        font-size: 13.5px;
+        font-weight: 700;
+        font-family: "Space Grotesk";
+        position: relative;
+        z-index: 2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ================= product grid (DYNAMIC) ================= */
+      .prod-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .prod-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: 0.18s;
+        position: relative;
+      }
+      .prod-card:hover {
+        box-shadow: 0 22px 40px rgba(27, 17, 48, 0.12);
+        transform: translateY(-5px);
+        border-color: transparent;
+      }
+      .prod-img {
+        height: 190px;
+        position: relative;
+        padding: 10px;
+        background: var(--paper-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .prod-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+      .prod-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 11px;
+        border-radius: 6px;
+        z-index: 2;
+      }
+      .prod-badge.new {
+        background: var(--teal-pop);
+      }
+      .wish {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-soft);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+        cursor: pointer;
+        z-index: 2;
+      }
+      .prod-body {
+        padding: 18px;
+      }
+      .prod-cat {
+        font-size: 11px;
+        color: var(--text-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .prod-name {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 9px;
+        font-family: "Space Grotesk";
+      }
+      .stars {
+        color: var(--marigold-deep);
+        font-size: 12px;
+        margin-bottom: 11px;
+      }
+      .stars span {
+        color: var(--text-soft);
+        margin-left: 4px;
+      }
+      .price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        margin-bottom: 14px;
+      }
+      .price-row .now {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 17px;
+      }
+      .price-row .old {
+        font-family: "IBM Plex Mono";
+        font-size: 12.5px;
+        color: #b4acc7;
+        text-decoration: line-through;
+      }
+      .add-btn {
+        width: 100%;
+        background: var(--paper-2);
+        color: var(--ink);
+        border: none;
+        font-weight: 700;
+        font-size: 13.5px;
+        padding: 11px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .add-btn:hover {
+        background: var(--violet);
+        color: #fff;
+      }
+
+      /* ================= deal banner ================= */
+      .deal {
+        background: linear-gradient(120deg, var(--ink) 0%, var(--ink-2) 100%);
+        border-radius: 20px;
+        color: #fff;
+        display: flex;
+        position: relative;
+        overflow: hidden;
+      }
+      .deal-left {
+        padding: 48px 50px;
+        flex: 1.3;
+      }
+      .deal-right {
+        flex: 1;
+        border-left: 2px dashed rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        position: relative;
+      }
+      .deal-right::before,
+      .deal-right::after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--paper);
+      }
+      .deal-right::before {
+        top: -10px;
+      }
+      .deal-right::after {
+        bottom: -10px;
+      }
+      .deal h3 {
+        font-size: 29px;
+        margin-bottom: 10px;
+        font-family: "Space Grotesk";
+      }
+      .deal p {
+        color: #b7a9d9;
+        font-size: 14.5px;
+        margin-bottom: 22px;
+        max-width: 380px;
+      }
+      .timer {
+        display: flex;
+        gap: 10px;
+      }
+      .timer div {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 12px 15px;
+        text-align: center;
+        min-width: 56px;
+      }
+      .timer b {
+        font-family: "IBM Plex Mono";
+        font-size: 21px;
+        display: block;
+      }
+      .timer span {
+        font-size: 10px;
+        color: #9585b8;
+      }
+      .deal-right .code {
+        font-family: "IBM Plex Mono";
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--marigold);
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+      .deal-right .lbl {
+        font-size: 12px;
+        color: #b7a9d9;
+      }
+
+      /* ================= testimonials ================= */
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .test-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 26px;
+        transition: 0.15s;
+      }
+      .test-card:hover {
+        box-shadow: 0 18px 30px rgba(27, 17, 48, 0.08);
+      }
+      .test-card .stars {
+        margin-bottom: 14px;
+      }
+      .test-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+        margin-bottom: 18px;
+      }
+      .test-user {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        font-family: "Space Grotesk";
+      }
+      .test-user b {
+        font-size: 13px;
+        display: block;
+      }
+      .test-user span {
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+
+      /* ================= newsletter ================= */
+      .news {
+        background: linear-gradient(120deg, var(--violet) 0%, #5427a3 100%);
+        border-radius: 20px;
+        padding: 44px 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .news::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        bottom: -60px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .news h3 {
+        font-size: 23px;
+        margin-bottom: 7px;
+        position: relative;
+        z-index: 2;
+        font-family: "Space Grotesk";
+      }
+      .news p {
+        font-size: 13.5px;
+        color: #e3d9fa;
+        position: relative;
+        z-index: 2;
+      }
+      .news form {
+        display: flex;
+        gap: 10px;
+        position: relative;
+        z-index: 2;
+      }
+      .news input {
+        border: none;
+        outline: none;
+        padding: 0 18px;
+        height: 48px;
+        border-radius: 8px;
+        width: 270px;
+        font-family: "Manrope";
+      }
+      .news button {
+        background: var(--marigold);
+        color: var(--ink);
+        border: none;
+        padding: 0 24px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .news button:hover {
+        background: var(--marigold-deep);
+      }
+
+      /* ================= footer ================= */
+      footer {
+        background: var(--ink);
+        color: #b7a9d9;
+        padding: 60px 0 0;
+        margin-top: 88px;
+      }
+      .foot-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr;
+        gap: 36px;
+        padding-bottom: 44px;
+      }
+      .foot-grid h4 {
+        color: #fff;
+        font-size: 13px;
+        margin-bottom: 18px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-family: "Space Grotesk";
+      }
+      .foot-grid a {
+        display: block;
+        font-size: 13px;
+        color: #8a7cad;
+        margin-bottom: 11px;
+        transition: 0.15s;
+      }
+      .foot-grid a:hover {
+        color: #fff;
+      }
+      .foot-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 22px 0;
+        font-size: 12.5px;
+        display: flex;
+        justify-content: space-between;
+        color: #6e6190;
+      }
+
+      @media (max-width: 1080px) {
+        .cat-scroll {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .prod-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .foot-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .mosaic {
+          display: none;
+        }
+        .deal {
+          flex-direction: column;
+        }
+        .deal-right {
+          border-left: none;
+          border-top: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+        .trust .wrap {
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/messages') %>
+    <header>
+      <div class="topbar">
+        <div class="wrap">
+          <span
+            >Free delivery on orders above ₹499 · Track your order anytime</span
+          >
+          <div style="display: flex; gap: 20px">
+            <a href="#">Sell on ShopKart</a>
+            <a href="/page/faq">Help Centre</a>
+            <a href="#">Download App</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="nav">
+          <a href="/" class="logo"
+            ><%= locals.settings && settings.storeName ? settings.storeName :
+            'Shop' %><span>Kart</span></a
+          >
+          <form
+            action="/products/shop"
+            method="GET"
+            class="search-bar"
+            style="display: flex; align-items: center"
+          >
+            <input
+              type="text"
+              name="search"
+              placeholder="Search for products, brands and categories"
+              value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>"
+              style="flex: 1; border: none; outline: none; padding: 8px 12px"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <div class="nav-actions">
+            <!-- Wishlist -->
+            <a
+              href="/wishlist"
+              class="nav-icon text-decoration-none"
+              style="
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+              "
+            >
+              <span class="ic">♡</span>Wishlist <% if (locals.user && typeof
+              wishlistCount !== 'undefined' && wishlistCount > 0) { %>
+              <span
+                class="badge"
+                style="
+                  background: red;
+                  color: white;
+                  border-radius: 50%;
+                  padding: 2px 6px;
+                  font-size: 10px;
+                "
+                ><%= wishlistCount %></span
+              >
+              <% } %>
+            </a>
+
+            <!-- User Account / Profile with Dropdown -->
+
+            <div
+              class="nav-icon"
+              style="position: relative; display: inline-block"
+            >
+              <% if (locals.user && user) { %>
+
+              <div
+                class="user-dropdown-toggle"
+                onclick="toggleUserDropdown(event)"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  cursor: pointer;
+                  text-align: center;
+                "
+              >
+                <img
+                  src="<%= user.avatar || '/uploads/default-avatar.png' %>"
+                  alt="User"
+                  class="rounded-circle"
+                  width="50"
+                  height="50"
+                  style="
+                    object-fit: cover;
+                    border-radius: 50%;
+                    border: 1px solid #ddd;
+                    margin-bottom: 2px;
+                  "
+                />
+                <span
+                  style="
+                    font-size: 11px;
+                    font-weight: 600;
+                    color: var(--text-color, #333);
+                    max-width: 80px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                  ><%= user.name ? user.name.split(' ')[0] : 'Account' %></span
+                >
+              </div>
+
+              <div
+                id="userDropdownMenu"
+                style="
+                  display: none;
+                  position: absolute;
+                  right: 0;
+                  top: 50px;
+                  background: #fff;
+                  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+                  border-radius: 8px;
+                  width: 140px;
+                  z-index: 1000;
+                  overflow: hidden;
+                "
+              >
+                <a
+                  href="/account"
+                  style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                    transition: background 0.2s;
+                  "
+                  >My Account</a
+                >
+                <a
+                  href="/logout"
+                  style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #e74c3c;
+                    text-decoration: none;
+                    font-size: 13px;
+                    transition: background 0.2s;
+                  "
+                  >Logout</a
+                >
+              </div>
+              <% } else { %>
+
+              <a
+                href=""
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  text-decoration: none;
+                  text-align: center;
+                "
+              >
+                <span class="ic" style="font-size: 18px; margin-bottom: 2px"
+                  >👤</span
+                >
+                <div
+                  style="
+                    display: flex;
+                    gap: 4px;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <a href="/login">
+                    <span
+                      style="
+                        color: var(--text-soft);
+                        font-weight: 700;
+                        font-size: 11px;
+                      "
+                      >Login</span
+                    ></a
+                  >
+                  <span style="color: var(--line); font-size: 11px">/</span>
+                  <a href="/register">
+                    <span
+                      style="
+                        color: var(--violet);
+                        font-weight: 700;
+                        font-size: 11px;
+                      "
+                      >Register</span
+                    ></a
+                  >
+                </div>
+              </a>
+              <% } %>
+            </div>
+
+            <!-- Cart -->
+            <a
+              href="/cart"
+              class="nav-icon text-decoration-none"
+              style="
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+              "
+            >
+              <span class="ic">🛒</span>Cart <% if (locals.user && typeof
+              cartCount !== 'undefined' && cartCount > 0) { %>
+              <span
+                class="badge"
+                style="
+                  background: red;
+                  color: white;
+                  border-radius: 50%;
+                  padding: 2px 6px;
+                  font-size: 10px;
+                "
+                ><%= cartCount %></span
+              >
+              <% } %>
+            </a>
+          </div>
+        </div>
+        <div class="cat-strip">
+          <% if (typeof categories !== 'undefined' && categories.length > 0) {
+          %> <% categories.forEach(cat => { %>
+          <a href="/products/category/<%= cat._id %>"><%= cat.name %></a>
+          <% }) %> <% } %>
+
+          <!-- Deals of the Day  -->
+          <a href="/deals" style="color: var(--rose); font-weight: 700"
+            >Deals of the Day</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <% if (settings.marqueeAnnouncements && settings.marqueeAnnouncements.length
+    > 0) { %>
+    <div
+      class="marquee-wrapper"
+      style="
+        background: #111;
+        color: #fff;
+        padding: 10px 0;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+      "
+    >
+      <div
+        class="marquee-track"
+        style="
+          display: inline-block;
+          white-space: nowrap;
+          animation: scrollMarquee 25s linear infinite;
+        "
+      >
+        <!-- First Set of Announcements -->
+        <% settings.marqueeAnnouncements.forEach((item, index) => { %>
+        <span style="display: inline-block; margin-right: 10px"
+          ><%- item.text %></span
+        >
+        <span style="display: inline-block; margin-right: 10px; color: #888"
+          >·</span
+        >
+        <% }) %>
+
+        <!-- Duplicate Set for Seamless Infinite Loop -->
+        <% settings.marqueeAnnouncements.forEach((item, index) => { %>
+        <span style="display: inline-block; margin-right: 10px"
+          ><%- item.text %></span
+        >
+        <span style="display: inline-block; margin-right: 10px; color: #888"
+          >·</span
+        >
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- CSS Keyframes for Continuous Smooth Scroll -->
+    <style>
+      @keyframes scrollMarquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Pause animation when user hovers over the marquee */
+      .marquee-wrapper:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    </style>
+    <% } %>
+
+    <!-- hero-section -->
+
+    <section class="hero-banner-section">
+      <div class="wrap hero-wrap">
+        <!-- Left Text Content -->
+        <div class="hero-text-content">
+          <span class="stub">🎉 FESTIVE SALE · UP TO 60% OFF</span>
+          <h1>
+            Everything you<br />need, <em>delivered</em><br />to your door.
+          </h1>
+          <p>
+            <% if (locals.settings && settings.storeDescription) { %> <%=
+            settings.storeDescription %> <% } else { %> From daily essentials to
+            festive picks — shop 50,000+ products across electronics, fashion,
+            home and grocery, all in one cart. <% } %>
+          </p>
+
+          <div class="hero-ctas">
+            <a
+              href="/admin/products/shop"
+              class="btn-primary text-decoration-none d-inline-flex align-items-center justify-content-center"
+            >
+              Start Shopping
+            </a>
+            <a
+              href="/deals"
+              class="btn-ghost text-decoration-none d-inline-flex align-items-center justify-content-center"
+            >
+              Explore Deals
+            </a>
+          </div>
+
+          <!-- Stats exact placement -->
+          <div class="hero-stats">
+            <div>
+              <b><%= totalProductsCount.toLocaleString() %>+</b>
+              <span>Products Listed</span>
+            </div>
+            <div>
+              <b><%= totalCustomers.toLocaleString() %></b>
+              <span>Happy Customers</span>
+            </div>
+            <div>
+              <b>
+                <%= (typeof avgRating !== 'undefined') ? avgRating : '4.7' %>
+                <%# Dynamic Star Rating Generation inside Hero Section %> <% let
+                currentRating = (typeof avgRating !== 'undefined') ?
+                Math.round(avgRating) : 5; %>
+                <span
+                  class="stars-container"
+                  style="color: #ffb238; font-size: 14px; margin-left: 4px"
+                >
+                  <% for(let i = 1; i <= 5; i++) { %> <%= i <= currentRating ?
+                  '★' : '☆' %> <% } %>
+                </span>
+              </b>
+              <span>Average Rating</span>
+            </div>
+            <div>
+              <b>24/7</b>
+              <span>Customer Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Flipkart Style Wide Banner Slider -->
+        <div class="flipkart-slider-container">
+          <div class="flipkart-slider-track" id="heroSlider">
+            <% if (locals.featuredProducts && featuredProducts.length > 0) { %>
+            <% featuredProducts.forEach((product) => { %>
+            <div
+              class="f-slide"
+              onclick="window.location.href='/products/details/<%= product._id %>'"
+            >
+              <div class="f-slide-info">
+                <span class="f-brand">
+                  <%= product.brand ? product.brand.name : 'FEATURED DEAL' %>
+                </span>
+                <h3><%= product.name %></h3>
+                <p class="f-price-tag">From ₹<%= product.price %></p>
+                <span class="f-cta-link">Shop now &rarr;</span>
+              </div>
+              <div class="f-slide-img-box">
+                <% if (product.images && product.images.length > 0) { %>
+                <img src="<%= product.images[0] %>" alt="<%= product.name %>" />
+                <% } else if (product.thumbnail) { %>
+                <img src="<%= product.thumbnail %>" alt="<%= product.name %>" />
+                <% } else { %>
+                <span class="glyph">🛍️</span>
+                <% } %>
+              </div>
+              <span class="f-ad-badge">AD</span>
+            </div>
+            <% }) %> <% } else { %>
+            <!-- Fallback Flipkart Style Slide -->
+            <div class="f-slide">
+              <div class="f-slide-info">
+                <span class="f-brand">SAMSUNG</span>
+                <h3>Galaxy Z Fold Series<br />From ₹1,70,999*</h3>
+                <p class="f-price-tag">Top Deals Live</p>
+                <span class="f-cta-link">Pre-order now &rarr;</span>
+              </div>
+              <div class="f-slide-img-box">
+                <span class="glyph">📱</span>
+              </div>
+              <span class="f-ad-badge">AD</span>
+            </div>
+            <% } %>
+          </div>
+
+          <!-- Slider Navigation Dots -->
+          <div class="f-dots" id="sliderDots">
+            <% if (locals.featuredProducts && featuredProducts.length > 0) { %>
+            <% featuredProducts.forEach((_, index) => { %>
+            <span
+              class="f-dot <%= index === 0 ? 'active' : '' %>"
+              onclick="currentSlide(<%= index %>)"
+            ></span>
+            <% }) %> <% } else { %>
+            <span class="f-dot active" onclick="currentSlide(0)"></span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- trust -->
+    <div class="trust">
+      <div class="wrap">
+        <div class="trust-item">
+          <span class="ic">🚚</span> <b>Free delivery</b>&nbsp;above ₹<%=
+          settings.freeDeliveryLimit || 499 %>
+        </div>
+        <div class="trust-item">
+          <span class="ic">↩</span>
+          <b><%= settings.returnDays || 7 %>-day</b>&nbsp;easy returns
+        </div>
+        <div class="trust-item">
+          <span class="ic">🔒</span> <b>100%</b>&nbsp;secure payments
+        </div>
+        <div class="trust-item">
+          <span class="ic">☎</span> <b>24/7</b>&nbsp;customer support
+        </div>
+      </div>
+    </div>
+    <!-- ================= DYNAMIC CATEGORIES SECTION WITH IMAGES ================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Shop by Category</h2>
+            <div class="sub">
+              Curated collections across everyday essentials
+            </div>
+          </div>
+          <a class="see-all" href="#">View all categories →</a>
+        </div>
+        <div class="cat-scroll">
+          <% if (locals.categories && categories.length > 0) { %> <%
+          categories.forEach((cat) => { %>
+          <a href="/products?category=<%= cat._id %>" class="cat-card">
+            <div class="cat-img-wrap">
+              <img
+                src="<%= cat.image || cat.thumbnail || 'https://via.placeholder.com/150' %>"
+                alt="<%= cat.name %>"
+              />
+            </div>
+            <div class="name"><%= cat.name %></div>
+          </a>
+          <% }) %> <% } else { %>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Electronics" />
+            </div>
+            <div class="name">Electronics</div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Fashion" />
+            </div>
+            <div class="name">Fashion</div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Home & Kitchen" />
+            </div>
+            <div class="name">Home & Kitchen</div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Beauty" />
+            </div>
+            <div class="name">Beauty</div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Grocery" />
+            </div>
+            <div class="name">Grocery</div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="cat-img-wrap">
+              <img src="https://via.placeholder.com/150" alt="Sports" />
+            </div>
+            <div class="name">Sports</div>
+          </a>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DYNAMIC PRODUCTS SECTION ================= -->
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Trending Products</h2>
+            <div class="sub">Best sellers picked by our shoppers this week</div>
+          </div>
+          <a class="see-all" href="#">See all products →</a>
+        </div>
+        <div class="prod-grid">
+          <% if (locals.featuredProducts && featuredProducts.length > 0) { %> <%
+          featuredProducts.forEach(prod => { %>
+          <div class="prod-card">
+            <div class="prod-img">
+              <span class="prod-badge">HOT</span>
+              <span class="wish">♡</span>
+              <img
+                src="<%= prod.thumbnail || (prod.images && prod.images[0]) || 'https://via.placeholder.com/150' %>"
+                alt="<%= prod.title || prod.name %>"
+              />
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">
+                <%= prod.category ? prod.category.name : 'General' %>
+              </div>
+              <div class="prod-name"><%= prod.title || prod.name %></div>
+              <div class="stars">
+                <% let pRating = (prod && prod.avgRating) ?
+                Math.round(prod.avgRating) : 0; %> <% for(let i = 1; i <= 5;
+                i++) { %>
+                <span
+                  class="<%= i <= pRating ? 'star-filled' : 'star-empty' %>"
+                >
+                  <%= i <= pRating ? '★' : '☆' %>
+                </span>
+                <% } %>
+
+                <span
+                  >(<%= (prod && prod.reviewCount) ? prod.reviewCount : 0
+                  %>)</span
+                >
+              </div>
+              <div class="price-row">
+                <span class="now">₹<%= prod.price || prod.sellingPrice %></span>
+                <% if (prod.oldPrice) { %>
+                <span class="old">₹<%= prod.oldPrice %></span>
+                <% } %>
+              </div>
+              <a href="/products/details/<%= prod._id %>"
+                ><button class="add-btn">View</button></a
+              >
+            </div>
+          </div>
+          <% }) %> <% } else { %>
+          <div class="prod-card">
+            <div class="prod-img">
+              <span class="prod-badge">-30%</span><span class="wish">♡</span>
+              <div class="swatch sw-4"><span class="glyph">⌚</span></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Electronics</div>
+              <div class="prod-name">Smart Fitness Watch</div>
+              <div class="stars">★★★★☆ <span>(214)</span></div>
+              <div class="price-row">
+                <span class="now">₹3,499</span><span class="old">₹4,999</span>
+              </div>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <span class="prod-badge new">NEW</span><span class="wish">♡</span>
+              <div class="swatch sw-3"><span class="glyph">👕</span></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Fashion</div>
+              <div class="prod-name">Cotton Casual Shirt</div>
+              <div class="stars">★★★★★ <span>(89)</span></div>
+              <div class="price-row"><span class="now">₹899</span></div>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <span class="prod-badge">-15%</span><span class="wish">♡</span>
+              <div class="swatch sw-5"><span class="glyph">🍳</span></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Home & Kitchen</div>
+              <div class="prod-name">Non-stick Cookware Set</div>
+              <div class="stars">★★★★☆ <span>(342)</span></div>
+              <div class="price-row">
+                <span class="now">₹1,699</span><span class="old">₹1,999</span>
+              </div>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <span class="wish">♡</span>
+              <div class="swatch sw-6"><span class="glyph">🧴</span></div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-cat">Beauty</div>
+              <div class="prod-name">Vitamin C Face Serum</div>
+              <div class="stars">★★★★★ <span>(501)</span></div>
+              <div class="price-row"><span class="now">₹549</span></div>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="deal">
+          <div class="deal-left">
+            <!-- Deal Badge Text -->
+            <span
+              class="stub"
+              style="border-color: var(--marigold); color: var(--marigold)"
+              ><%= settings.dealBadgeText || 'DEAL OF THE DAY' %></span
+            >
+
+            <!-- Deal Title -->
+            <h3 style="margin-top: 16px">
+              <%= settings.dealTitle || 'Home Theatre System — flat 40% off' %>
+            </h3>
+
+            <!-- Deal Description (Single Line Fixed) -->
+            <p>
+              <%= (typeof settings !== 'undefined' && settings.dealDescription)
+              ? settings.dealDescription : `Limited stock. Grab it before the
+              timer runs out and the price resets.` %>
+            </p>
+
+            <!-- Button with Dynamic Link -->
+            <a
+              href="<%= settings.dealLink || '#' %>"
+              class="btn-primary"
+              style="
+                display: inline-block;
+                text-decoration: none;
+                text-align: center;
+              "
+              >Grab the Deal</a
+            >
+          </div>
+
+          <div class="deal-right">
+            <!-- Coupon Code -->
+            <div class="code"><%= settings.dealCouponCode || 'SAVE40' %></div>
+            <div class="lbl">Apply at checkout</div>
+
+            <!-- Dynamic Countdown Timer -->
+            <div
+              class="timer"
+              id="deal-timer"
+              style="margin-top: 20px"
+              data-endtime="<%= settings.dealEndTime || '' %>"
+            >
+              <div><b id="deal-hours">00</b><span>HRS</span></div>
+              <div><b id="deal-mins">00</b><span>MIN</span></div>
+              <div><b id="deal-secs">00</b><span>SEC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>What Shoppers Say</h2>
+            <div class="sub">Real reviews from verified ShopKart buyers</div>
+          </div>
+        </div>
+        <div class="test-grid">
+          <% if (typeof reviews !== 'undefined' && reviews.length > 0) { %> <%
+          reviews.forEach(review => { %>
+          <div class="test-card">
+            <div class="stars">
+              <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating)
+              %>
+            </div>
+            <p>
+              "<% if (review.comment) { %><%= review.comment %><% } else if
+              (review.title) { %><%= review.title %><% } else { %>Amazing
+              product and great service!<% } %>"
+            </p>
+            <p>
+              "<% if (review.comment) { %><%= review.comment %><% } else if
+              (review.title) { %><%= review.title %><% } else { %>Amazing
+              product and great service!<% } %>"
+            </p>
+            <div class="test-user">
+              <% let fullName = (review.userId && review.userId.name) ?
+              review.userId.name : 'Verified Buyer'; let firstLetter =
+              fullName.charAt(0).toUpperCase(); let lastLetter =
+              fullName.trim().length > 1 ?
+              fullName.trim().slice(-1).toUpperCase() : ''; let initials =
+              firstLetter + lastLetter; %>
+              <div class="avatar" style="background: var(--violet)">
+                <%= initials %>
+              </div>
+              <div>
+                <b><%= fullName %></b>
+                <span>Verified Buyer</span>
+              </div>
+            </div>
+          </div>
+          <% }) %> <% } else { %>
+          <!-- Fallback Static Cards (Jodi database-e review na thake) -->
+          <div class="test-card">
+            <div class="stars">★★★★★</div>
+            <p>
+              "Delivery was faster than expected and the packaging was solid. My
+              go-to app for monthly grocery runs now."
+            </p>
+            <div class="test-user">
+              <div class="avatar" style="background: var(--violet)">RS</div>
+              <div><b>Ritika Sharma</b><span>Verified Buyer</span></div>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="news">
+          <div>
+            <h3>
+              <%= settings.newsletterTitle || 'Get ₹100 off your first order' %>
+            </h3>
+            <p>
+              <%= (typeof settings !== 'undefined' &&
+              settings.newsletterDescription) ? settings.newsletterDescription :
+              `Subscribe for early access to deals, restocks and price drops.`
+              %>
+            </p>
+          </div>
+          <form id="newsletter-form">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+              "
+            >
+              <div style="display: flex; gap: 10px">
+                <input
+                  type="email"
+                  name="email"
+                  id="newsletter-email"
+                  placeholder="Enter your email"
+                  required
+                  style="
+                    flex: 1;
+                    padding: 12px;
+                    border-radius: 8px;
+                    border: 1px solid #ccc;
+                  "
+                />
+                <button
+                  type="submit"
+                  style="padding: 12px 20px; cursor: pointer"
+                >
+                  Subscribe
+                </button>
+              </div>
+              <!-- Flash Message Display Area -->
+              <div
+                id="newsletter-msg"
+                style="font-size: 13px; font-weight: 600; display: none"
+              ></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a
+              href="/"
+              class="logo"
+              style="color: #fff; margin-bottom: 16px; display: block"
+              ><%= locals.settings && settings.storeName ? settings.storeName :
+              'Shop' %><span>Kart</span></a
+            >
+            <p style="font-size: 13px; color: #8a7cad; max-width: 250px">
+              Your one-stop platform for electronics, fashion, home essentials
+              and daily grocery — delivered fast, priced fair.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <a href="#">Electronics</a><a href="#">Fashion</a
+            ><a href="#">Grocery</a><a href="#">Deals</a>
+          </div>
+          <div>
+            <h4>Account</h4>
+            <a href="#">Orders</a><a href="#">Wishlist</a
+            ><a href="#">Addresses</a><a href="#">Track Order</a>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <a href="/page/faq">Help Centre</a><a href="#">Returns</a
+            ><a href="/page/contact-us">Contact Us</a
+            ><a href="/page/faq">FAQs</a>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <a href="/page/about-us">About Us</a><a href="#">Sell on ShopKart</a
+            ><a href="#">Careers</a
+            ><a href="/page/privacy-policy">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span
+            >© 2026 <%= locals.settings && settings.storeName ?
+            settings.storeName : 'ShopKart' %>. All rights reserved.</span
+          >
+          <span>Made for shoppers who want it simple.</span>
+        </div>
+      </div>
+    </footer>
+
+    <%- include('./partials/chatbot') %>
+    
+    <script>
+      // flash-message
+
+      // slider
+      let currentSlideIndex = 0;
+      const slides = document.querySelectorAll(".f-slide");
+      const dots = document.querySelectorAll(".f-dot");
+      const track = document.getElementById("heroSlider");
+
+      function updateSlider() {
+        if (!track || slides.length === 0) return;
+        track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentSlideIndex);
+        });
+      }
+
+      function nextSlide() {
+        if (slides.length <= 1) return;
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        updateSlider();
+      }
+
+      function currentSlide(n) {
+        currentSlideIndex = n;
+        updateSlider();
+      }
+
+      if (slides.length > 1) {
+        setInterval(nextSlide, 4500);
+      }
+      // grabe-the deal
+      document.addEventListener("DOMContentLoaded", function () {
+        const timerEl = document.getElementById("deal-timer");
+        if (!timerEl) return;
+
+        const endTimeAttr = timerEl.getAttribute("data-endtime");
+        if (!endTimeAttr) return;
+
+        const targetTime = new Date(endTimeAttr).getTime();
+
+        function updateTimer() {
+          const now = new Date().getTime();
+          const difference = targetTime - now;
+
+          if (difference <= 0) {
+            document.getElementById("deal-hours").innerText = "00";
+            document.getElementById("deal-mins").innerText = "00";
+            document.getElementById("deal-secs").innerText = "00";
+            return;
+          }
+
+          const hours = Math.floor(
+            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutes = Math.floor(
+            (difference % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+          document.getElementById("deal-hours").innerText = String(
+            hours
+          ).padStart(2, "0");
+          document.getElementById("deal-mins").innerText = String(
+            minutes
+          ).padStart(2, "0");
+          document.getElementById("deal-secs").innerText = String(
+            seconds
+          ).padStart(2, "0");
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      });
+      // new-subcribe
+      document.addEventListener("DOMContentLoaded", function () {
+        const newsletterForm = document.getElementById("newsletter-form");
+        if (newsletterForm) {
+          newsletterForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const emailInput = document.getElementById("newsletter-email");
+            const msgBox = document.getElementById("newsletter-msg");
+            const email = emailInput.value;
+
+            msgBox.style.display = "none";
+
+            try {
+              const response = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+              });
+              const data = await response.json();
+
+              msgBox.style.display = "block";
+              if (data.success) {
+                msgBox.style.color = "#17b394"; // Success color
+                msgBox.innerText = data.message || "Successfully subscribed!";
+                emailInput.value = "";
+              } else {
+                msgBox.style.color = "#ff4b72"; // Error color
+                msgBox.innerText = data.message || "Something went wrong.";
+              }
+            } catch (error) {
+              console.error("Error:", error);
+              msgBox.style.display = "block";
+              msgBox.style.color = "#ff4b72";
+              msgBox.innerText = "Failed to subscribe. Please try again.";
+            }
+          });
+        }
+      });
+      // dropdown-toggle
+      function toggleUserDropdown(event) {
+        event.stopPropagation();
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu) {
+          menu.style.display =
+            menu.style.display === "block" ? "none" : "block";
+        }
+      }
+
+      window.addEventListener("click", function () {
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu) {
+          menu.style.display = "none";
+        }
+      });
+
+        // Wishlist Toggle
+      function toggleWishlist(productId) {
+        fetch("/wishlist/toggle", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message, "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast("Please login first to use wishlist!", "error");
+              setTimeout(() => (location.href = "/login"), 1000);
+            }
+          })
+          .catch((err) => console.error(err));
+      }
+
+      // Add to Cart via AJAX with Toastify
+      function addToCart(productId) {
+        fetch("/cart/add", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId, quantity: 1 }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message || "Product added to cart!", "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast(data.message || "Please login first!", "error");
+              if (
+                data.message &&
+                data.message.toLowerCase().includes("login")
+              ) {
+                setTimeout(() => (location.href = "/login"), 1000);
+              }
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          });
+      }
+    </script>
+  </body>
+</html>

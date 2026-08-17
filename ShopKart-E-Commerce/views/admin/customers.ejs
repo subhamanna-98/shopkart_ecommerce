@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Customers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --marigold-deep:#E89A1C;
+    --rose:#FF4B72; --teal-pop:#17B394; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+  /* সাইডবার ফিক্সড ও হাইট প্রবলেম সমাধান */
+  .sidebar{ background:var(--ink); color:#BBA9DE; padding:26px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .logo{ font-family:'Space Grotesk'; font-weight:700; font-size:21px; color:#fff; padding:0 10px 28px; display:block; }
+  .logo span{ color:var(--rose); }
+  .role-chip{ margin:0 10px 24px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:9px; padding:11px 12px; display:flex; align-items:center; gap:10px;}
+  .role-chip .av{ width:32px; height:32px; border-radius:8px; background:var(--marigold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;}
+  .role-chip b{ font-size:12.5px; color:#fff; display:block; }
+  .role-chip span{ font-size:10.5px; color:#9585B8; }
+  .nav-group{ margin-bottom:22px; }
+  .nav-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#5F5286; padding:0 10px; margin-bottom:9px; font-weight:700;}
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; margin-bottom:2px; cursor:pointer; color:#BBA9DE; }
+  .nav-item .ic{ width:18px; text-align:center; opacity:.9; }
+  .nav-item:hover{ background:rgba(255,255,255,0.05); color:#fff; }
+  .nav-item.active{ background:var(--violet); color:#fff; }
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--text-soft); font-weight:500; margin-top:2px;}
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+
+  .content{ padding:30px; }
+
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:22px; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .stat-card .label{ font-size:12px; color:var(--text-soft); font-weight:600; margin-bottom:8px;}
+  .stat-card .value{ font-family:'Space Grotesk'; font-size:23px; font-weight:700; }
+  .stat-card .trend{ font-size:11.5px; font-weight:700; color:var(--teal-pop); }
+
+  .toolbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:16px; }
+  .search-box{ display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:9px; padding:0 14px; height:42px; width:320px; background:#fff; }
+  .search-box input{ border:none; outline:none; flex:1; font-size:13.5px; }
+  .btn-outline{ background:#fff; border:1.5px solid var(--line); color:var(--text); font-weight:700; font-size:13px; padding:10px 16px; border-radius:9px; cursor:pointer;}
+
+  .filter-chips{ display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .fchip{ padding:8px 16px; border-radius:20px; font-size:12.5px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft);}
+  .fchip.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; padding:16px; border-bottom:1px solid var(--line); background:var(--paper-2); }
+  td{ padding:14px 16px; border-bottom:1px solid var(--paper-2); font-size:13px; }
+  tbody tr:hover{ background:var(--paper-2); }
+  tr:last-child td{ border-bottom:none; }
+  .cust-cell{ display:flex; align-items:center; gap:12px; }
+  .cust-avatar{ width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:#fff; flex-shrink:0;}
+  .cust-cell b{ font-size:13.5px; display:block; }
+  .cust-cell span{ font-size:11.5px; color:var(--text-soft); }
+  .segment-badge{ font-size:11px; font-weight:700; padding:5px 11px; border-radius:20px; display:inline-block;}
+  .segment-badge.new{ background:#EFE7FB; color:var(--violet); }
+  .segment-badge.repeat{ background:#E9F9F3; color:var(--teal-pop); }
+  .segment-badge.loyal{ background:#FFF3DE; color:var(--marigold-deep); }
+  .segment-badge.vip{ background:#FFE9EE; color:var(--rose); }
+  .status-dot{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-soft); }
+  .status-dot .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal-pop); }
+  .status-dot.blocked .dot{ background:var(--rose); }
+  .amt{ font-family:'IBM Plex Mono'; font-weight:600; }
+  .row-actions{ display:flex; gap:8px; }
+  .icon-action{ width:30px; height:30px; border-radius:7px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; color:var(--text-soft); border:none;}
+  .icon-action:hover{ background:var(--violet); color:#fff; }
+  .pagination-bar{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--text-soft);}
+  .pg-btns{ display:flex; gap:6px; }
+  .pg{ width:32px; height:32px; border-radius:7px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; cursor:pointer;}
+  .pg.active{ background:var(--violet); color:#fff; border-color:var(--violet); }
+
+  /* কাস্টমার ডিটেইলস মডেল (Popup Modal) ডিজাইন */
+  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(27,17,48,0.6); z-index:100; justify-content:flex-end; }
+  .modal-container { width:450px; background:#fff; height:100%; padding:30px; overflow-y:auto; box-shadow:-5px 0 25px rgba(0,0,0,0.1); animation:slideIn 0.3s ease; }
+  @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:15px; }
+  .close-btn { background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-soft); }
+  .modal-body p { margin-bottom:10px; font-size:13.5px; }
+  .modal-body b { color: var(--ink); }
+  .address-box { background: var(--paper-2); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  
+
+  <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item active"
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+  <div class="main">
+    <div class="topbar">
+      <div><h1>Customers</h1><div class="sub">View and manage your customer base</div></div>
+      <div class="avatar">SA</div>
+    </div>
+
+    <div class="content">
+
+    
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total Customers</div><div class="value mono"><%= totalCustomers || 0 %></div><div class="trend">Registered base</div></div>
+        <div class="stat-card"><div class="label">Repeat Customers</div><div class="value mono"><%= typeof repeatCount !== 'undefined' ? repeatCount : 0 %></div><div class="trend">Active buyers</div></div>
+        <div class="stat-card"><div class="label">Avg. Lifetime Value</div><div class="value mono">₹<%= typeof avgLTV !== 'undefined' ? avgLTV : 0 %></div><div class="trend">Per customer</div></div>
+        <div class="stat-card"><div class="label">Blocked Accounts</div><div class="value mono" style="color:var(--rose);"><%= blockedCount || 0 %></div><div class="trend" style="color:var(--text-soft);">Flagged for review</div></div>
+      </div>
+
+    
+      <form action="/admin/customers" method="GET" class="toolbar">
+        <div class="search-box">
+          🔍 
+          <input type="text" name="search" value="<%= searchQuery || '' %>" placeholder="Search by name, email, or phone..." />
+        </div>
+        <input type="hidden" name="filter" value="<%= filterSegment || 'All' %>">
+        <button type="submit" class="btn-outline" style="display:none;">Search</button>
+        <a href="/admin/customers" class="btn-outline">⬇ Reset Filters</a>
+      </form>
+
+     
+      <div class="filter-chips">
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=All" class="fchip <%= (!filterSegment || filterSegment === 'All') ? 'active' : '' %>">All (<%= totalCustomers || 0 %>)</a>
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=New" class="fchip <%= filterSegment === 'New' ? 'active' : '' %>">New</a>
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=Repeat" class="fchip <%= filterSegment === 'Repeat' ? 'active' : '' %>">Repeat</a>
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=Loyal" class="fchip <%= filterSegment === 'Loyal' ? 'active' : '' %>">Loyal</a>
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=VIP" class="fchip <%= filterSegment === 'VIP' ? 'active' : '' %>">VIP</a>
+        <a href="/admin/customers?search=<%= searchQuery %>&filter=Blocked" class="fchip <%= filterSegment === 'Blocked' ? 'active' : '' %>">Blocked (<%= blockedCount || 0 %>)</a>
+      </div>
+
+    
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Contact</th><th>Orders</th><th>Total Spent</th><th>Segment</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <% if (customers && customers.length > 0) { %>
+              <% customers.forEach((cust) => { %>
+                <tr>
+                  <td>
+                    <div class="cust-cell">
+                      <div class="cust-avatar" style="background:var(--violet);">
+                        <%= cust.name ? cust.name.substring(0, 2).toUpperCase() : 'US' %>
+                      </div>
+                      <div>
+                        <b><%= cust.name || 'N/A' %></b>
+                        <span>ID: <%= cust._id.toString().slice(-6) %></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><%= cust.email || 'N/A' %></td>
+                  <td><%= cust.orderCount || 0 %></td>
+                  <td class="amt">₹<%= cust.totalSpent || 0 %></td>
+                  <td>
+                    <% let seg = cust.segment || 'New'; %>
+                    <span class="segment-badge <%= seg.toLowerCase() %>"><%= seg %></span>
+                  </td>
+                  <td>
+                    <span class="status-dot <%= cust.isBlocked ? 'blocked' : '' %>">
+                      <span class="dot"></span><%= cust.isBlocked ? 'Blocked' : 'Active' %>
+                    </span>
+                  </td>
+                  <td><%= new Date(cust.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) %></td>
+                  <td>
+                    <div class="row-actions">
+                    
+                      <button type="button" class="icon-action" onclick="openCustomerModal('<%= cust.name %>', '<%= cust.email %>', '<%= cust.phone %>', '<%= cust.orderCount %>', '<%= cust.totalSpent %>', '<%= cust.isBlocked %>', '<%= JSON.stringify(cust.addresses || []) %>')">👁</button>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="8" style="text-align:center; padding:20px; color:var(--text-soft);">No customers found.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+
+       
+        <div class="pagination-bar">
+          <span>Showing page <%= currentPage %> of <%= totalPages || 1 %> (Total: <%= totalCustomers || 0 %> customers)</span>
+          <div class="pg-btns">
+            <% if (currentPage > 1) { %>
+              <a href="/admin/customers?page=<%= currentPage - 1 %>&search=<%= searchQuery %>&filter=<%= filterSegment %>" class="pg">←</a>
+            <% } %>
+
+            <% for(let i = 1; i <= totalPages; i++) { %>
+              <a href="/admin/customers?page=<%= i %>&search=<%= searchQuery %>&filter=<%= filterSegment %>" class="pg <%= currentPage === i ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+
+            <% if (currentPage < totalPages) { %>
+              <a href="/admin/customers?page=<%= currentPage + 1 %>&search=<%= searchQuery %>&filter=<%= filterSegment %>" class="pg">→</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div id="customerModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2>Customer Details</h2>
+      <button class="close-btn" onclick="closeCustomerModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBodyContent">
+      
+    </div>
+  </div>
+</div>
+
+<script>
+  function openCustomerModal(name, email, phone, orders, spent, isBlocked, addressesStr) {
+    const modal = document.getElementById('customerModal');
+    const content = document.getElementById('modalBodyContent');
+    
+    let addresses = [];
+    try {
+      addresses = JSON.parse(addressesStr);
+    } catch(e) { addresses = []; }
+
+    let addressHtml = addresses.length > 0 ? addresses.map(addr => `
+      <div class="address-box">
+        <b>${addr.title || 'Address'}:</b> ${addr.street}, ${addr.city}, ${addr.state} - ${addr.zipCode}<br>
+        <small>Phone: ${addr.phone}</small>
+      </div>
+    `).join('') : '<p style="color:var(--text-soft);">No saved addresses found.</p>';
+
+    content.innerHTML = `
+      <p><b>Name:</b> ${name}</p>
+      <p><b>Email:</b> ${email}</p>
+      <p><b>Phone:</b> ${phone || 'N/A'}</p>
+      <p><b>Total Orders:</b> ${orders}</p>
+      <p><b>Total Spent:</b> ₹${spent}</p>
+      <p><b>Status:</b> <span style="color:${isBlocked === 'true' ? 'var(--rose)' : 'var(--teal-pop)'}; font-weight:700;">${isBlocked === 'true' ? 'Blocked' : 'Active'}</span></p>
+      <hr style="margin:15px 0; border:0; border-top:1px solid var(--line);">
+      <h3 style="font-size:15px; margin-bottom:10px;">Saved Addresses</h3>
+      ${addressHtml}
+    `;
+
+    modal.style.display = 'flex';
+  }
+
+  function closeCustomerModal() {
+    document.getElementById('customerModal').style.display = 'none';
+  }
+
+  window.onclick = function(event) {
+    let modal = document.getElementById('customerModal');
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Contact Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-3:#1C3560; --gold:#C99A3E; --gold-light:#E4BC6B;
+    --coral:#E85D4E; --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF; --shadow-sm:0 2px 8px rgba(11,26,51,0.06); --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+  .nav-links{ display:flex; gap:30px; font-size:13.5px; font-weight:600; color:var(--text-soft); }
+
+  .hero{ background:linear-gradient(120deg, var(--navy) 0%, var(--navy-3) 100%); color:#fff; padding:60px 0; text-align:center; }
+  .crumb{ font-size:12.5px; color:#8FA0BC; margin-bottom:16px; }
+  .crumb span{ color:var(--gold-light); font-weight:600; }
+  .hero h1{ font-size:36px; margin-bottom:12px; }
+  .hero p{ color:#AAB8CC; font-size:15px; }
+
+  .section{ padding:60px 0; }
+  .contact-layout{ display:grid; grid-template-columns:1fr 1.2fr; gap:40px; }
+
+  .info-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; gap:16px; align-items:flex-start; margin-bottom:16px;}
+  .info-card .ic{ width:46px; height:46px; border-radius:12px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0; color:var(--gold);}
+  .info-card b{ font-size:14.5px; color:var(--navy); display:block; margin-bottom:5px; }
+  .info-card p{ font-size:13px; color:var(--text-soft); }
+  .info-card .hours{ font-size:12px; color:var(--gold); font-weight:700; margin-top:6px; }
+
+  .form-panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; box-shadow:var(--shadow-md); }
+  .form-panel h3{ font-size:19px; color:var(--navy); margin-bottom:6px; }
+  .form-panel .sub{ font-size:13px; color:var(--text-soft); margin-bottom:26px; }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field{ margin-bottom:18px; }
+  .field label{ font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:8px; display:block;}
+  .field input, .field select, .field textarea{ width:100%; border:1.5px solid var(--line); border-radius:9px; padding:12px 14px; font-size:13.5px; font-family:'Inter'; outline:none; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--navy); }
+  .field textarea{ min-height:120px; resize:vertical; }
+  .btn-submit{ background:var(--navy); color:#fff; border:none; padding:14px 28px; border-radius:9px; font-weight:700; font-size:14px; cursor:pointer; width:100%;}
+
+  .map-box{ height:220px; border-radius:14px; background:linear-gradient(150deg,#E4EEE7,#B9D3C1); display:flex; align-items:center; justify-content:center; font-size:34px; margin-top:16px;}
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px; margin-top:40px;}
+
+  @media(max-width:900px){
+    .contact-layout{ grid-template-columns:1fr; }
+    .field-row{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo">Shop<span>Kart</span></a>
+      <div class="nav-links">
+        <a href="/page/about-us">About Us</a>
+        <a href="/page/contact-us">Contact Us</a>
+        <a href="/page/faq">FAQ</a>
+         <a href="/page/privacy-policy">Privacy Policy</a>
+         <a href="/page/terms-conditions">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="crumb">Home / <span>Contact Us</span></div>
+    <h1>Get in Touch</h1>
+    <p>We're here to help — reach out anytime and we'll get back within 24 hours.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="contact-layout">
+      <div>
+        <div class="info-card">
+          <div class="ic">📞</div>
+          <div><b>Call Us</b><p>+91 1800-123-4567 (Toll Free)</p><div class="hours">Mon–Sat, 9 AM – 8 PM</div></div>
+        </div>
+        <div class="info-card">
+          <div class="ic">✉</div>
+          <div><b>Email Us</b><p>support@shopkart.com</p><div class="hours">Response within 24 hours</div></div>
+        </div>
+        <div class="info-card">
+          <div class="ic">📍</div>
+          <div><b>Head Office</b><p>ShopKart Technologies Pvt. Ltd.<br>Sector V, Salt Lake, Kolkata, West Bengal — 700091</p></div>
+        </div>
+        <div class="map-box">🗺</div>
+      </div>
+
+      <div class="form-panel">
+        <h3>Send us a message</h3>
+        <div class="sub">Fill out the form and our support team will contact you shortly.</div>
+        
+        <!-- Contact Form with IDs for dynamic JS handling -->
+        <form id="contactForm">
+          <div class="field-row">
+            <div class="field"><label>Full Name</label><input type="text" id="fullName" placeholder="Your name" required /></div>
+            <div class="field"><label>Email Address</label><input type="email" id="emailAddress" placeholder="you@example.com" required /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Phone Number</label><input type="text" id="phoneNumber" placeholder="+91 XXXXX XXXXX" /></div>
+            <div class="field">
+              <label>Subject</label>
+              <select id="subjectSelect">
+                <option>Order Issue</option>
+                <option>Payment / Refund</option>
+                <option>Product Query</option>
+                <option>Delivery Issue</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Message</label>
+            <textarea id="messageText" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+
+<!-- AJAX Script to send data to the backend API -->
+<script>
+  document.getElementById("contactForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = {
+      name: document.getElementById("fullName").value,
+      email: document.getElementById("emailAddress").value,
+      phone: document.getElementById("phoneNumber").value,
+      subject: document.getElementById("subjectSelect").value,
+      message: document.getElementById("messageText").value
+    };
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        alert(result.message);
+        document.getElementById("contactForm").reset();
+      } else {
+        alert(result.message || "Something went wrong!");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to send message. Please check your connection.");
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-3:#1C3560; --gold:#C99A3E; --gold-light:#E4BC6B;
+    --coral:#E85D4E; --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF; --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.7; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; cursor:pointer; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+  .nav-links{ display:flex; gap:30px; font-size:13.5px; font-weight:600; color:var(--text-soft); }
+  .nav-links a:hover{ color:var(--navy); }
+
+  .hero{ background:linear-gradient(120deg, var(--navy) 0%, var(--navy-3) 100%); color:#fff; padding:52px 0; }
+  .crumb{ font-size:12.5px; color:#8FA0BC; margin-bottom:14px; }
+  .crumb span{ color:var(--gold-light); font-weight:600; }
+  .hero h1{ font-size:32px; margin-bottom:8px; }
+  .hero .updated{ color:#8FA0BC; font-size:12.5px; }
+
+  .legal-layout{ display:grid; grid-template-columns:260px 1fr; gap:44px; padding:50px 0 80px; }
+  .toc{ position:sticky; top:96px; align-self:start; background:#fff; padding:20px; border-radius:12px; border:1px solid var(--line); }
+  .toc-title{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-soft); margin-bottom:14px;}
+  .toc a{ display:block; font-size:13px; color:var(--text-soft); padding:8px 10px; border-left:2px solid var(--line); margin-bottom:6px; transition:.2s; border-radius:0 6px 6px 0; }
+  .toc a.active{ color:var(--navy); font-weight:700; border-left-color:var(--gold); background:var(--paper-2); }
+
+  .legal-content{ background:#fff; padding:35px; border-radius:12px; border:1px solid var(--line); }
+  .legal-content h2{ font-size:19px; color:var(--navy); margin-bottom:12px; }
+  .legal-content p{ font-size:14px; color:var(--text-soft); margin-bottom:14px; }
+  .legal-content ul{ margin:0 0 14px 20px; color:var(--text-soft); font-size:14px; }
+  .legal-content li{ margin-bottom:6px; }
+  .legal-content strong{ color:var(--text); }
+  
+  .policy-section{ display:none; }
+  .policy-section.active-sec{ display:block; }
+
+  .info-box{ background:var(--paper-2); border-left:3px solid var(--gold); border-radius:8px; padding:16px 18px; font-size:13px; color:var(--text-soft); margin:20px 0;}
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+
+  @media(max-width:900px){
+    .legal-layout{ grid-template-columns:1fr; }
+    .toc{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo">Shop<span>Kart</span></a>
+      <div class="nav-links">
+        <a href="/page/about-us">About Us</a>
+        <a href="/page/contact-us">Contact Us</a>
+        <a href="/page/faq">FAQ</a>
+        <a href="/page/privacy-policy">Privacy Policy</a>
+         <a href="/page/terms-conditions">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="crumb">Home / <span>Privacy Policy</span></div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated: <%= lastUpdated %></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="legal-layout">
+    <!-- TOC Sidebar with Emojis -->
+    <div class="toc">
+      <div class="toc-title">On this page</div>
+      <a href="#" class="toc-link active" data-target="sec-1">🛡️ 1. Information We Collect</a>
+      <a href="#" class="toc-link" data-target="sec-2">🔒 2. How We Use Your Data</a>
+      <a href="#" class="toc-link" data-target="sec-3">🤝 3. Data Sharing</a>
+      <a href="#" class="toc-link" data-target="sec-4">🍪 4. Cookies</a>
+      <a href="#" class="toc-link" data-target="sec-5">⚖️ 5. Your Rights</a>
+      <a href="#" class="toc-link" data-target="sec-6">✉️ 6. Contact Us</a>
+    </div>
+
+    <!-- Main Content Sections -->
+    <div class="legal-content">
+      <p style="margin-bottom: 24px;">At ShopKart, we take your privacy seriously. This policy explains what information we collect, how we use it, and the choices you have regarding your data when you use our platform.</p>
+
+      <div id="sec-1" class="policy-section active-sec">
+        <h2>🛡️ 1. Information We Collect</h2>
+        <p>We collect information you provide directly, such as your name, email address, phone number, and shipping addresses when you create an account or place an order. We also automatically collect certain data, including:</p>
+        <ul>
+          <li>Device and browser information</li>
+          <li>IP address and approximate location</li>
+          <li>Browsing behavior on our platform (pages viewed, products searched)</li>
+          <li>Order and payment history</li>
+        </ul>
+      </div>
+
+      <div id="sec-2" class="policy-section">
+        <h2>🔒 2. How We Use Your Data</h2>
+        <p>We use your information to process orders, provide customer support, personalize your shopping experience, and send order-related notifications. With your consent, we may also send promotional emails about deals and new arrivals.</p>
+        <div class="info-box">
+          <strong>Note:</strong> We never sell your personal information to third parties. Data shared with payment processors (Razorpay, Stripe) is used solely for transaction processing.
+        </div>
+      </div>
+
+      <div id="sec-3" class="policy-section">
+        <h2>🤝 3. Data Sharing</h2>
+        <p>We share your information only with trusted service providers necessary to operate our platform — including payment gateways, delivery partners, and cloud storage providers (Cloudinary, MongoDB Atlas) — all bound by strict confidentiality obligations.</p>
+      </div>
+
+      <div id="sec-4" class="policy-section">
+        <h2>🍪 4. Cookies</h2>
+        <p>We use cookies to keep you logged in, remember your cart items, and understand how you use our site so we can improve it. You can disable cookies through your browser settings, though some features may not work as expected.</p>
+      </div>
+
+      <div id="sec-5" class="policy-section">
+        <h2>⚖️ 5. Your Rights</h2>
+        <p>You have the right to access, update, or delete your personal data at any time through your Account Settings. You may also request a copy of the data we hold about you by contacting our support team.</p>
+      </div>
+
+      <div id="sec-6" class="policy-section">
+        <h2>✉️ 6. Contact Us</h2>
+        <p>If you have questions about this Privacy Policy, reach out to us at <strong>privacy@shopkart.com</strong> or through our Contact Us page.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+
+<script>
+  // Script to toggle and show only the selected TOC section
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const sections = document.querySelectorAll('.policy-section');
+
+  tocLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      tocLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const targetId = link.getAttribute('data-target');
+      sections.forEach(sec => {
+        if (sec.id === targetId) {
+          sec.classList.add('active-sec');
+        } else {
+          sec.classList.remove('active-sec');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

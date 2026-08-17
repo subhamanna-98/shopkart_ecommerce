@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopKart Admin — Reports & Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1b1130;
+        --violet: #6e3ac9;
+        --marigold: #ffb238;
+        --marigold-deep: #e89a1c;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --blue: #3b7dd8;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+        --sidebar-w: 256px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+        .app {
+        display: grid;
+        grid-template-columns: var(--sidebar-w) 1fr;
+        min-height: 100vh;
+      }
+
+      /* Fixed Sidebar Scroll & Layout */
+      .sidebar {
+        background: var(--ink);
+        color: #bba9de;
+        padding: 26px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .logo {
+        font-family: "Space Grotesk";
+        font-weight: 700;
+        font-size: 21px;
+        color: #fff;
+        padding: 0 10px 28px;
+        display: block;
+      }
+      .logo span {
+        color: var(--rose);
+      }
+      .role-chip {
+        margin: 0 10px 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9px;
+        padding: 11px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .role-chip .av {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--marigold);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .role-chip b {
+        font-size: 12.5px;
+        color: #fff;
+        display: block;
+      }
+      .role-chip span {
+        font-size: 10.5px;
+        color: #9585b8;
+      }
+      .nav-group {
+        margin-bottom: 22px;
+      }
+      .nav-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5f5286;
+        padding: 0 10px;
+        margin-bottom: 9px;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        cursor: pointer;
+        color: #bba9de;
+      }
+      .nav-item .ic {
+        width: 18px;
+        text-align: center;
+        opacity: 0.9;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--violet);
+        color: #fff;
+      }
+      .nav-item .count {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+      .nav-item .count.new {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .topbar {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .topbar h1 {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .topbar .sub {
+        font-size: 12px;
+        color: var(--text-soft);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .topbar-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .date-range {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 14px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        background: #fff;
+      }
+      .btn-export {
+        background: var(--violet);
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .stat-card .label {
+        font-size: 12px;
+        color: var(--text-soft);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .stat-card .value {
+        font-family: "Space Grotesk";
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .stat-card .trend {
+        font-size: 11.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .trend.up {
+        color: var(--teal-pop);
+      }
+      .trend.down {
+        color: var(--rose);
+      }
+      .mini-spark {
+        height: 34px;
+        margin-top: 10px;
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+      }
+      .mini-spark div {
+        flex: 1;
+        background: var(--paper-2);
+        border-radius: 2px 2px 0 0;
+      }
+      .mini-spark div.hi {
+        background: var(--violet);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+      }
+      .panel-head h3 {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      /* revenue chart (bar) */
+      .chart-lg {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        height: 220px;
+        padding-top: 10px;
+      }
+      .bar-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        height: 100%;
+        justify-content: flex-end;
+        position: relative;
+      }
+      .bar-stack {
+        width: 100%;
+        border-radius: 6px 6px 0 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .bar-seg-1 {
+        background: var(--violet);
+      }
+      .bar-seg-2 {
+        background: var(--marigold);
+      }
+      .bar-col span {
+        font-size: 10.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+      }
+      .bar-val {
+        position: absolute;
+        top: -20px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      /* category donut-ish list */
+      .cat-share {
+        margin-bottom: 14px;
+      }
+      .cat-share-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12.5px;
+        margin-bottom: 6px;
+      }
+      .cat-share-top b {
+        color: var(--ink);
+      }
+      .cat-bar-track {
+        height: 8px;
+        background: var(--paper-2);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .cat-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+      }
+
+      /* top products table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-soft);
+        font-weight: 700;
+        padding: 0 14px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--paper-2);
+        font-size: 13px;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .prod-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .prod-thumb {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .rank-badge {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--paper-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .rank-badge.top {
+        background: var(--marigold);
+        color: var(--ink);
+      }
+      .amt {
+        font-family: "IBM Plex Mono";
+        font-weight: 700;
+      }
+      .trend-cell {
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      /* customer segment donut visual (css conic) */
+      .donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .donut {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .donut::after {
+        content: "";
+        position: absolute;
+        inset: 22px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .donut-center b {
+        font-family: "Space Grotesk";
+        font-size: 20px;
+      }
+      .donut-center span {
+        font-size: 10px;
+        color: var(--text-soft);
+      }
+      .donut-legend div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        margin-bottom: 10px;
+        color: var(--text-soft);
+      }
+      .donut-legend b {
+        color: var(--ink);
+        margin-left: auto;
+      }
+      .dl-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item active"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar">
+          <div>
+            <h1>Reports & Analytics</h1>
+            <div class="sub">Store performance overview</div>
+          </div>
+          <div class="topbar-actions">
+            <div class="date-range">📅 Last 7 Days ▾</div>
+            <button class="btn-export">⬇ Export Report</button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- Stat Grid -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="label">Total Revenue</div>
+              <div class="value mono">
+                ₹<%= totalRevenue.toLocaleString('en-IN') %>
+              </div>
+              <div class="trend <%= revGrowth >= 0 ? 'up' : 'down' %>">
+                <%= revGrowth >= 0 ? '↑' : '↓' %> <%= Math.abs(revGrowth) %>% vs
+                last week
+              </div>
+              <div class="mini-spark">
+                <div style="height: 40%"></div>
+                <div style="height: 55%"></div>
+                <div style="height: 35%"></div>
+                <div style="height: 70%"></div>
+                <div style="height: 50%"></div>
+                <div class="hi" style="height: 90%"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="label">Total Orders</div>
+              <div class="value mono">
+                <%= currentOrdersCount.toLocaleString('en-IN') %>
+              </div>
+              <div class="trend <%= orderGrowth >= 0 ? 'up' : 'down' %>">
+                <%= orderGrowth >= 0 ? '↑' : '↓' %> <%= Math.abs(orderGrowth)
+                %>% vs last week
+              </div>
+              <div class="mini-spark">
+                <div style="height: 50%"></div>
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 45%"></div>
+                <div style="height: 75%"></div>
+                <div class="hi" style="height: 85%"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="label">Avg. Order Value</div>
+              <div class="value mono">
+                ₹<%= avgOrderValue.toLocaleString('en-IN') %>
+              </div>
+              <div class="trend up">↑ vs last week</div>
+              <div class="mini-spark">
+                <div style="height: 60%"></div>
+                <div style="height: 55%"></div>
+                <div style="height: 58%"></div>
+                <div style="height: 62%"></div>
+                <div style="height: 57%"></div>
+                <div class="hi" style="height: 68%"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="label">New Customers</div>
+              <div class="value mono">
+                <%= newCustomersCount.toLocaleString('en-IN') %>
+              </div>
+              <div class="trend <%= customerGrowth >= 0 ? 'up' : 'down' %>">
+                <%= customerGrowth >= 0 ? '↑' : '↓' %> <%=
+                Math.abs(customerGrowth) %>% vs last week
+              </div>
+              <div class="mini-spark">
+                <div style="height: 70%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 55%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 45%"></div>
+                <div class="hi" style="height: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="row">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Revenue vs Orders — Weekly Trend</h3>
+                <div class="legend">
+                  <span
+                    ><span class="dot" style="background: var(--violet)"></span
+                    >Revenue</span
+                  >
+                  <span
+                    ><span
+                      class="dot"
+                      style="background: var(--marigold)"
+                    ></span
+                    >Orders</span
+                  >
+                </div>
+              </div>
+
+              <!-- Weekly Trend Chart with 'k' formatting and Hover Support -->
+              <div
+                class="chart-bars-wrapper"
+                style="
+                  display: flex;
+                  align-items: flex-end;
+                  gap: 15px;
+                  height: 220px;
+                  padding: 10px 0;
+                  position: relative;
+                  border-bottom: 2px solid var(--border, #e2e8f0);
+                "
+              >
+                <% let weeklyArr = weeklyChartData || []; let maxRev =
+                Math.max(...weeklyArr.map(d => d.revenue), 100); let maxOrd =
+                Math.max(...weeklyArr.map(d => d.orders), 10); %> <% if
+                (weeklyArr.length > 0) { %> <% weeklyArr.forEach(item => { let
+                revHeight = (item.revenue / maxRev) * 100; let ordHeight =
+                (item.orders / maxOrd) * 100; let formattedRev = item.revenue >=
+                1000 ? (item.revenue / 1000).toFixed(1) + 'k' : item.revenue; %>
+                <div
+                  class="bar-col"
+                  style="
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    height: 100%;
+                    justify-content: flex-end;
+                    position: relative;
+                  "
+                >
+                  <span
+                    class="bar-val"
+                    style="
+                      font-size: 10px;
+                      margin-bottom: 4px;
+                      color: var(--text-soft);
+                    "
+                    >₹<%= formattedRev %></span
+                  >
+
+                  <div
+                    class="bars-group"
+                    style="
+                      display: flex;
+                      align-items: flex-end;
+                      gap: 6px;
+                      height: 75%;
+                      width: 100%;
+                      justify-content: center;
+                      cursor: pointer;
+                    "
+                  >
+                    <!-- Revenue Bar -->
+                    <div
+                      class="bar revenue-bar"
+                      style="
+                        width: 12px;
+                        height: <%= revHeight %>%;
+                        background-color: var(--violet, #4f46e5);
+                        border-radius: 4px 4px 0 0;
+                        transition: height 0.3s;
+                      "
+                      data-tooltip="Revenue: ₹<%= item.revenue.toLocaleString('en-IN') %>"
+                    ></div>
+
+                    <!-- Orders Bar -->
+                    <div
+                      class="bar order-bar"
+                      style="
+                        width: 12px;
+                        height: <%= ordHeight %>%;
+                        background-color: var(--marigold, #f59e0b);
+                        border-radius: 4px 4px 0 0;
+                        transition: height 0.3s;
+                      "
+                      data-tooltip="Orders: <%= item.orders %>"
+                    ></div>
+                  </div>
+
+                  <span
+                    style="
+                      margin-top: 8px;
+                      font-size: 11px;
+                      color: var(--text-soft);
+                    "
+                    ><%= item.dayName ? item.dayName.slice(0, 3) : '' %></span
+                  >
+                </div>
+                <% }) %> <% } else { %>
+                <div
+                  style="
+                    width: 100%;
+                    text-align: center;
+                    color: var(--text-soft);
+                    align-self: center;
+                    font-size: 13px;
+                  "
+                >
+                  No weekly trend data available
+                </div>
+                <% } %>
+              </div>
+              <!-- Tooltip Element for Hover -->
+              <div
+                id="chart-tooltip"
+                style="
+                  position: absolute;
+                  background: #1e293b;
+                  color: #fff;
+                  padding: 6px 12px;
+                  border-radius: 6px;
+                  font-size: 12px;
+                  pointer-events: none;
+                  display: none;
+                  z-index: 10;
+                  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                "
+              ></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Sales by Category</h3></div>
+              <% if(salesByCategory && salesByCategory.length > 0) { %> <%
+              salesByCategory.forEach(cat => { %>
+              <div class="cat-share">
+                <div class="cat-share-top">
+                  <%= cat.name %> <b><%= cat.percentage %>%</b>
+                </div>
+                <div class="cat-bar-track">
+                  <div
+                    class="cat-bar-fill"
+                    style="
+                      width: <%= cat.percentage %>%;
+                      background: <%= cat.color %>;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <% }) %> <% } else { %>
+              <p style="color: var(--text-soft); font-size: 13px">
+                No category data found
+              </p>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Tables and Donut Row -->
+          <div class="row">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Top Selling Products</h3>
+                <span
+                  style="
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: var(--violet);
+                    cursor: pointer;
+                  "
+                  >View all →</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Product</th>
+                    <th>Units Sold</th>
+                    <th>Revenue</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if(topProducts && topProducts.length > 0) { %> <%
+                  topProducts.forEach((item, index) => { %>
+                  <tr>
+                    <td>
+                      <div class="rank-badge <%= index === 0 ? 'top' : '' %>">
+                        <%= index + 1 %>
+                      </div>
+                    </td>
+                    <td>
+                      <div
+                        class="prod-cell"
+                        style="display: flex; align-items: center; gap: 8px"
+                      >
+                        <img
+                          src="<%= item.productInfo?.thumbnail || item.productInfo?.image || '/images/default-product.png' %>"
+                          alt="Product"
+                          style="
+                            width: 32px;
+                            height: 32px;
+                            object-fit: cover;
+                            border-radius: 4px;
+                          "
+                        />
+                        <span
+                          ><%= item.productInfo ? item.productInfo.name :
+                          'Unknown Product' %></span
+                        >
+                      </div>
+                    </td>
+                    <td><%= item.totalSold %></td>
+                    <td class="amt">
+                      ₹<%= item.totalRev.toLocaleString('en-IN') %>
+                    </td>
+                    <td class="trend-cell" style="color: var(--teal-pop)">
+                      Active
+                    </td>
+                  </tr>
+                  <% }) %> <% } else { %>
+                  <tr>
+                    <td
+                      colspan="5"
+                      style="text-align: center; color: var(--text-soft)"
+                    >
+                      No products sold yet
+                    </td>
+                  </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Customer Segments</h3></div>
+              <div class="donut-wrap">
+                <div
+                  class="donut"
+                  style="
+                    background: conic-gradient(
+                      var(--violet) 0% <%= customerSegments.newPct %>%,
+                      var(--teal-pop) <%= customerSegments.newPct %>% <%=
+                        customerSegments.newPct + customerSegments.repeatPct %>%,
+                      var(--marigold) <%= customerSegments.newPct +
+                        customerSegments.repeatPct %>% <%=
+                        customerSegments.newPct + customerSegments.repeatPct +
+                        customerSegments.loyalPct %>%,
+                      var(--rose) <%= customerSegments.newPct +
+                        customerSegments.repeatPct + customerSegments.loyalPct
+                        %>% 100%
+                    );
+                  "
+                >
+                  <div class="donut-center">
+                    <b><%= customerSegments.total %></b><span>Total</span>
+                  </div>
+                </div>
+                <div class="donut-legend">
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--violet)"
+                    ></span
+                    >New (0-1 orders) <b><%= customerSegments.newPct %>%</b>
+                  </div>
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--teal-pop)"
+                    ></span
+                    >Repeat (2-5) <b><%= customerSegments.repeatPct %>%</b>
+                  </div>
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--marigold)"
+                    ></span
+                    >Loyal (6-15) <b><%= customerSegments.loyalPct %>%</b>
+                  </div>
+                  <div>
+                    <span class="dl-dot" style="background: var(--rose)"></span
+                    >VIP (15+) <b><%= customerSegments.vipPct %>%</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon Performance Panel -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Coupon Performance</h3>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Coupon Code</th>
+                  <th>Redemptions</th>
+                  <th>Revenue Generated</th>
+                  <th>Discount Given</th>
+                  <th>Net Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if(couponPerformance && couponPerformance.length > 0) { %> <%
+                couponPerformance.forEach(coupon => { %> <% if (coupon._id &&
+                coupon._id.trim() !== "") { %>
+                <tr>
+                  <td class="mono"><strong><%= coupon._id %></strong></td>
+                  <td><%= coupon.redemptions %></td>
+                  <td class="amt">
+                    ₹<%= coupon.revenueGenerated.toLocaleString('en-IN') %>
+                  </td>
+                  <td class="amt" style="color: var(--rose)">
+                    -₹<%= (coupon.discountGiven || 0).toLocaleString('en-IN') %>
+                  </td>
+                  <td class="amt" style="color: var(--teal-pop)">
+                    +₹<%= (coupon.revenueGenerated - (coupon.discountGiven ||
+                    0)).toLocaleString('en-IN') %>
+                  </td>
+                </tr>
+                <% } %> <% }) %> <% } else { %>
+                <tr>
+                  <td
+                    colspan="5"
+                    style="text-align: center; color: var(--text-soft)"
+                  >
+                    No coupon data available
+                  </td>
+                </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graph Hover Script -->
+    <script>
+      document.querySelectorAll(".bar").forEach((bar) => {
+        const tooltip = document.getElementById("chart-tooltip");
+
+        bar.addEventListener("mouseenter", (e) => {
+          const text = bar.getAttribute("data-tooltip");
+          tooltip.innerText = text;
+          tooltip.style.display = "block";
+        });
+
+        bar.addEventListener("mousemove", (e) => {
+          tooltip.style.left = e.pageX + 10 + "px";
+          tooltip.style.top = e.pageY - 30 + "px";
+        });
+
+        bar.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+      });
+    </script>
+  </body>
+</html>

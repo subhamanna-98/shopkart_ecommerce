@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Order #<%= order.orderId %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --marigold-deep:#E89A1C;
+    --rose:#FF4B72; --teal-pop:#17B394; --blue:#3B7DD8; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+   .sidebar {
+    background: var(--ink);
+    color: #bba9de;
+    padding: 26px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .logo {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: #fff;
+    padding: 0 10px 28px;
+    display: block;
+  }
+
+  .logo span { color: var(--rose); }
+
+  .role-chip {
+    margin: 0 10px 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .role-chip .av {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--marigold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+  .role-chip span { font-size: 10.5px; color: #9585b8; }
+
+  .nav-group { margin-bottom: 22px; }
+  .nav-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5f5286;
+    padding: 0 10px;
+    margin-bottom: 9px;
+    font-weight: 700;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    cursor: pointer;
+    color: #bba9de;
+  }
+
+  .nav-item .ic { width: 18px; text-align: center; opacity: 0.9; flex-shrink: 0; }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+  .nav-item.active { background: var(--violet); color: #fff; }
+  .nav-item .count {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .nav-item .count.new { background: var(--rose); color: #fff; }
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .crumb{ font-size:11.5px; color:var(--text-soft); margin-bottom:4px; }
+  .crumb span{ color:var(--violet); font-weight:700; cursor:pointer;}
+  .topbar h1{ font-size:19px; font-weight:700; display:flex; align-items:center; gap:12px;}
+  .topbar-actions{ display:flex; gap:10px; align-items:center; }
+  .status-select{ font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:9px; border:1.5px solid var(--line); background:#EFE7FB; color:var(--violet); cursor:pointer;}
+  .btn-outline{ background:#fff; border:1.5px solid var(--line); color:var(--text); font-weight:700; font-size:13px; padding:10px 16px; border-radius:9px; cursor:pointer;}
+  .btn-primary{ background:var(--violet); color:#fff; border:none; padding:10px 18px; border-radius:9px; font-weight:700; font-size:13px; cursor:pointer;}
+
+  .content{ padding:30px; display:grid; grid-template-columns:1fr 320px; gap:22px; }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:18px; }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .panel-head h3{ font-size:15px; font-weight:700; }
+
+  /* timeline */
+  .timeline{ display:flex; justify-content:space-between; position:relative; margin:10px 0 6px;}
+  .timeline::before{ content:''; position:absolute; top:14px; left:5%; right:5%; height:2px; background:var(--paper-2); }
+  .t-step{ position:relative; z-index:2; text-align:center; flex:1; }
+  .t-dot{ width:30px; height:30px; border-radius:50%; background:var(--paper-2); color:var(--text-soft); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:12px; font-weight:700;}
+  .t-step.completed .t-dot{ background:var(--teal-pop); color:#fff; }
+  .t-step b{ font-size:11.5px; display:block; color:var(--text-soft); }
+  .t-step.completed b{ color:var(--text); }
+  .t-step span{ font-size:10px; color:var(--text-soft); }
+
+  /* items table */
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; padding:0 14px 12px; border-bottom:1px solid var(--line); }
+  td{ padding:14px; border-bottom:1px solid var(--paper-2); font-size:13px; }
+  tr:last-child td{ border-bottom:none; }
+  .item-cell{ display:flex; align-items:center; gap:12px; }
+  .item-thumb{ width:44px; height:44px; border-radius:9px; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+  .item-cell b{ font-size:13px; display:block; }
+  .item-cell span{ font-size:11px; color:var(--text-soft); font-family:'IBM Plex Mono';}
+  .amt{ font-family:'IBM Plex Mono'; font-weight:700; }
+
+  .totals-row{ display:flex; justify-content:space-between; padding:8px 0; font-size:13px; color:var(--text-soft); }
+  .totals-row.final{ border-top:1px solid var(--line); margin-top:8px; padding-top:14px; font-weight:700; color:var(--ink); font-size:15px;}
+  .totals-row .amt{ color:var(--text); }
+  .totals-row.final .amt{ color:var(--violet); }
+
+  /* right sidebar cards */
+  .side-panel{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .side-panel h4{ font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); margin-bottom:16px;}
+  .cust-block{ display:flex; gap:12px; align-items:center; margin-bottom:14px;}
+  .cust-block .av{ width:44px; height:44px; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:var(--ink);}
+  .cust-block b{ font-size:14px; display:block; }
+  .cust-block span{ font-size:11.5px; color:var(--text-soft); }
+  .info-line{ display:flex; justify-content:space-between; font-size:12.5px; padding:9px 0; border-bottom:1px solid var(--paper-2); }
+  .info-line:last-child{ border-bottom:none; }
+  .info-line span:first-child{ color:var(--text-soft); }
+  .info-line span:last-child{ font-weight:700; text-align:right; }
+
+  .addr-text{ font-size:12.5px; color:var(--text-soft); line-height:1.6; }
+
+  .payment-badge{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; background:#E9F9F3; color:var(--teal-pop); padding:6px 12px; border-radius:20px; margin-bottom:12px;}
+
+  .staff-assign{ display:flex; align-items:center; gap:10px; background:var(--paper-2); border-radius:10px; padding:12px; }
+  .staff-assign .av{ width:32px; height:32px; border-radius:50%; background:var(--marigold); color:var(--ink); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .staff-assign b{ font-size:12.5px; display:block; }
+  .staff-assign span{ font-size:10.5px; color:var(--text-soft); }
+
+  @media(max-width:1000px){ .content{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" class="sidebar" style="width: 260px; flex-shrink: 0;">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+          </a>
+          
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories</a
+          >
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands</a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            </a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item active">
+            <span class="ic">🧾</span> Orders
+           
+          </a>
+          
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers</a
+          >
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons</a
+          >
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers</a
+          >
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/contact-messages"  class="nav-item">
+        <span class="ic">✉</span> Contact Messages 
+        <% if (typeof unreadCount !== 'undefined' && unreadCount > 0) { %>
+          <span class="count new"><%= unreadCount %></span>
+        <% } %>
+      </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb"><span><a href="/orders/admin/all">Orders</a></span> / #<%= order.orderId %></div>
+        <h1>Order #<%= order.orderId %> <span style="font-size:12px; font-weight:600; color:var(--text-soft);">· Placed <%= new Date(order.createdAt).toLocaleString('en-US', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></span></h1>
+      </div>
+      <div class="topbar-actions">
+        <select class="status-select" onchange="updateOrderStatus('<%= order._id %>', this.value)">
+          <option value="Processing" <%= order.currentStatus === 'Processing' ? 'selected' : '' %>>Processing</option>
+          <option value="Ready to Dispatch" <%= order.currentStatus === 'Ready to Dispatch' ? 'selected' : '' %>>Ready to Dispatch</option>
+          <option value="In Transit" <%= order.currentStatus === 'In Transit' ? 'selected' : '' %>>In Transit</option>
+          <option value="Delivered" <%= order.currentStatus === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+          <option value="Cancelled" <%= order.currentStatus === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+        </select>
+        <a href="/orders/invoice/<%= order._id %>" class="btn-outline" style="display:inline-flex; align-items:center; text-decoration:none;">🖨 Print Invoice</a>
+      </div>
+    </div>
+
+    <div class="content">
+   
+      <div>
+       
+        <div class="panel">
+          <div class="panel-head"><h3>Order Timeline</h3></div>
+          <div class="timeline">
+            <% 
+              let isConfirmed = ['Ready to Dispatch', 'In Transit', 'Delivered'].includes(order.currentStatus);
+              let isShipped = ['In Transit', 'Delivered'].includes(order.currentStatus);
+              let isDelivered = order.currentStatus === 'Delivered';
+            %>
+            <div class="t-step completed">
+              <div class="t-dot">✓</div>
+              <b>Placed</b>
+              <span><%= new Date(order.createdAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) %></span>
+            </div>
+            <div class="t-step <%= isConfirmed ? 'completed' : '' %>">
+              <div class="t-dot"><%= isConfirmed ? '✓' : '2' %></div>
+              <b>Confirmed</b>
+              <span><%= isConfirmed ? 'Verified' : 'Pending' %></span>
+            </div>
+            <div class="t-step <%= isShipped ? 'completed' : '' %>">
+              <div class="t-dot"><%= isShipped ? '✓' : '3' %></div>
+              <b>Shipped</b>
+              <span><%= isShipped ? 'On the way' : 'Waiting' %></span>
+            </div>
+            <div class="t-step <%= isDelivered ? 'completed' : '' %>">
+              <div class="t-dot"><%= isDelivered ? '✓' : '4' %></div>
+              <b>Delivered</b>
+              <span><%= isDelivered ? new Date(order.updatedAt || order.createdAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Pending' %></span>
+            </div>
+            <div class="t-step <%= order.currentStatus === 'Cancelled' ? 'completed' : 'pending' %>">
+              <div class="t-dot"><%= order.currentStatus === 'Cancelled' ? '✕' : '5' %></div>
+              <b><%= order.currentStatus === 'Cancelled' ? 'Cancelled' : 'Closed' %></b>
+              <span>—</span>
+            </div>
+          </div>
+        </div>
+
+      
+        <div class="panel">
+          <div class="panel-head"><h3>Items Ordered (<%= order.items ? order.items.length : 0 %>)</h3></div>
+          <table>
+            <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+            <tbody>
+              <% if (order.items && order.items.length > 0) { %>
+                <% order.items.forEach(item => { %>
+                  <tr>
+                    <td>
+                      <div class="item-cell">
+                        <% let imgUrl = item.productImage || item.image; %>
+                        <% if (imgUrl) { %>
+                          <img src="<%= imgUrl %>" class="item-thumb" alt="Product">
+                        <% } else { %>
+                          <div class="item-thumb" style="background:#EFE7FB;">📦</div>
+                        <% } %>
+                        <div>
+                          <b><%= item.productName || 'Product Item' %></b>
+                          <span><%= item.size ? 'Size: ' + item.size : '' %> <%= item.color ? '· Color: ' + item.color : '' %></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="amt">₹<%= (item.price || 0).toLocaleString('en-IN') %></td>
+                    <td><%= item.quantity || 1 %></td>
+                    <td class="amt">₹<%= ((item.price || 0) * (item.quantity || 1)).toLocaleString('en-IN') %></td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+
+          <div style="margin-top:18px;">
+            <div class="totals-row"><span>Subtotal</span><span class="amt">₹<%= (order.subtotal || 0).toLocaleString('en-IN') %></span></div>
+            <% if (order.couponCode) { %>
+              <div class="totals-row"><span>Coupon (<%= order.couponCode %>)</span><span class="amt" style="color:var(--rose);">-₹<%= (order.discount || 0).toLocaleString('en-IN') %></span></div>
+            <% } else { %>
+              <div class="totals-row"><span>Coupon Discount</span><span class="amt" style="color:var(--rose);">-₹0</span></div>
+            <% } %>
+            <div class="totals-row">
+              <span>Delivery Charge</span>
+              <% if (order.deliveryCharge && order.deliveryCharge > 0) { %>
+                <span class="amt">₹<%= order.deliveryCharge.toLocaleString('en-IN') %></span>
+              <% } else { %>
+                <span class="amt" style="color:var(--teal-pop);">FREE</span>
+              <% } %>
+            </div>
+            <% if (order.tax && order.tax > 0) { %>
+              <div class="totals-row"><span>Tax</span><span class="amt">₹<%= order.tax.toLocaleString('en-IN') %></span></div>
+            <% } %>
+            <div class="totals-row final"><span>Total Paid</span><span class="amt">₹<%= (order.totalAmount || 0).toLocaleString('en-IN') %></span></div>
+          </div>
+        </div>
+      </div>
+
+    
+      <div>
+        
+        <div class="side-panel">
+          <h4>Customer</h4>
+          <div class="cust-block">
+            <div class="av"><%= order.customer && order.customer.name ? order.customer.name.substring(0,2).toUpperCase() : 'CU' %></div>
+            <div>
+              <b><%= order.customer ? order.customer.name : 'Customer' %></b>
+              <span>Customer since <%= new Date(order.createdAt).toLocaleString('en-US', { month: 'short', year: 'numeric' }) %></span>
+            </div>
+          </div>
+          <div class="info-line"><span>Phone</span><span><%= (order.customer && order.customer.phone) || (order.deliveryAddress && order.deliveryAddress.phone) || 'N/A' %></span></div>
+          <div class="info-line"><span>Total Orders</span><span><%= typeof customerTotalOrders !== 'undefined' ? customerTotalOrders : 1 %></span></div>
+        </div>
+
+      
+        <div class="side-panel">
+          <h4>Shipping Address</h4>
+          <div class="addr-text">
+            <b><%= order.deliveryAddress ? order.deliveryAddress.fullName : 'N/A' %></b><br>
+            <%= order.deliveryAddress ? order.deliveryAddress.street : '' %><br>
+            <%= order.deliveryAddress ? order.deliveryAddress.city : '' %>, <%= order.deliveryAddress ? order.deliveryAddress.state : '' %> — <%= order.deliveryAddress ? order.deliveryAddress.zipCode : '' %><br>
+            Phone: <%= order.deliveryAddress ? order.deliveryAddress.phone : 'N/A' %>
+          </div>
+        </div>
+
+        
+        <div class="side-panel">
+          <h4>Payment</h4>
+          <div class="payment-badge">✓ Paid via <%= order.paymentMethod %></div>
+          <div class="info-line"><span>Paid On</span><span><%= new Date(order.createdAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) %></span></div>
+        </div>
+
+       
+        <div class="side-panel">
+          <h4>Delivery Staff</h4>
+          <% if (order.assignedStaff && order.assignedStaff.name) { %>
+            <div class="staff-assign" style="margin-bottom: 12px;">
+              <div class="av" style="background:var(--violet); color:#fff;">
+                <%= order.assignedStaff.name.substring(0,2).toUpperCase() %>
+              </div>
+              <div>
+                <b><%= order.assignedStaff.name %></b>
+                <span style="color:var(--teal-pop); font-weight:700;">
+                  <%= order.currentStatus === 'Delivered' ? 'Delivered successfully' : 'Assigned' %>
+                </span>
+              </div>
+            </div>
+          <% } %>
+
+          <form action="/orders/admin/assign-staff/<%= order._id %>" method="POST">
+            <select name="staffId" class="status-select" style="width: 100%; margin-bottom: 8px; background: #fff;" required>
+              <option value="">-- Select Delivery Staff --</option>
+              <% if (typeof staffList !== 'undefined' && staffList.length > 0) { %>
+                <% staffList.forEach(staff => { %>
+                  <option value="<%= staff._id %>" <%= order.assignedStaff && order.assignedStaff._id.toString() === staff._id.toString() ? 'selected' : '' %>>
+                    <%= staff.name %> (<%= staff.phone || 'No Phone' %>)
+                  </option>
+                <% }) %>
+              <% } else { %>
+                <option value="" disabled>No Delivery Staff Found</option>
+              <% } %>
+            </select>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 8px; font-size: 12px;">Assign Staff</button>
+          </form>
+        </div>
+
+        <!-- Admin Action Card for Return/Exchange -->
+      
+<div class="side-panel">
+  <h4 style="margin-bottom: 12px;">Return / Exchange Action</h4>
+  <form onsubmit="handleReturnExchange(event, '<%= order._id %>')" style="display: flex; flex-direction: column; gap: 12px;">
+    <div>
+      <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-soft);">Update Final Status:</label>
+      <select id="returnStatusSelect" name="currentStatus" class="status-select" style="width: 100%; background: #fff; padding: 8px;">
+        <option value="Return Pickup" <%= order.currentStatus === 'Return Pickup' ? 'selected' : '' %>>Return Pickup</option>
+        <option value="Returned" <%= order.currentStatus === 'Returned' ? 'selected' : '' %>>Returned (Received)</option>
+        <option value="Refunded" <%= order.currentStatus === 'Refunded' ? 'selected' : '' %>>Refunded</option>
+        <option value="Exchange" <%= order.currentStatus === 'Exchange' ? 'selected' : '' %>>Exchange </option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-soft);">Assign Staff (For Exchange):</label>
+      <select id="returnStaffSelect" name="assignedStaff" class="status-select" style="width: 100%; background: #fff; padding: 8px;">
+        <option value="">-- Select Delivery Staff --</option>
+        <% if (typeof staffList !== 'undefined' && staffList.length > 0) { %>
+          <% staffList.forEach(staff => { %>
+            <option value="<%= staff._id %>" <%= order.assignedStaff && order.assignedStaff._id.toString() === staff._id.toString() ? 'selected' : '' %>>
+              <%= staff.name %> (<%= staff.phone || 'No Phone' %>)
+            </option>
+          <% }) %>
+        <% } %>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-primary" style="width: 100%; padding: 9px; font-size: 13px; margin-top: 5px;">Save Return Changes</button>
+  </form>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script>
+  function showToast(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      backgroundColor: type === 'success' ? "#3E8E6F" : "#E85D4E",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+ async function updateOrderStatus(orderId, newStatus) {
+    try {
+      const response = await fetch(`/orders/admin/update-status/${orderId}`, {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json' 
+        },
+        body: JSON.stringify({ currentStatus: newStatus })
+      });
+      
+      const responseText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch (e) {
+        throw new Error("Server returned HTML instead of JSON. Check backend route/auth.");
+      }
+
+      if (response.ok && result.success) {
+        showToast("Status updated successfully!", "success");
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        alert("Failed to update status: " + (result.message || "Unknown error"));
+      }
+    } catch (err) {
+      console.error("Update Status Error:", err);
+      alert("An error occurred: " + err.message);
+    }
+  }
+ async function handleReturnExchange(event, orderId) {
+    event.preventDefault();
+    
+    const status = document.getElementById('returnStatusSelect').value;
+    const staffId = document.getElementById('returnStaffSelect').value;
+
+    try {
+      const response = await fetch(`/orders/admin/update-status/${orderId}`, {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json' 
+        },
+        body: JSON.stringify({ currentStatus: status, assignedStaff: staffId })
+      });
+      
+      const responseText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch (e) {
+        throw new Error("Server returned HTML instead of JSON.");
+      }
+
+      if (response.ok && result.success) {
+        showToast("Return & Exchange updated successfully!", "success");
+        
+        
+        setTimeout(() => {
+          window.location.href = "/orders/admin/all"; 
+         
+        }, 1000);
+
+      } else {
+        showToast("Failed to update: " + (result.message || "Unknown error"), "error");
+      }
+    } catch (err) {
+      console.error("Fetch Error:", err);
+      showToast(err.message || "An error occurred while updating.", "error");
+    }
+  }
+</script>
+
+</body>
+</html>

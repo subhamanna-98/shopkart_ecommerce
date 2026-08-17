@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Banners & CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=stylesheet">
+<!-- Toastify CSS for Flash Messages -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --marigold-deep:#E89A1C;
+    --rose:#FF4B72; --teal-pop:#17B394; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+  .sidebar{ background:var(--ink); color:#BBA9DE; padding:26px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .logo{ font-family:'Space Grotesk'; font-weight:700; font-size:21px; color:#fff; padding:0 10px 28px; display:block; }
+  .logo span{ color:var(--rose); }
+  .role-chip{ margin:0 10px 24px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:9px; padding:11px 12px; display:flex; align-items:center; gap:10px;}
+  .role-chip .av{ width:32px; height:32px; border-radius:8px; background:var(--marigold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;}
+  .role-chip b{ font-size:12.5px; color:#fff; display:block; }
+  .role-chip span{ font-size:10.5px; color:#9585B8; }
+  .nav-group{ margin-bottom:22px; }
+  .nav-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#5F5286; padding:0 10px; margin-bottom:9px; font-weight:700;}
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; margin-bottom:2px; cursor:pointer; color:#BBA9DE; }
+  .nav-item .ic{ width:18px; text-align:center; opacity:.9; }
+  .nav-item:hover{ background:rgba(255,255,255,0.05); color:#fff; }
+  .nav-item.active{ background:var(--violet); color:#fff; }
+  .nav-item .count{ margin-left:auto; background:rgba(255,255,255,0.14); font-size:10.5px; padding:2px 7px; border-radius:20px; font-weight:700;}
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--text-soft); font-weight:500; margin-top:2px;}
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+
+  .content{ padding:30px; }
+
+  .tabs{ display:flex; gap:8px; margin-bottom:24px; }
+  .tab{ padding:11px 20px; border-radius:20px; font-size:13.5px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft);}
+  .tab.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .section-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .section-head h3{ font-size:15px; font-weight:700; }
+  .btn-primary{ background:var(--violet); color:#fff; border:none; padding:10px 18px; border-radius:9px; font-weight:700; font-size:12.5px; cursor:pointer;}
+  .btn-primary:hover{ background:#5A2FA8; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .swatch{ position:relative; height:100%; width:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; background-size: cover; background-position: center; }
+  .sw-1{ background:linear-gradient(150deg,#EDE4FB 0%,#C9AEF2 100%); }
+
+  .banner-group{ margin-bottom:32px; }
+  .banner-row{ display:flex; align-items:center; gap:16px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px;}
+  .banner-thumb{ width:140px; height:70px; border-radius:9px; flex-shrink:0; overflow:hidden;}
+  .banner-info{ flex:1; }
+  .banner-info b{ font-size:13.5px; display:block; margin-bottom:4px; }
+  .banner-meta{ display:flex; gap:16px; font-size:11.5px; color:var(--text-soft); }
+  .banner-meta span b{ color:var(--text); font-weight:700; display:inline;}
+  .banner-thumb{ 
+  width: 140px; 
+  height: 70px; 
+  border-radius: 9px; 
+  flex-shrink: 0; 
+  overflow: hidden;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: var(--paper-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emoji-picker-container {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.icon-opt {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.icon-opt:hover {
+  border-color: var(--violet);
+  background: #EDE4FB;
+}
+.icon-opt.selected {
+  border-color: var(--violet);
+  background: var(--violet);
+  color: #fff;
+}
+#editContentModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 17, 48, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+  .toggle{ width:38px; height:22px; background:var(--teal-pop); border-radius:20px; position:relative; cursor:pointer; flex-shrink:0; border: none; }
+  .toggle::after{ content:''; position:absolute; top:2px; right:2px; width:18px; height:18px; background:#fff; border-radius:50%; transition: 0.2s; }
+  .toggle.off{ background:var(--line); }
+  .toggle.off::after{ left:2px; right:auto; }
+
+  .row-actions{ display:flex; gap:8px; flex-shrink:0;}
+  .icon-action{ width:32px; height:32px; border-radius:8px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:13px; color:var(--text-soft); border:none;}
+  .icon-action:hover{ background:var(--violet); color:#fff; }
+  .position-tag{ font-size:10.5px; font-weight:700; background:var(--paper-2); color:var(--violet); padding:3px 9px; border-radius:20px; display:inline-block; margin-bottom:6px;}
+
+  .search-box{ display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:9px; padding:0 14px; height:42px; width:280px; background:#fff; margin-bottom:20px;}
+  .search-box input{ border:none; outline:none; flex:1; font-size:13.5px; background: transparent; }
+
+  .page-list{ background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .page-row{ display:flex; align-items:center; gap:16px; padding:18px 20px; border-bottom:1px solid var(--paper-2); }
+  .page-row:last-child{ border-bottom:none; }
+  .page-row:hover{ background:var(--paper-2); }
+  .page-icon{ width:44px; height:44px; border-radius:10px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0;}
+  .page-info{ flex:1; }
+  .page-info b{ font-size:14px; display:block; margin-bottom:4px; }
+  .page-meta{ display:flex; gap:14px; font-size:11.5px; color:var(--text-soft); align-items: center; }
+  .footer-group-tag{ font-size:10px; font-weight:700; background:#EFE7FB; color:var(--violet); padding:3px 9px; border-radius:20px;}
+  .page-status{ font-size:11px; font-weight:700; padding:5px 11px; border-radius:20px; margin-right:4px;}
+  .page-status.published{ background:#E9F9F3; color:var(--teal-pop); }
+  .page-status.draft{ background:#FFF3DE; color:var(--marigold-deep); }
+  .btn-edit{ background:var(--paper-2); border:none; color:var(--ink); padding:9px 16px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer;}
+  .btn-edit:hover{ background:var(--violet); color:#fff; }
+
+  .overlay{ position:fixed; inset:0; background:rgba(27,17,48,0.45); display:none; align-items:center; justify-content:center; z-index:100; padding:30px;}
+  .overlay.active { display: flex; }
+  .modal{ background:#fff; border-radius:18px; width:100%; max-width:560px; max-height:90vh; overflow-y:auto; box-shadow:0 30px 70px rgba(0,0,0,0.3);}
+  .modal-head{ display:flex; justify-content:space-between; align-items:center; padding:22px 26px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:2;}
+  .modal-head h2{ font-size:18px; font-weight:700; }
+  .modal-head .subtitle{ font-size:11.5px; color:var(--text-soft); font-weight:500; margin-top:3px;}
+  .modal-close{ width:32px; height:32px; border-radius:8px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; color:var(--text-soft);}
+  .modal-close:hover{ background:var(--rose); color:#fff; }
+  .modal-body{ padding:24px 26px; }
+
+  .field{ margin-bottom:18px; }
+  .field label{ font-size:12.5px; font-weight:700; color:var(--text); margin-bottom:8px; display:block;}
+  .field .req{ color:var(--rose); }
+  .field input, .field select, .field textarea{ width:100%; border:1.5px solid var(--line); border-radius:9px; padding:11px 13px; font-size:13.5px; font-family:'Manrope'; outline:none; background: #fff;}
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--violet); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .upload-box{ border:1.5px dashed var(--line); border-radius:10px; padding:30px; text-align:center; color:var(--text-soft); font-size:12.5px; cursor:pointer; transition:.15s;}
+  .upload-box:hover{ border-color:var(--violet); background:var(--paper-2); }
+  .upload-box .ic{ font-size:26px; display:block; margin-bottom:8px; }
+
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-top:1px solid var(--line); margin-top:6px;}
+  .toggle-row b{ font-size:13px; }
+  .toggle-row span{ font-size:11.5px; color:var(--text-soft); display:block; margin-top:2px;}
+
+  .modal-footer{ display:flex; justify-content:flex-end; gap:10px; padding:18px 26px; border-top:1px solid var(--line); position:sticky; bottom:0; background:#fff;}
+  .btn-cancel{ background:#fff; border:1.5px solid var(--line); color:var(--text); font-weight:700; font-size:13.5px; padding:11px 20px; border-radius:9px; cursor:pointer;}
+  .btn-save{ background:var(--violet); color:#fff; border:none; font-weight:700; font-size:13.5px; padding:11px 24px; border-radius:9px; cursor:pointer;}
+
+  .current-preview{ display:flex; gap:14px; align-items:center; background:var(--paper-2); border-radius:10px; padding:12px; margin-bottom:20px;}
+  .current-preview .thumb{ width:100px; height:56px; border-radius:8px; flex-shrink:0; background:linear-gradient(150deg,#EDE4FB,#C9AEF2); display:flex; align-items:center; justify-content:center; font-size:22px; background-size: cover; background-position: center;}
+  .current-preview .info b{ font-size:12.5px; display:block; word-break: break-all; }
+  .current-preview .info span{ font-size:11px; color:var(--text-soft); }
+
+  .stats-mini{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:20px; }
+  .stats-mini div{ background:var(--paper-2); border-radius:9px; padding:12px; text-align:center; }
+  .stats-mini b{ font-family:'Space Grotesk'; font-size:16px; display:block; color:var(--ink);}
+  .stats-mini span{ font-size:10.5px; color:var(--text-soft); }
+
+  .slug-preview{ display:flex; align-items:center; border:1.5px solid var(--line); border-radius:9px; overflow:hidden; }
+  .slug-prefix{ background:var(--paper-2); padding:11px 13px; font-size:12.5px; color:var(--text-soft); font-family:'IBM Plex Mono'; white-space:nowrap; border-right:1px solid var(--line);}
+  .slug-preview input{ border:none; border-radius:0; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+    <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Overview</div>
+      <a href="/admin/dashboard" class="nav-item"><span class="ic">▦</span> Dashboard</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Catalog</div>
+      <a href="/admin/products" class="nav-item"><span class="ic">📦</span> Products</a>
+      <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+      <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+      <a href="/admin/inventory" class="nav-item"><span class="ic">📉</span> Inventory</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Sales</div>
+      <a href="/orders/admin/all" class="nav-item"><span class="ic">🧾</span> Orders</a>
+      <a href="/admin/customers" class="nav-item"><span class="ic">👥</span> Customers</a>
+      <a href="/admin/coupons" class="nav-item"><span class="ic">🎟</span> Coupons</a>
+      <a href="/admin/offers" class="nav-item"><span class="ic">🔥</span> Offers</a>
+      <a href="/reviews/admin/reviews" class="nav-item"><span class="ic">⭐</span> Reviews </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Content</div>
+      <a href="/admin/cms" class="nav-item active"><span class="ic">🖼</span> Banners & CMS</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">System</div>
+      <a href="/logout" class="nav-item"><span class="ic">↩</span> Logout</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div><h1>Banners & CMS</h1><div class="sub">Manage homepage banners and static content pages</div></div>
+      <div class="avatar"><%= typeof user !== 'undefined' && user && user.name ? user.name.substring(0,2).toUpperCase() : 'AD' %></div>
+    </div>
+
+    <div class="content">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('banners-pane', this)">Banners</div>
+        <div class="tab" onclick="switchTab('pages-pane', this)">Static Pages</div>
+      </div>
+
+      <!-- BANNERS TAB PANE -->
+      <div id="banners-pane" class="tab-pane active">
+        
+        <!-- Homepage Banners -->
+        <div class="banner-group">
+          <div class="section-head">
+            <h3>Active Homepage Banner</h3>
+            <button class="btn-primary" onclick="openModal('addBannerModal')">+ Add Banner</button>
+          </div>
+
+          <% if (typeof homepageBanners !== 'undefined' && homepageBanners && homepageBanners.length > 0) { %>
+            <% homepageBanners.forEach(banner => { %>
+              <div class="banner-row">
+                <div class="banner-thumb swatch sw-1" style="<%= banner.image ? 'background-image: url(' + banner.image + ');' : '' %>">
+                  <% if (!banner.image) { %><span class="glyph">🛍</span><% } %>
+                </div>
+                <div class="banner-info">
+                  <span class="position-tag"><%= banner.positionTag || 'Hero — Slot' %></span>
+                  <b><%= banner.title %></b>
+                  <div class="banner-meta">
+                    <span>
+                      <% if (banner.noExpiry) { %>
+                        Active <b>No expiry</b>
+                      <% } else { %>
+                        Active <b><%= banner.startDate ? banner.startDate.toDateString() : '' %> – <%= banner.endDate ? banner.endDate.toDateString() : 'No end date' %></b>
+                      <% } %>
+                    </span>
+                    <span>Clicks: <b><%= banner.clicks || 0 %></b></span>
+                  </div>
+                </div>
+                
+                <form action="/admin/banners/toggle/<%= banner._id %>" method="POST" style="display:inline;">
+                  <button type="submit" class="toggle <%= banner.isActive ? '' : 'off' %>" title="Toggle Status"></button>
+                </form>
+
+                <div class="row-actions">
+                  <div class="icon-action" onclick="loadEditBanner('<%= banner._id %>')">✎</div>
+                  <form action="/admin/banners/delete/<%= banner._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this banner?');" style="display:inline;">
+                    <button type="submit" class="icon-action" style="border:none;">🗑</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p style="color:var(--text-soft); font-size:13px; margin-bottom:15px;">No homepage banners found.</p>
+          <% } %>
+        </div>
+
+        <!-- Promotional Banners -->
+        <div class="banner-group">
+          <div class="section-head">
+            <h3>Promotional Banner</h3>
+            <button class="btn-primary" onclick="openModal('addBannerModal')">+ Add Banner</button>
+          </div>
+
+          <% if (typeof promotionalBanners !== 'undefined' && promotionalBanners && promotionalBanners.length > 0) { %>
+            <% promotionalBanners.forEach(banner => { %>
+              <div class="banner-row">
+                <div class="banner-thumb swatch sw-1" style="<%= banner.image ? 'background-image: url(' + banner.image + ');' : '' %>">
+                  <% if (!banner.image) { %><span class="glyph">🎟</span><% } %>
+                </div>
+                <div class="banner-info">
+                  <span class="position-tag"><%= banner.positionTag || 'Mid-page Strip' %></span>
+                  <b><%= banner.title %></b>
+                  <div class="banner-meta">
+                    <span>
+                      <% if (banner.noExpiry) { %>
+                        Active <b>No expiry</b>
+                      <% } else { %>
+                        Active <b><%= banner.startDate ? banner.startDate.toDateString() : '' %> – <%= banner.endDate ? banner.endDate.toDateString() : '' %></b>
+                      <% } %>
+                    </span>
+                    <span>Clicks: <b><%= banner.clicks || 0 %></b></span>
+                  </div>
+                </div>
+
+                <form action="/admin/banners/toggle/<%= banner._id %>" method="POST" style="display:inline;">
+                  <button type="submit" class="toggle <%= banner.isActive ? '' : 'off' %>" title="Toggle Status"></button>
+                </form>
+
+                <div class="row-actions">
+                  <div class="icon-action" onclick="loadEditBanner('<%= banner._id %>')">✎</div>
+                  <form action="/admin/banners/delete/<%= banner._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this banner?');" style="display:inline;">
+                    <button type="submit" class="icon-action" style="border:none;">🗑</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p style="color:var(--text-soft); font-size:13px; margin-bottom:15px;">No promotional banners found.</p>
+          <% } %>
+        </div>
+
+        <!-- Advertisement Banners -->
+        <div class="banner-group">
+          <div class="section-head">
+            <h3>Advertisement Banner</h3>
+            <button class="btn-primary" onclick="openModal('addBannerModal')">+ Add Banner</button>
+          </div>
+
+          <% if (typeof adBanners !== 'undefined' && adBanners && adBanners.length > 0) { %>
+            <% adBanners.forEach(banner => { %>
+              <div class="banner-row">
+                <div class="banner-thumb swatch sw-1" style="<%= banner.image ? 'background-image: url(' + banner.image + ');' : '' %>">
+                  <% if (!banner.image) { %><span class="glyph">🏷</span><% } %>
+                </div>
+                <div class="banner-info">
+                  <span class="position-tag"><%= banner.positionTag || 'Sidebar' %></span>
+                  <b><%= banner.title %></b>
+                  <div class="banner-meta">
+                    <span>
+                      <% if (banner.noExpiry) { %>
+                        Active <b>No expiry</b>
+                      <% } else { %>
+                        Active <b><%= banner.startDate ? banner.startDate.toDateString() : '' %> – <%= banner.endDate ? banner.endDate.toDateString() : '' %></b>
+                      <% } %>
+                    </span>
+                    <span>Clicks: <b><%= banner.clicks || 0 %></b></span>
+                  </div>
+                </div>
+
+                <form action="/admin/banners/toggle/<%= banner._id %>" method="POST" style="display:inline;">
+                  <button type="submit" class="toggle <%= banner.isActive ? '' : 'off' %>" title="Toggle Status"></button>
+                </form>
+
+                <div class="row-actions">
+                  <div class="icon-action" onclick="loadEditBanner('<%= banner._id %>')">✎</div>
+                  <form action="/admin/banners/delete/<%= banner._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this banner?');" style="display:inline;">
+                    <button type="submit" class="icon-action" style="border:none;">🗑</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p style="color:var(--text-soft); font-size:13px; margin-bottom:15px;">No advertisement banners found.</p>
+          <% } %>
+        </div>
+
+      </div>
+
+      <!-- STATIC PAGES TAB PANE -->
+      <div id="pages-pane" class="tab-pane">
+        <div class="section-head">
+          <div>
+            <h3 style="font-size:16px; font-weight:700;">All Static Pages</h3>
+            <span style="font-size:12.5px; color:var(--text-soft);"><%= typeof staticPages !== 'undefined' && staticPages ? staticPages.length : 0 %> pages total</span>
+          </div>
+          <button class="btn-primary" onclick="openModal('addPageModal')">+ Add Page</button>
+        </div>
+
+        <div class="search-box">🔍<input placeholder="Search pages by title..." id="pageSearchInput" onkeyup="filterPages()" /></div>
+
+        <div class="page-list" id="staticPagesContainer">
+          <% if (typeof staticPages !== 'undefined' && staticPages && staticPages.length > 0) { %>
+            <% staticPages.forEach(page => { %>
+              <div class="page-row" data-title="<%= page.title.toLowerCase() %>">
+                <div class="page-icon"><%= page.icon || '📄' %></div>
+                <div class="page-info">
+                  <b><%= page.title %></b>
+                  <div class="page-meta">
+                    <span class="footer-group-tag"><%= page.group || 'Company' %></span>
+                    <span>Updated <b><%= page.updatedAt ? page.updatedAt.toDateString() : '' %></b></span>
+                    <span>URL: <b class="mono">/page/<%= page.slug %></b></span>
+                  </div>
+                </div>
+                <span class="page-status <%= page.status === 'Published' ? 'published' : 'draft' %>"><%= page.status %></span>
+                <div class="row-actions" style="display:flex; gap:8px;">
+                  <button class="btn-edit" onclick="loadEditStaticPage('<%= page._id %>')">Edit Content</button>
+                  <form action="/admin/static-pages/delete/<%= page._id %>" method="POST" onsubmit="return confirm('Delete this static page?');" style="display:inline;">
+                    <button type="submit" class="icon-action" style="border:none;">🗑</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div style="padding: 20px; text-align: center; color: var(--text-soft);">No static pages found.</div>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- Add Banner Modal -->
+<div id="addBannerModal" class="overlay">
+  <div class="modal">
+    <form action="/admin/banners/create" method="POST" enctype="multipart/form-data">
+      <div class="modal-head">
+        <h2>Add New Banner</h2>
+        <div class="modal-close" onclick="closeModal('addBannerModal')">✕</div>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Banner Type <span class="req">*</span></label>
+          <select name="bannerType" required>
+            <option value="Homepage Banner">Homepage Banner</option>
+            <option value="Promotional Banner">Promotional Banner</option>
+            <option value="Advertisement Banner">Advertisement Banner</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Banner Image <span class="req">*</span></label>
+          <div class="upload-box" onclick="document.getElementById('bannerImageFile').click()">
+            <span class="ic">🖼</span>
+            Click or drag to upload image<br>
+            <span style="font-size:11px;">Recommended: 1600×500px, JPG/PNG, max 3MB</span>
+          </div>
+          <input type="file" id="bannerImageFile" name="image" style="display:none;" />
+        </div>
+        <div class="field">
+          <label>Banner Title <span class="req">*</span></label>
+          <input name="title" placeholder="e.g. Festive Sale — Up to 60% Off" required />
+        </div>
+        <div class="field">
+          <label>Subtitle / Description</label>
+          <textarea name="subtitle" placeholder="Optional short text shown on the banner" style="min-height:64px;"></textarea>
+        </div>
+        <div class="field">
+          <label>Redirect Link</label>
+          <input name="link" placeholder="e.g. /deals or /category/electronics" />
+        </div>
+        <div class="field">
+          <label>Display Position <span class="req">*</span></label>
+          <input name="positionTag" placeholder="e.g. Hero — Slot 1" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Start Date</label>
+            <input type="date" name="startDate" />
+          </div>
+          <div class="field">
+            <label>End Date</label>
+            <input type="date" name="endDate" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <b>Publish Immediately</b>
+            <span>If off, this banner will be saved as inactive</span>
+          </div>
+          <input type="checkbox" name="isActive" checked style="width: 20px; height: 20px;" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeModal('addBannerModal')">Cancel</button>
+        <button type="submit" class="btn-save">Save Banner</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Banner Modal -->
+<div id="editBannerModal" class="overlay">
+  <div class="modal">
+    <form id="editBannerForm" method="POST" enctype="multipart/form-data">
+      <div class="modal-head">
+        <div>
+          <h2>Edit Banner</h2>
+          <div class="subtitle" id="editBannerSub">Update banner details</div>
+        </div>
+        <div class="modal-close" onclick="closeModal('editBannerModal')">✕</div>
+      </div>
+      <div class="modal-body">
+        <div class="stats-mini">
+          <div><b id="bannerClicksDisplay">0</b><span>Total Clicks</span></div>
+          <div><b>2.4%</b><span>Click Rate</span></div>
+          <div><b>Active</b><span>Status</span></div>
+        </div>
+        <div class="current-preview">
+          <div class="thumb" id="editBannerThumb">🛍</div>
+          <div class="info"><b>Current Image</b><span>Click upload below to replace image</span></div>
+        </div>
+        <div class="field">
+          <label>Replace Image</label>
+          <input type="file" name="image" />
+        </div>
+        <div class="field">
+          <label>Banner Title</label>
+          <input name="title" id="editBannerTitle" required />
+        </div>
+        <div class="field">
+          <label>Subtitle / Description</label>
+          <textarea name="subtitle" id="editBannerSubtitle" style="min-height:60px;"></textarea>
+        </div>
+        <div class="field">
+          <label>Redirect Link</label>
+          <input name="link" id="editBannerLink" />
+        </div>
+        <div class="field">
+          <label>Display Position</label>
+          <input name="positionTag" id="editBannerPositionTag" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Start Date</label>
+            <input type="date" name="startDate" id="editBannerStartDate" />
+          </div>
+          <div class="field">
+            <label>End Date</label>
+            <input type="date" name="endDate" id="editBannerEndDate" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <b>Banner Active</b>
+            <span>Currently visible on site</span>
+          </div>
+          <input type="checkbox" name="isActive" id="editBannerIsActive" style="width: 20px; height: 20px;" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn-save" style="margin-left:auto;">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Page Modal -->
+<div id="addPageModal" class="overlay">
+  <div class="modal">
+    <form action="/admin/static-pages/create" method="POST">
+      <div class="modal-head">
+        <div>
+          <h2>Add New Page</h2>
+          <div class="subtitle">Create a new static content page</div>
+        </div>
+        <div class="modal-close" onclick="closeModal('addPageModal')">✕</div>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Page Title <span class="req">*</span></label>
+          <input name="title" id="newPageTitle" placeholder="e.g. Shipping Policy" oninput="generateSlug(this.value)" required />
+        </div>
+        <div class="field">
+          <label>Page URL (Slug) <span class="req">*</span></label>
+          <div class="slug-preview">
+            <span class="slug-prefix">shopkart.com/</span>
+            <input name="slug" id="newPageSlug" required />
+          </div>
+        </div>
+        <div class="field">
+  <label>Page Icon (Emoji) <span class="req">*</span></label>
+  <input name="icon" id="pageIconInput" value="📦" maxlength="5" required />
+  
+  <div class="emoji-picker-container">
+    <div class="icon-opt selected" onclick="selectEmoji('📦', this)">📦</div>
+    <div class="icon-opt" onclick="selectEmoji('🚚', this)">🚚</div>
+    <div class="icon-opt" onclick="selectEmoji('💼', this)">💼</div>
+    <div class="icon-opt" onclick="selectEmoji('🛡', this)">🛡</div>
+    <div class="icon-opt" onclick="selectEmoji('📋', this)">📋</div>
+    <div class="icon-opt" onclick="selectEmoji('📰', this)">📰</div>
+    <div class="icon-opt" onclick="selectEmoji('⭐', this)">⭐</div>
+    <div class="icon-opt" onclick="selectEmoji('📍', this)">📍</div>
+  </div>
+</div>
+        <div class="field">
+          <label>Footer Group</label>
+          <select name="group">
+            <option value="Company">Company</option>
+            <option value="Support">Support</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Content / HTML</label>
+          <textarea name="content" placeholder="Write page content here..." style="min-height:100px;"><p>Start writing your content here...</p></textarea>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <b>Publish Immediately</b>
+            <span>If off, page is saved as draft</span>
+          </div>
+          <select name="status" style="width: 130px; padding: 6px;">
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeModal('addPageModal')">Cancel</button>
+        <button type="submit" class="btn-save">Create Page</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Content Modal (Static Page) -->
+<div id="editContentModal" class="overlay" style="display:none; position: fixed; inset: 0; background: rgba(27, 17, 48, 0.6); z-index: 1000; align-items: center; justify-content: center;">
+  <div class="modal" style="max-width: 850px; width: 100%; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+    <form id="editStaticPageForm" method="POST">
+      <div class="modal-head" style="padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 id="editStaticPageHeader" style="font-size: 19px; font-weight: 700; color: var(--text);">Edit Content</h2>
+          <div class="subtitle mono" id="editStaticPageUrl" style="font-size: 11.5px; color: var(--text-soft); margin-top: 4px;">URL: shopkart.com/</div>
+        </div>
+        <div class="modal-close" onclick="closeModal('editContentModal')" style="cursor: pointer; font-size: 16px; color: var(--text-soft); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--paper-2);">✕</div>
+      </div>
+      
+      <div class="modal-body" style="padding: 24px; max-height: 70vh; overflow-y: auto; background: var(--paper);">
+        <div class="editor-panel" style="background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;">
+          <div class="field-block" style="padding: 20px 24px; border-bottom: 1px solid var(--line);">
+            <label style="font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: block;">Page Title</label>
+            <input name="title" id="editStaticTitle" required style="width: 100%; border: 1.5px solid var(--line); border-radius: 9px; padding: 11px 13px; font-size: 14px; outline: none; font-family: 'Manrope';" />
+          </div>
+
+          <div class="field-block" style="padding: 20px 24px; border-bottom: 1px solid var(--line);">
+            <label style="font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: block;">Status</label>
+            <select name="status" id="editStaticStatus" style="width: 100%; border: 1.5px solid var(--line); border-radius: 9px; padding: 11px 13px; font-size: 14px; outline: none; font-family: 'Manrope'; background: #fff;">
+              <option value="Published">Published</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+
+          <div class="toolbar" style="display: flex; align-items: center; gap: 4px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--paper-2); flex-wrap: wrap;">
+  <div class="tb-select" style="border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; font-size: 12.5px; background: #fff; margin-right: 6px;">Paragraph ▾</div>
+  
+  <!-- Bold -->
+  <button type="button" class="tb-btn" onclick="formatText('bold')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--text); cursor: pointer; background: transparent; border: none;">B</button>
+  
+  <!-- Italic -->
+  <button type="button" class="tb-btn" onclick="formatText('italic')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-style: italic; color: var(--text); cursor: pointer; background: transparent; border: none;">I</button>
+  
+  <!-- Underline -->
+  <button type="button" class="tb-btn" onclick="formatText('underline')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; text-decoration: underline; color: var(--text); cursor: pointer; background: transparent; border: none;">U</button>
+  
+  <div class="tb-sep" style="width: 1px; height: 20px; background: var(--line); margin: 0 6px;"></div>
+  
+  <!-- Link -->
+  <button type="button" class="tb-btn" onclick="formatText('link')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text); cursor: pointer; background: transparent; border: none;">🔗</button>
+  
+  <!-- Image -->
+  <button type="button" class="tb-btn" onclick="formatText('image')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text); cursor: pointer; background: transparent; border: none;">🖼</button>
+  
+  <div class="tb-sep" style="width: 1px; height: 20px; background: var(--line); margin: 0 6px;"></div>
+  
+  <!-- H1 -->
+  <button type="button" class="tb-btn" onclick="formatText('h1')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; background: transparent; border: none;">H1</button>
+  
+  <!-- H2 -->
+  <button type="button" class="tb-btn" onclick="formatText('h2')" style="width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; background: transparent; border: none;">H2</button>
+</div>
+
+          <div style="padding: 20px 24px;">
+            <textarea name="content" id="editStaticContent" style="width: 100%; min-height: 250px; border: 1.5px solid var(--line); border-radius: 9px; padding: 14px; font-family: 'Manrope', sans-serif; font-size: 14.5px; line-height: 1.8; outline: none; resize: vertical;" required></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="padding: 16px 24px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; background: #fff;">
+        <button type="button" class="btn-cancel" onclick="closeModal('editContentModal')" style="background: #fff; border: 1.5px solid var(--line); color: var(--text); font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 9px; cursor: pointer;">Cancel</button>
+        <button type="submit" class="btn-save" style="background: var(--violet); color: #fff; border: none; padding: 10px 20px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;">Save & Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script>
+  function switchTab(paneId, el) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(paneId).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // function openModal(modalId) {
+  //   document.getElementById(modalId).classList.add('active');
+  // }
+  // function closeModal(modalId) {
+  //   document.getElementById(modalId).classList.remove('active');
+  // }
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.style.display = 'flex'; // Modal khulbe
+    }
+  }
+
+  function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.style.display = 'none'; // Modal bondho hobe
+    }
+  }
+function formatText(tag) {
+  const textarea = document.getElementById('editStaticContent');
+  if (!textarea) return;
+
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(start, end);
+
+  let formattedText = '';
+  
+  
+  if (tag === 'bold') {
+    formattedText = `<strong>${selectedText}</strong>`;
+  } else if (tag === 'italic') {
+    formattedText = `<em>${selectedText}</em>`;
+  } else if (tag === 'underline') {
+    formattedText = `<u>${selectedText}</u>`;
+  }
+
+  // Textarea-r vitore text replace kore dibe
+  textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+  
+  // Cursor position thik rakhar jonno
+  textarea.focus();
+  textarea.setSelectionRange(start + formattedText.length, start + formattedText.length);
+}
+  function generateSlug(val) {
+    const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    document.getElementById('newPageSlug').value = slug;
+  }
+
+  function filterPages() {
+    const query = document.getElementById('pageSearchInput').value.toLowerCase();
+    document.querySelectorAll('#staticPagesContainer .page-row').forEach(row => {
+      const title = row.getAttribute('data-title');
+      row.style.display = title.includes(query) ? 'flex' : 'none';
+    });
+  }
+
+  async function loadEditBanner(id) {
+    try {
+      const res = await fetch(`/admin/banners/${id}`);
+      const data = await res.json();
+      if(data.success) {
+        const b = data.banner;
+        document.getElementById('editBannerForm').action = `/admin/banners/update/${b._id}`;
+        document.getElementById('editBannerTitle').value = b.title || '';
+        document.getElementById('editBannerSubtitle').value = b.subtitle || '';
+        document.getElementById('editBannerLink').value = b.link || '';
+        document.getElementById('editBannerPositionTag').value = b.positionTag || '';
+        document.getElementById('bannerClicksDisplay').innerText = b.clicks || 0;
+        document.getElementById('editBannerIsActive').checked = b.isActive;
+        if(b.startDate) document.getElementById('editBannerStartDate').value = b.startDate.substring(0, 10);
+        if(b.endDate) document.getElementById('editBannerEndDate').value = b.endDate.substring(0, 10);
+        if(b.image) {
+          document.getElementById('editBannerThumb').style.backgroundImage = `url(${b.image})`;
+          document.getElementById('editBannerThumb').innerHTML = '';
+        }
+        openModal('editBannerModal');
+      }
+    } catch(err) {
+      triggerFlash('Failed to load banner details', 'error');
+    }
+  }
+
+  async function loadEditStaticPage(id) {
+    try {
+      const res = await fetch(`/admin/static-pages/${id}`);
+      const data = await res.json();
+      if(data.success) {
+        const p = data.page;
+        document.getElementById('editStaticPageForm').action = `/admin/static-pages/update/${p._id}`;
+        document.getElementById('editStaticTitle').value = p.title || '';
+        document.getElementById('editStaticStatus').value = p.status || 'Published';
+        document.getElementById('editStaticContent').value = p.content || '';
+        document.getElementById('editStaticPageHeader').innerText = `Edit Content — ${p.title}`;
+        document.getElementById('editStaticPageUrl').innerText = `URL: shopkart.com/page/${p.slug}`;
+        openModal('editContentModal');
+      }
+    } catch(err) {
+      triggerFlash('Failed to load static page content', 'error');
+    }
+  }
+function selectEmoji(emoji, element) {
+  // Input field-e emoji ta set kore dibe
+  document.getElementById('pageIconInput').value = emoji;
+  
+  // Sob gulo theke 'selected' class remove kore shudhu click kora element-e add korbe
+  document.querySelectorAll('.icon-opt').forEach(opt => {
+    opt.classList.remove('selected');
+  });
+  element.classList.add('selected');
+}
+  function triggerFlash(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top", 
+      position: "right", 
+      backgroundColor: type === 'success' ? "var(--teal-pop)" : "var(--rose)",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+  <% if (typeof success_msg !== 'undefined' && success_msg) { %>
+    triggerFlash('<%= success_msg %>', 'success');
+  <% } %>
+  <% if (typeof error_msg !== 'undefined' && error_msg) { %>
+    triggerFlash('<%= error_msg %>', 'error');
+  <% } %>
+</script>
+
+</body>
+</html>

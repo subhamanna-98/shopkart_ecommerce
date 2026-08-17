@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> — ShopKart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!-- Toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-3:#1C3560; --gold:#C99A3E; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF; --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .topbar{ background:var(--navy); color:#B9C4D6; font-size:12px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:36px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); cursor:pointer; }
+  .logo span{ color:var(--coral); }
+   /* Search Bar Styling */
+  .search-bar{ display:flex; align-items:center; flex:1; max-width:480px; background:var(--paper-2); border:1.5px solid var(--line); border-radius:10px; overflow:hidden; }
+  .search-bar input{ flex:1; padding:10px 14px; border:none; background:transparent; font-size:13.5px; outline:none; color:var(--text); }
+  .search-bar button{ background:var(--navy); color:#fff; border:none; padding:10px 18px; font-weight:600; font-size:13px; cursor:pointer; }
+  .search-bar button:hover{ background:var(--navy-2); }
+
+  /* Nav Actions */
+ /* Nav Actions & Badge Fix */
+  .nav-actions{ display:flex; align-items:center; gap:24px; }
+  .nav-icon:hover{ color:var(--navy); }
+  .nav-icon .ic{ font-size:18px; margin-bottom:2px; }
+  .nav-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-icon .badge {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  background: #E85D4E; /* লাল বা কড়া কালার */
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+ 
+  
+  .page-head{ padding:30px 0 24px; border-bottom:1px solid var(--line); background:#fff; }
+  .crumb{ font-size:12.5px; color:var(--text-soft); margin-bottom:10px; }
+  .crumb span{ color:var(--navy); font-weight:600; }
+  .page-head h1{ font-size:27px; color:var(--navy); }
+
+  .acc-layout{ display:grid; grid-template-columns:270px 1fr; gap:32px; padding:32px 0 80px; }
+  .profile-card{ background:linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%); border-radius:16px; padding:26px 22px; color:#fff; margin-bottom:18px; position:relative; overflow:hidden;}
+  .profile-card::before{ content:''; position:absolute; top:-30%; right:-20%; width:160px; height:160px; border-radius:50%; background:rgba(201,154,62,0.18); }
+  .profile-avatar{ width:56px; height:56px; border-radius:50%; background:var(--gold); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:19px; margin-bottom:14px; position:relative; z-index:2;}
+  .profile-card h3{ font-size:17px; margin-bottom:4px; position:relative; z-index:2;}
+  .profile-card span{ font-size:12px; color:#AAB8CC; position:relative; z-index:2;}
+  
+  .acc-nav{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px; }
+  .acc-nav-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--text-soft); cursor:pointer; margin-bottom:2px;}
+  .acc-nav-item .ic{ width:18px; text-align:center; }
+  .acc-nav-item:hover{ background:var(--paper-2); color:var(--navy); }
+  .acc-nav-item.active{ background:var(--navy); color:#fff; }
+  .acc-nav-item .count{ margin-left:auto; background:var(--paper-2); color:var(--navy); font-size:10.5px; padding:2px 8px; border-radius:20px; font-weight:700;}
+  .acc-nav-item.active .count{ background:rgba(255,255,255,0.15); color:#fff; }
+  .acc-nav-item.danger{ color:var(--coral); }
+
+  .coupon-tabs{ display:flex; gap:8px; margin-bottom:22px; }
+  .ctab{ padding:9px 16px; border-radius:20px; font-size:12.5px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft);}
+  .ctab.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  .coupon-section { display: none; }
+  .coupon-section.active { display: block; }
+
+  .coupon-card{ background:#fff; border:1px solid var(--line); border-radius:14px; display:flex; margin-bottom:16px; overflow:hidden; position:relative;}
+  .coupon-card.expired{ opacity:.55; }
+  .c-left{ width:130px; background:linear-gradient(160deg, var(--navy), var(--navy-3)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;}
+  .c-left .pct{ font-family:'Sora'; font-size:26px; font-weight:800; }
+  .c-left .off{ font-size:10.5px; color:#E4BC6B; }
+  .perf{ position:absolute; right:0; top:0; height:100%; border-right:2px dashed rgba(255,255,255,0.15);}
+  .perf::before, .perf::after{ content:''; position:absolute; right:-9px; width:18px; height:18px; border-radius:50%; background:var(--paper); }
+  .perf::before{ top:-9px; } .perf::after{ bottom:-9px; }
+  .c-right{ flex:1; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; }
+  .c-code{ font-family:'IBM Plex Mono'; font-weight:700; font-size:16px; color:var(--navy); background:var(--paper-2); display:inline-block; padding:5px 12px; border-radius:7px; margin-bottom:8px;}
+  .c-desc{ font-size:12.5px; color:var(--text-soft); margin-bottom:4px; }
+  .c-expiry{ font-size:11.5px; color:var(--text-soft); }
+  
+  .btn-action{ background:var(--navy); color:#fff; border:none; padding:10px 20px; border-radius:9px; font-weight:700; font-size:13px; cursor:pointer;}
+  .btn-action:hover{ background:#000; }
+  .empty-msg{ background:#fff; padding:30px; text-align:center; border-radius:12px; color:var(--text-soft); font-size:14px; border:1px solid var(--line); }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+  @media(max-width:1000px){ .acc-layout{ grid-template-columns:1fr; } .coupon-card{ flex-direction:column;} .c-left{ width:100%; flex-direction:row; gap:10px; padding:12px;} .perf{ display:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar"><div class="wrap"><span>Free delivery on orders above ₹499 · Track your order anytime</span></div></div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo">Shop<span>Kart</span></a>
+       <!-- Search Form -->
+      <form action="/admin/products/shop" method="GET" class="search-bar">
+        <input type="text" name="search" placeholder="Search for products, brands and categories" value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="nav-actions">
+        <!-- Wishlist -->
+    <a href="/wishlist" class="nav-icon">
+  <span class="ic" style="font-size:18px;">♡</span>
+  <span>Wishlist</span>
+  <% if (typeof wishlistCount !== 'undefined' && wishlistCount > 0) { %>
+    <span class="badge"><%= wishlistCount %></span>
+  <% } %>
+</a>
+
+        <!-- User Account / Profile with Dropdown -->
+        <div class="nav-icon" style="position: relative;">
+          <% if (locals.user) { %>
+            <div class="user-dropdown-toggle" onclick="toggleUserDropdown(event)" style="display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center;">
+              <img src="<%= user.avatar || '/uploads/default-avatar.png' %>" alt="User" width="36" height="36" style="object-fit: cover; border-radius: 50%; border: 1px solid #ddd; margin-bottom: 2px;" />
+              <span style="font-size: 11px; font-weight: 600; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= user.name ? user.name.split(' ')[0] : 'Account' %></span>
+            </div>
+
+            <div id="userDropdownMenu" style="display: none; position: absolute; right: 0; top: 50px; background: #fff; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); border-radius: 8px; width: 140px; z-index: 1000; overflow: hidden;">
+              <a href="/account" style="display: block; padding: 10px 14px; color: #333; text-decoration: none; font-size: 13px; border-bottom: 1px solid #eee;">My Account</a>
+              <a href="/logout" style="display: block; padding: 10px 14px; color: #e74c3c; text-decoration: none; font-size: 13px;">Logout</a>
+            </div>
+          <% } else { %>
+            <a href="/login" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; text-align: center;">
+              <span class="ic" style="font-size: 18px; margin-bottom: 2px">👤</span>
+              <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                <span style="color: var(--text-soft); font-weight: 700; font-size: 11px">Login</span>
+                <span style="color: var(--line); font-size: 11px">/</span>
+                <span style="color: var(--navy); font-weight: 700; font-size: 11px">Register</span>
+              </div>
+            </a>
+          <% } %>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="nav-icon">
+  <span class="ic" style="font-size:18px;">🛒</span>
+  <span>Cart</span>
+  <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
+    <span class="badge"><%= cartCount %></span>
+  <% } %>
+</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"> <a href="/">Home/a> <a href="/account">/Account/</a> <span>My Coupons</span></div>
+    <h1>My Coupons</h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="acc-layout">
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="profile-card">
+        <div class="profile-avatar"><%= user.name ? user.name.substring(0,2).toUpperCase() : 'US' %></div>
+        <h3><%= user.name %></h3>
+        <span><%= user.email %></span>
+      </div>
+      <div class="acc-nav">
+        <div class="acc-nav-item" onclick="location.href='/account'"><span class="ic">📋</span> Account Overview</div>
+        <div class="acc-nav-item" onclick="location.href='/orders/my-orders'"><span class="ic">📦</span> My Orders</div>
+        <div class="acc-nav-item" onclick="location.href='/wishlist'"><span class="ic">♡</span> Wishlist</div>
+        <div class="acc-nav-item" onclick="location.href='/account/addresses'"><span class="ic">📍</span> Saved Addresses</div>
+        <div class="acc-nav-item active" onclick="location.href='/account/coupons'"><span class="ic">🎟</span> My Coupons <span class="count"><%= availableCoupons.length %></span></div>
+        <div class="acc-nav-item" onclick="location.href='/reviews/account/reviews'"><span class="ic">⭐</span> My Reviews</div>
+        <div class="acc-nav-item" onclick="location.href='/account/profile'"><span class="ic">🔒</span> Change-Profile</div>
+        <div class="acc-nav-item danger" onclick="location.href='/logout'"><span class="ic">↩</span> Logout</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div>
+      <div class="coupon-tabs">
+        <div class="ctab active" onclick="switchTab('available', this)">Available (<%= availableCoupons.length %>)</div>
+        <div class="ctab" onclick="switchTab('used', this)">Used (<%= usedCoupons.length %>)</div>
+        <div class="ctab" onclick="switchTab('expired', this)">Expired (<%= expiredCoupons.length %>)</div>
+      </div>
+
+      <!-- 1. Available Tab -->
+      <div id="tab-available" class="coupon-section active">
+        <% if (availableCoupons.length === 0) { %>
+          <div class="empty-msg">No active coupons available right now. Check back later!</div>
+        <% } else { %>
+          <% availableCoupons.forEach(coupon => { %>
+            <div class="coupon-card">
+              <div class="c-left">
+                <div class="pct"><%= coupon.discountType === 'percentage' ? coupon.discountValue + '%' : '₹' + coupon.discountValue %></div>
+                <div class="off"><%= coupon.discountType === 'percentage' ? 'OFF' : 'FLAT' %></div>
+                <div class="perf"></div>
+              </div>
+              <div class="c-right">
+                <div>
+                  <div class="c-code"><%= coupon.code %></div>
+                  <div class="c-desc">On orders above ₹<%= coupon.minPurchaseAmount %></div>
+                  <div class="c-expiry">Valid until <%= new Date(coupon.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %></div>
+                </div>
+                <button class="btn-action" onclick="copyCode('<%= coupon.code %>')">Copy Code</button>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <!-- 2. Used Tab -->
+      <div id="tab-used" class="coupon-section">
+        <% if (usedCoupons.length === 0) { %>
+          <div class="empty-msg">You haven't used any coupons yet.</div>
+        <% } else { %>
+          <% usedCoupons.forEach(coupon => { %>
+            <div class="coupon-card expired">
+              <div class="c-left" style="background:linear-gradient(160deg, #8891A0, #6B7280);">
+                <div class="pct"><%= coupon.discountType === 'percentage' ? coupon.discountValue + '%' : '₹' + coupon.discountValue %></div>
+                <div class="off">USED</div>
+                <div class="perf"></div>
+              </div>
+              <div class="c-right">
+                <div>
+                  <div class="c-code"><%= coupon.code %></div>
+                  <div class="c-desc">Min purchase: ₹<%= coupon.minPurchaseAmount %></div>
+                  <div class="c-expiry">Already redeemed</div>
+                </div>
+                <button class="btn-action" style="background:#8891A0; cursor:default;" disabled>Used</button>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <!-- 3. Expired Tab -->
+      <div id="tab-expired" class="coupon-section">
+        <% if (expiredCoupons.length === 0) { %>
+          <div class="empty-msg">No expired coupons.</div>
+        <% } else { %>
+          <% expiredCoupons.forEach(coupon => { %>
+            <div class="coupon-card expired">
+              <div class="c-left" style="background:linear-gradient(160deg, #8891A0, #6B7280);">
+                <div class="pct"><%= coupon.discountType === 'percentage' ? coupon.discountValue + '%' : '₹' + coupon.discountValue %></div>
+                <div class="off">EXPIRED</div>
+                <div class="perf"></div>
+              </div>
+              <div class="c-right">
+                <div>
+                  <div class="c-code"><%= coupon.code %></div>
+                  <div class="c-desc">Expired on <%= new Date(coupon.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %></div>
+                </div>
+                <button class="btn-action" style="background:#8891A0; cursor:default;" disabled>Expired</button>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script>
+  // User Profile Dropdown Toggle
+  function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  window.addEventListener('click', () => {
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
+  });
+
+  // Toast notification helper
+  function showToast(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      backgroundColor: type === 'success' ? "#3E8E6F" : "#E85D4E",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+  // Wishlist Toggle
+  function toggleWishlist(productId) {
+    fetch('/wishlist/toggle', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message, 'success');
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        showToast("Please login first to use wishlist!", "error");
+        setTimeout(() => location.href = '/login', 1000);
+      }
+    }).catch(err => console.error(err));
+  }
+
+  // Add to Cart via AJAX with Toastify
+  function addToCart(productId) {
+    fetch('/cart/add', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message || "Product added to cart!", "success");
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        showToast(data.message || "Please login first!", "error");
+        if(data.message && data.message.toLowerCase().includes('login')) {
+          setTimeout(() => location.href = '/login', 1000);
+        }
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      showToast("Something went wrong!", "error");
+    });
+  }
+
+  
+
+ 
+
+  // Flash Messages from Backend Controller (Express-Flash / Connect-Flash)
+  <% if (locals.success_msg && success_msg.length > 0) { %>
+    showToast("<%= success_msg %>", "success");
+  <% } %>
+
+  <% if (locals.error_msg && error_msg.length > 0) { %>
+    showToast("<%= error_msg %>", "error");
+  <% } %>
+
+
+  function switchTab(tabName, element) {
+    document.querySelectorAll('.coupon-section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('.ctab').forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById('tab-' + tabName).classList.add('active');
+    element.classList.add('active');
+  }
+
+  function copyCode(code) {
+    navigator.clipboard.writeText(code);
+    alert("Coupon code copied to clipboard: " + code);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+Chatbot Floating Widget HTML
+<div id="shopkart-chatbot" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: sans-serif;">
+  <!-- Toggle Button -->
+  <button id="chatbot-toggle" style="background: #ff4757; color: white; border: none; border-radius: 50%; width: 55px; height: 55px; cursor: pointer; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">💬</button>
+
+  <!-- Chat Window -->
+  <div id="chatbot-window" style="display: none; width: 330px; height: 420px; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); flex-direction: column; overflow: hidden; border: 1px solid #e1e1e1; position: absolute; bottom: 70px; right: 0;">
+    
+    <!-- Chat Header -->
+    <div style="background: #ff4757; color: white; padding: 12px 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+      <span>ShopKart Support</span>
+      <button id="chatbot-close" style="background: none; border: none; color: white; cursor: pointer; font-size: 16px; font-weight: bold;">✖</button>
+    </div>
+    
+    <!-- Messages Container -->
+    <div id="chatbot-messages" style="flex: 1; padding: 12px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 10px; background: #f9f9f9;">
+      <div style="background: #e4e6eb; color: #333; padding: 8px 12px; border-radius: 8px; max-width: 85%; align-self: flex-start;">
+        Hello! Welcome to ShopKart. Send a message with your Order ID to check your order status.
+      </div>
+    </div>
+
+    <!-- Input Box Area -->
+    <div style="display: flex; border-top: 1px solid #ddd; padding: 8px; background: #fff;">
+      <input type="text" id="chatbot-input" placeholder="Type something here..." style="flex: 1; border: 1px solid #ccc; padding: 8px; border-radius: 6px; outline: none; font-size: 13px;">
+      <button id="chatbot-send" style="background: #ff4757; color: white; border: none; padding: 8px 14px; margin-left: 6px; border-radius: 6px; cursor: pointer; font-weight: bold;">Send</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Chatbot Client-side JavaScript -->
+<script>
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const closeBtn = document.getElementById('chatbot-close');
+  const chatWindow = document.getElementById('chatbot-window');
+  const sendBtn = document.getElementById('chatbot-send');
+  const chatInput = document.getElementById('chatbot-input');
+  const chatMessages = document.getElementById('chatbot-messages');
+
+  // Toggle chat window open/close
+  toggleBtn.addEventListener('click', () => {
+    chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+  });
+  closeBtn.addEventListener('click', () => {
+    chatWindow.style.display = 'none';
+  });
+
+  // Send message event
+  sendBtn.addEventListener('click', sendUserMessage);
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendUserMessage();
+  });
+
+  async function sendUserMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Append user message to UI
+    chatMessages.innerHTML += `<div style="background: #ff4757; color: white; padding: 8px 12px; border-radius: 8px; align-self: flex-end; max-width: 85%; word-break: break-word;">${text}</div>`;
+    chatInput.value = '';
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+      // Send request to backend
+      const response = await fetch('/chatbot/message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await response.json();
+
+      // Append bot reply to UI
+      chatMessages.innerHTML += `<div style="background: #e4e6eb; color: #333; padding: 8px 12px; border-radius: 8px; align-self: flex-start; max-width: 85%; word-break: break-word;">${data.reply}</div>`;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    } catch (err) {
+      console.error("Chat error:", err);
+      chatMessages.innerHTML += `<div style="background: #ffebee; color: #c62828; padding: 8px 12px; border-radius: 8px; align-self: flex-start; max-width: 85%;">An error occurred, please try again.</div>`;
+    }
+  }
+</script>

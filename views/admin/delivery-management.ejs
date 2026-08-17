@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Delivery Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --marigold-deep:#E89A1C;
+    --rose:#FF4B72; --teal-pop:#17B394; --blue:#3B7DD8; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+  .sidebar{ background:var(--ink); color:#BBA9DE; padding:26px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .logo{ font-family:'Space Grotesk'; font-weight:700; font-size:21px; color:#fff; padding:0 10px 28px; display:block; }
+  .logo span{ color:var(--rose); }
+  .role-chip{ margin:0 10px 24px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:9px; padding:11px 12px; display:flex; align-items:center; gap:10px;}
+  .role-chip .av{ width:32px; height:32px; border-radius:8px; background:var(--marigold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;}
+  .role-chip b{ font-size:12.5px; color:#fff; display:block; }
+  .role-chip span{ font-size:10.5px; color:#9585B8; }
+  .nav-group{ margin-bottom:22px; }
+  .nav-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#5F5286; padding:0 10px; margin-bottom:9px; font-weight:700;}
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; margin-bottom:2px; cursor:pointer; color:#BBA9DE; }
+  .nav-item .ic{ width:18px; text-align:center; opacity:.9; }
+  .nav-item:hover{ background:rgba(255,255,255,0.05); color:#fff; }
+  .nav-item.active{ background:var(--violet); color:#fff; }
+  .nav-item .count{ margin-left:auto; background:rgba(255,255,255,0.14); font-size:10.5px; padding:2px 7px; border-radius:20px; font-weight:700;}
+  .nav-item .count.warn{ background:var(--rose); color:#fff; }
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--text-soft); font-weight:500; margin-top:2px;}
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+
+  .content{ padding:30px; }
+
+  .stat-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:22px; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; cursor:pointer; transition:all 0.2s ease; }
+  .stat-card.active{ border-color:var(--violet); background:#F5F0FC; }
+  .stat-card .label{ font-size:12px; color:var(--text-soft); font-weight:600; margin-bottom:8px;}
+  .stat-card .value{ font-family:'Space Grotesk'; font-size:22px; font-weight:700; }
+  .stat-card.warn .value{ color:var(--rose); }
+
+  .tabs{ display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .tab{ padding:10px 18px; border-radius:20px; font-size:13px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft); transition:all 0.2s ease;}
+  .tab.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:22px; display:none; }
+  .panel.active-panel{ display:block; }
+  .panel-title-bar{ padding:16px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .panel-title-bar h3{ font-size:14.5px; font-weight:700; }
+
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; padding:14px 16px; border-bottom:1px solid var(--line); background:var(--paper-2); }
+  td{ padding:14px 16px; border-bottom:1px solid var(--paper-2); font-size:13px; }
+  tbody tr:hover{ background:var(--paper-2); }
+  tr:last-child td{ border-bottom:none; }
+  .order-id{ font-family:'IBM Plex Mono'; font-weight:700; color:var(--violet); }
+  .cust{ display:flex; align-items:center; gap:10px; }
+  .cust .av{ width:28px; height:28px; border-radius:50%; background:var(--paper-2); font-size:10.5px; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink);}
+  .addr-cell{ max-width:200px; font-size:12px; color:var(--text-soft); }
+
+  .assign-select{ font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:8px; border:1.5px solid var(--line); background:#fff; cursor:pointer; width:170px;}
+  .assign-select.assigned{ border-color:var(--teal-pop); background:#E9F9F3; color:var(--teal-pop); font-weight:700;}
+
+  .btn-dispatch{ background:var(--violet); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;}
+  .btn-dispatch:disabled{ background:var(--paper-2); color:var(--text-soft); cursor:not-allowed; }
+
+  .staff-cell{ display:flex; align-items:center; gap:8px; }
+  .staff-cell .av{ width:26px; height:26px; border-radius:50%; background:var(--marigold); color:var(--ink); font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+
+  .status-badge{ font-size:11px; font-weight:700; padding:5px 11px; border-radius:20px; display:inline-block;}
+  .status-badge.transit{ background:#EFE7FB; color:var(--violet); }
+  .status-badge.delivered{ background:#E9F9F3; color:var(--teal-pop); }
+  .status-badge.failed{ background:#FFE9EE; color:var(--rose); }
+  .status-badge.pickup{ background:#FFF3DE; color:var(--marigold-deep); }
+
+  .btn-view{ font-size:12px; font-weight:700; color:var(--violet); cursor:pointer; }
+  .btn-retry{ background:var(--paper-2); border:none; color:var(--ink); padding:8px 14px; border-radius:7px; font-weight:700; font-size:11.5px; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="logo">Shop<span>Kart</span></a>
+    
+   <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Overview</div>
+      <a href="/admin/dashboard" class="nav-item"><span class="ic">▦</span> Dashboard</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Catalog</div>
+      <a href="/admin/products" class="nav-item"><span class="ic">📦</span> Products </a>
+      <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+      <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+      <a href="/admin/inventory" class="nav-item"><span class="ic">📉</span> Inventory </a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Sales</div>
+      <a href="/orders/admin/all" class="nav-item"><span class="ic">🧾</span> Orders </a>
+      <a href="/admin/customers" class="nav-item"><span class="ic">👥</span> Customers</a>
+      <a href="/admin/coupons" class="nav-item"><span class="ic">🎟</span> Coupons</a>
+      <a href="/admin/offers" class="nav-item"><span class="ic">🔥</span> Offers</a>
+      <a href="/reviews/admin/reviews" class="nav-item"><span class="ic">⭐</span> Reviews</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Content</div>
+      <a href="/admin/cms" class="nav-item"><span class="ic">🖼</span> Banners & CMS</a>
+      <a href="/admin/contact-messages" class="nav-item"><span class="ic">✉</span> Contact Messages </a>
+      <a href="//admin/delivery-staff" class="nav-item active"><span class="ic">🚚</span> Delivery Management <span class="count"><%= counts.ready %></span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">System</div>
+      <a href="/logout" class="nav-item"><span class="ic">↩</span> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Delivery Management</h1>
+        <div class="sub">Assign staff, dispatch orders, and track delivery status</div>
+      </div>
+      <div class="avatar"><%= user ? user.name.split(' ').map(n => n[0]).join('') : 'SA' %></div>
+    </div>
+
+    <div class="content">
+
+      <!-- STAT CARDS (Interactive Switchers) -->
+      <div class="stat-row">
+        <div class="stat-card active" onclick="switchTab(0)">
+          <div class="label">Ready to Dispatch</div>
+          <div class="value"><%= counts.ready %></div>
+        </div>
+        <div class="stat-card" onclick="switchTab(1)">
+          <div class="label">In Transit</div>
+          <div class="value"><%= counts.transit %></div>
+        </div>
+        <div class="stat-card" onclick="switchTab(2)">
+          <div class="label">Delivered Today</div>
+          <div class="value"><%= counts.delivered %></div>
+        </div>
+        <div class="stat-card warn" onclick="switchTab(3)">
+          <div class="label">Failed Deliveries</div>
+          <div class="value"><%= counts.failed %></div>
+        </div>
+        <div class="stat-card warn" onclick="switchTab(4)">
+          <div class="label">Return Pickups</div>
+          <div class="value"><%= counts.returns %></div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(0)">Ready to Dispatch (<%= counts.ready %>)</div>
+        <div class="tab" onclick="switchTab(1)">In Transit (<%= counts.transit %>)</div>
+        <div class="tab" onclick="switchTab(2)">Delivered (<%= counts.delivered %>)</div>
+        <div class="tab" onclick="switchTab(3)">Failed Deliveries (<%= counts.failed %>)</div>
+        <div class="tab" onclick="switchTab(4)">Return Pickups (<%= counts.returns %>)</div>
+      </div>
+
+      <!-- 1. READY TO DISPATCH PANEL -->
+      <div class="panel active-panel" id="panel-0">
+        <div class="panel-title-bar"><h3>Assign Delivery Staff & Dispatch</h3></div>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Address</th><th>Payment</th><th>Assign Staff</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% if (readyToDispatch && readyToDispatch.length > 0) { %>
+              <% readyToDispatch.forEach(order => { %>
+                <tr>
+                  <td class="order-id"><%= order.orderId || order._id %></td>
+                  <td>
+                    <div class="cust">
+                      <div class="av"><%= order.customer && order.customer.name ? order.customer.name.split(' ').map(n => n[0]).join('') : 'CU' %></div>
+                      <%= order.customer ? order.customer.name : 'Customer' %>
+                    </div>
+                  </td>
+                  <td class="addr-cell"><%= order.deliveryAddress || 'N/A' %></td>
+                  <td><%= order.paymentMethod || 'COD' %> · ₹<%= order.totalAmount ? order.totalAmount.toLocaleString('en-IN') : '0' %></td>
+                  <td>
+                    <select class="assign-select <%= order.assignedStaff ? 'assigned' : '' %>" data-order-id="<%= order._id %>" onchange="assignStaff(this)">
+                      <option value="">Select staff...</option>
+                      <% staffList.forEach(staff => { %>
+                        <option value="<%= staff._id %>" <%= order.assignedStaff && order.assignedStaff._id.toString() === staff._id.toString() ? 'selected' : '' %>>
+                          <%= staff.name %>
+                        </option>
+                      <% }) %>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="btn-dispatch" <%= !order.assignedStaff ? 'disabled' : '' %> onclick="dispatchOrder('<%= order._id %>')">
+                      Dispatch
+                    </button>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="6" style="text-align:center; color:var(--text-soft);">No orders ready to dispatch</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. IN TRANSIT PANEL -->
+      <div class="panel" id="panel-1">
+        <div class="panel-title-bar"><h3>In Transit — Live Tracking</h3></div>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Assigned Staff</th><th>Dispatched</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% if (inTransit && inTransit.length > 0) { %>
+              <% inTransit.forEach(order => { %>
+                <tr>
+                  <td class="order-id"><%= order.orderId || order._id %></td>
+                  <td><%= order.customer ? order.customer.name : 'Customer' %></td>
+                  <td>
+  <div class="staff-cell">
+    <div class="av">
+      <%= (order.assignedStaff && order.assignedStaff.name) ? order.assignedStaff.name.split(' ').map(n => n[0]).join('') : 'UN' %>
+    </div>
+    <%= (order.assignedStaff && order.assignedStaff.name) ? order.assignedStaff.name : 'Unassigned' %>
+  </div>
+</td>
+                  <td><%= new Date(order.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) %></td>
+                  <td><span class="status-badge transit">In Transit</span></td>
+                  <td><span class="btn-view">Track →</span></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="6" style="text-align:center; color:var(--text-soft);">No orders in transit</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. DELIVERED PANEL -->
+      <div class="panel" id="panel-2">
+        <div class="panel-title-bar"><h3>Delivered Today</h3></div>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Staff</th><th>Delivered At</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <% if (deliveredToday && deliveredToday.length > 0) { %>
+              <% deliveredToday.forEach(order => { %>
+                <tr>
+                  <td class="order-id"><%= order.orderId || order._id %></td>
+                  <td><%= order.customer ? order.customer.name : 'Customer' %></td>
+                  <td>
+                    <div class="staff-cell">
+                      <div class="av"><%= order.assignedStaff && order.assignedStaff.name ? order.assignedStaff.name.split(' ').map(n => n[0]).join('') : 'N/A' %></div>
+                      <%= order.assignedStaff ? order.assignedStaff.name : 'N/A' %>
+                    </div>
+                  </td>
+                  <td><%= new Date(order.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) %></td>
+                  <td><span class="status-badge delivered">Delivered</span></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="5" style="text-align:center; color:var(--text-soft);">No deliveries completed today</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. FAILED DELIVERIES PANEL -->
+      <div class="panel" id="panel-3">
+        <div class="panel-title-bar"><h3>Failed Deliveries</h3></div>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Staff</th><th>Reason</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% if (failedDeliveries && failedDeliveries.length > 0) { %>
+              <% failedDeliveries.forEach(order => { %>
+                <tr>
+                  <td class="order-id"><%= order.orderId || order._id %></td>
+                  <td><%= order.customer ? order.customer.name : 'Customer' %></td>
+                  <td>
+                    <div class="staff-cell">
+                      <div class="av"><%= order.assignedStaff && order.assignedStaff.name ? order.assignedStaff.name.split(' ').map(n => n[0]).join('') : 'N/A' %></div>
+                      <%= order.assignedStaff ? order.assignedStaff.name : 'N/A' %>
+                    </div>
+                  </td>
+                  <td><%= order.failReason || 'Unknown' %></td>
+                  <td><span class="status-badge failed">Failed</span></td>
+                  <td><button class="btn-retry" onclick="rescheduleOrder('<%= order._id %>')">Reschedule</button></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="6" style="text-align:center; color:var(--text-soft);">No failed deliveries</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. RETURN PICKUP MANAGEMENT PANEL -->
+      <div class="panel" id="panel-4">
+        <div class="panel-title-bar"><h3>Return Pickup Management</h3></div>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Reason</th><th>Assign Pickup</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <% if (returnPickups && returnPickups.length > 0) { %>
+              <% returnPickups.forEach(order => { %>
+                <tr>
+                  <td class="order-id"><%= order.orderId || order._id %></td>
+                  <td><%= order.customer ? order.customer.name : 'Customer' %></td>
+                  <td><%= order.returnReason || 'Size/Quality issue' %></td>
+                  <td>
+                    <select class="assign-select <%= order.assignedStaff ? 'assigned' : '' %>" data-order-id="<%= order._id %>" onchange="assignStaff(this)">
+                      <option value="">Select staff...</option>
+                      <% staffList.forEach(staff => { %>
+                        <option value="<%= staff._id %>" <%= order.assignedStaff && order.assignedStaff._id.toString() === staff._id.toString() ? 'selected' : '' %>>
+                          <%= staff.name %>
+                        </option>
+                      <% }) %>
+                    </select>
+                  </td>
+                  <td><span class="status-badge pickup">Pickup Scheduled</span></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="5" style="text-align:center; color:var(--text-soft);">No return pickups</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Frontend Action Scripts & Tab Switcher Logic -->
+<script>
+  function switchTab(index) {
+    // Hide all panels
+    const panels = document.querySelectorAll('.panel');
+    panels.forEach(p => p.classList.remove('active-panel'));
+
+    // Remove active class from all tabs & stat cards
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(t => t.classList.remove('active'));
+
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(s => s.classList.remove('active'));
+
+    // Show target panel & activate corresponding tab and stat card
+    const targetPanel = document.getElementById(`panel-${index}`);
+    if (targetPanel) targetPanel.classList.add('active-panel');
+
+    if (tabs[index]) tabs[index].classList.add('active');
+    if (statCards[index]) statCards[index].classList.add('active');
+  }
+
+  async function assignStaff(selectElement) {
+    const orderId = selectElement.getAttribute('data-order-id');
+    const staffId = selectElement.value;
+    if(!staffId) return;
+
+    const response = await fetch('/admin/deliveries/assign', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, staffId })
+    });
+    const result = await response.json();
+    if(result.success) {
+      location.reload();
+    } else {
+      alert(result.message);
+    }
+  }
+
+  async function dispatchOrder(orderId) {
+    const response = await fetch(`/admin/deliveries/dispatch/${orderId}`, {
+      method: 'POST'
+    });
+    const result = await response.json();
+    if(result.success) {
+      location.reload();
+    } else {
+      alert(result.message);
+    }
+  }
+
+  async function rescheduleOrder(orderId) {
+    const response = await fetch(`/admin/deliveries/reschedule/${orderId}`, {
+      method: 'POST'
+    });
+    const result = await response.json();
+    if(result.success) {
+      location.reload();
+    } else {
+      alert(result.message);
+    }
+  }
+</script>
+
+</body>
+</html>

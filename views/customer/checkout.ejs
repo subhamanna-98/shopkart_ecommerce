@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --navy-3:#1C3560;
+    --gold:#C99A3E; --gold-light:#E4BC6B; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+  .secure-chip{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--sage); font-weight:700; }
+
+  .checkout-steps{ background:#fff; border-bottom:1px solid var(--line); padding:20px 0; }
+  .steps-row{ display:flex; align-items:center; justify-content:center; max-width:560px; margin:0 auto; }
+  .step{ display:flex; align-items:center; gap:10px; }
+  .step-dot{ width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;}
+  .step.pending .step-dot{ background:var(--paper-2); color:var(--text-soft); }
+  .step b{ font-size:12.5px; color:var(--navy); }
+  .step.pending b{ color:var(--text-soft); }
+  .step-line{ width:70px; height:2px; background:var(--navy); margin:0 10px; }
+  .step-line.pending{ background:var(--line); }
+
+  .page-head{ padding:26px 0 6px; }
+  .page-head h1{ font-size:25px; color:var(--navy); }
+
+  .checkout-layout{ display:grid; grid-template-columns:1fr 380px; gap:28px; padding:20px 0 70px; }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .panel-head h3{ font-size:15.5px; font-weight:700; color:var(--navy); display:flex; align-items:center; gap:10px;}
+  .panel-num{ width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .link-action{ font-size:12.5px; font-weight:700; color:var(--navy); cursor:pointer; }
+
+  /* address selection */
+  .addr-option{ border:1.5px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px; cursor:pointer; display:flex; gap:14px; align-items:flex-start;}
+  .addr-option.selected{ border-color:var(--navy); background:#F5F7FA; }
+  .addr-radio{ width:18px; height:18px; border-radius:50%; border:2px solid var(--line); flex-shrink:0; margin-top:2px; position:relative;}
+  .addr-option.selected .addr-radio{ border-color:var(--navy); }
+  .addr-option.selected .addr-radio::after{ content:''; position:absolute; inset:3px; border-radius:50%; background:var(--navy); }
+  .addr-body b{ font-size:13.5px; display:block; margin-bottom:4px; color:var(--navy);}
+  .addr-tag-mini{ font-size:10px; font-weight:700; background:var(--paper-2); color:var(--text-soft); padding:2px 8px; border-radius:20px; margin-left:8px;}
+  .addr-body p{ font-size:12.5px; color:var(--text-soft); line-height:1.6; }
+  .add-new-addr{ border:1.5px dashed var(--line); border-radius:12px; padding:16px 18px; text-align:center; font-size:13px; font-weight:700; color:var(--text-soft); cursor:pointer; display:block;}
+  .add-new-addr:hover{ border-color:var(--navy); color:var(--navy); }
+
+  /* order review items */
+  .review-item{ display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--paper-2); }
+  .review-item:last-child{ border-bottom:none; }
+  .ri-img{ width:52px; height:52px; border-radius:9px; flex-shrink:0; object-fit:cover;}
+  .ri-info{ flex:1; }
+  .ri-info b{ font-size:13px; display:block; color:var(--navy);}
+  .ri-info span{ font-size:11.5px; color:var(--text-soft); }
+  .ri-price{ font-family:'IBM Plex Mono'; font-weight:700; font-size:13px; color:var(--navy); }
+
+  /* payment method */
+  .pay-methods{ display:flex; flex-direction:column; gap:12px; }
+  .pay-opt{ border:1.5px solid var(--line); border-radius:12px; padding:16px 18px; cursor:pointer; }
+  .pay-opt.selected{ border-color:var(--navy); background:#F5F7FA; }
+  .pay-opt-head{ display:flex; align-items:center; gap:12px; }
+  .pay-radio{ width:18px; height:18px; border-radius:50%; border:2px solid var(--line); flex-shrink:0; position:relative;}
+  .pay-opt.selected .pay-radio{ border-color:var(--navy); }
+  .pay-opt.selected .pay-radio::after{ content:''; position:absolute; inset:3px; border-radius:50%; background:var(--navy); }
+  .pay-icons{ display:flex; gap:6px; margin-left:auto; }
+  .pay-icon-chip{ font-size:16px; }
+  .pay-opt-head b{ font-size:13.5px; flex:1; }
+  .pay-opt-sub{ font-size:11.5px; color:var(--text-soft); margin-top:4px; margin-left:30px;}
+
+  /* summary sidebar */
+  .summary-panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; align-self:start; position:sticky; top:96px;}
+  .summary-panel h3{ font-size:16px; font-weight:700; margin-bottom:18px; }
+  .sum-row{ display:flex; justify-content:space-between; font-size:13.5px; color:var(--text-soft); padding:8px 0; }
+  .sum-row b{ color:var(--text); font-family:'IBM Plex Mono'; font-weight:600; }
+  .sum-row.discount b{ color:var(--sage); }
+  .sum-row.total{ border-top:1px solid var(--line); margin-top:10px; padding-top:16px; font-weight:700; color:var(--navy);}
+  .sum-row.total b{ font-size:20px; color:var(--navy); }
+  .btn-place{ width:100%; background:var(--gold); color:var(--navy); border:none; padding:15px; border-radius:10px; font-weight:700; font-size:14.5px; cursor:pointer; margin:18px 0 12px;}
+  .secure-note{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:11.5px; color:var(--text-soft); }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+
+  @media(max-width:1000px){ .checkout-layout{ grid-template-columns:1fr; } .steps-row{ transform:scale(.85);} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo">Shop<span>Kart</span></a>
+      <div class="secure-chip">🔒 Secure Checkout</div>
+    </div>
+  </div>
+</header>
+
+<div class="checkout-steps">
+  <div class="steps-row">
+    <div class="step"><div class="step-dot">✓</div><b>Cart</b></div>
+    <div class="step-line"></div>
+    <div class="step"><div class="step-dot">2</div><b>Address & Payment</b></div>
+    <div class="step-line pending"></div>
+    <div class="step pending"><div class="step-dot">3</div><b>Confirmation</b></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="page-head"><h1>Checkout</h1></div>
+
+  <form action="/order/place" method="POST" class="checkout-layout">
+    <div>
+
+      <!-- 1. Delivery Address Section -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3><span class="panel-num">1</span>Delivery Address</h3>
+          <a href="/account/addresses" class="link-action">+ Manage Addresses</a>
+        </div>
+
+        <% if (user && user.addresses && user.addresses.length > 0) { %>
+          <% user.addresses.forEach((addr, index) => { %>
+            <label class="addr-option <%= addr.isDefault || index === 0 ? 'selected' : '' %>">
+              <input type="radio" name="selectedAddressId" value="<%= addr._id %>" <%= addr.isDefault || index === 0 ? 'checked' : '' %> style="display:none;" />
+              <div class="addr-radio"></div>
+              <div class="addr-body">
+                <b><%= addr.fullName %> <span class="addr-tag-mini"><%= addr.title %></span></b>
+                <p><%= addr.street %>, <%= addr.city %>, <%= addr.state %> — <%= addr.zipCode %><br>+91 <%= addr.phone %></p>
+              </div>
+            </label>
+          <% }) %>
+        <% } else { %>
+          <p style="font-size:13px; color:var(--text-soft); margin-bottom:12px;">No saved addresses found.</p>
+        <% } %>
+
+        <a href="/account/addresses" class="add-new-addr">+ Deliver to a new address</a>
+      </div>
+
+      <!-- 2. Order Review Section -->
+      <div class="panel">
+        <% 
+          let totalItemsCount = 0;
+          if(cart && cart.items) {
+            totalItemsCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+          }
+        %>
+        <div class="panel-head">
+          <h3><span class="panel-num">2</span>Order Review (<%= totalItemsCount %> items)</h3>
+          <a href="/cart" class="link-action">Edit Cart</a>
+        </div>
+
+        <% if (cart && cart.items && cart.items.length > 0) { %>
+          <% cart.items.forEach(item => { %>
+            <% const product = item.productId || item.product; %>
+            <% if (product) { %>
+              <div class="review-item">
+                <img src="<%= product.images && product.images.length > 0 ? product.images[0] : '/uploads/default.png' %>" alt="<%= product.name %>" class="ri-img" />
+                <div class="ri-info">
+                  <b><%= product.name %></b>
+                  <span>Qty: <%= item.quantity %></span>
+                </div>
+                <div class="ri-price">₹<%= (product.price * item.quantity).toLocaleString('en-IN') %></div>
+              </div>
+            <% } %>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <!-- 3. Payment Method Section -->
+      <div class="panel">
+        <div class="panel-head"><h3><span class="panel-num">3</span>Payment Method</h3></div>
+
+        <div class="pay-methods">
+          <% if (settings && settings.paymentGateways) { %>
+            
+            <!-- Stripe / Card Payment -->
+            <% if (settings.paymentGateways.stripe && settings.paymentGateways.stripe.enabled) { %>
+              <label class="pay-opt selected">
+                <div class="pay-opt-head">
+                  <input type="radio" name="paymentMethod" value="Stripe" checked style="display:none;" />
+                  <div class="pay-radio"></div>
+                  <b>Credit / Debit Card (Stripe)</b>
+                  <div class="pay-icons"><span class="pay-icon-chip">💳</span></div>
+                </div>
+                <div class="pay-opt-sub">Powered by Stripe — encrypted & secure</div>
+              </label>
+            <% } %>
+
+            <!-- Razorpay (UPI / NetBanking) -->
+            <% if (settings.paymentGateways.razorpay && settings.paymentGateways.razorpay.enabled) { %>
+              <label class="pay-opt">
+                <div class="pay-opt-head">
+                  <input type="radio" name="paymentMethod" value="Razorpay" style="display:none;" />
+                  <div class="pay-radio"></div>
+                  <b>UPI / Net Banking (Razorpay)</b>
+                  <div class="pay-icons"><span class="pay-icon-chip">📲</span><span class="pay-icon-chip">🏦</span></div>
+                </div>
+                <div class="pay-opt-sub">Pay via UPI, Cards, NetBanking securely via Razorpay</div>
+              </label>
+            <% } %>
+
+            <!-- Cash on Delivery -->
+            <% if (settings.paymentGateways.cod && settings.paymentGateways.cod.enabled) { %>
+              <label class="pay-opt">
+                <div class="pay-opt-head">
+                  <input type="radio" name="paymentMethod" value="COD" style="display:none;" />
+                  <div class="pay-radio"></div>
+                  <b>Cash on Delivery</b>
+                  <div class="pay-icons"><span class="pay-icon-chip">💵</span></div>
+                </div>
+                <div class="pay-opt-sub">Pay in cash when your order arrives</div>
+              </label>
+            <% } %>
+
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="summary-panel">
+      <h3>Order Summary</h3>
+      <div class="sum-row">
+        <span>Subtotal (<%= totalItemsCount %> items)</span>
+        <b>₹<%= typeof subtotal !== 'undefined' ? subtotal.toLocaleString('en-IN') : '0' %></b>
+      </div>
+
+      <% if (typeof discountAmount !== 'undefined' && discountAmount > 0) { %>
+        <div class="sum-row discount">
+          <span>Discount / Coupon</span>
+          <b>-₹<%= discountAmount.toLocaleString('en-IN') %></b>
+        </div>
+      <% } %>
+
+      <div class="sum-row">
+        <span>Delivery Charge</span>
+        <% if (typeof deliveryCharge !== 'undefined' && deliveryCharge === 0) { %>
+          <b style="color:var(--sage);">FREE</b>
+        <% } else { %>
+          <b>₹<%= typeof deliveryCharge !== 'undefined' ? deliveryCharge.toLocaleString('en-IN') : '0' %></b>
+        <% } %>
+      </div>
+
+      <div class="sum-row">
+        <span>Tax (<%= settings.taxCalculationMethod || 'Inclusive' %>)</span>
+        <b>₹<%= typeof taxAmount !== 'undefined' ? taxAmount.toLocaleString('en-IN') : '0' %></b>
+      </div>
+
+      <div class="sum-row total">
+        <span>Total Payable</span>
+        <b>₹<%= typeof grandTotal !== 'undefined' ? grandTotal.toLocaleString('en-IN') : '0' %></b>
+      </div>
+
+      <button type="submit" id="place-order-btn" class="btn-place">Place Order — Pay ₹<%= typeof grandTotal !== 'undefined' ? grandTotal.toLocaleString('en-IN') : '0' %></button>
+      <div class="secure-note">🔒 256-bit SSL encrypted payment</div>
+    </div>
+  </form>
+</div>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+<!-- ১. Razorpay Checkout Script CDN -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<%- include('../partials/chatbot') %>
+
+<script>
+  // Simple JavaScript to handle selection UI state styling
+  document.querySelectorAll('.addr-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.addr-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      const radio = opt.querySelector('input[type="radio"]');
+      if(radio) radio.checked = true;
+    });
+  });
+
+  document.querySelectorAll('.pay-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      const radio = opt.querySelector('input[type="radio"]');
+      if(radio) radio.checked = true;
+    });
+  });
+
+  // payment 
+ 
+     document.getElementById("place-order-btn").addEventListener("click", async function (e) {
+    e.preventDefault();
+
+    const payButton = this;
+    const originalButtonText = payButton.innerHTML;
+
+    const totalAmount = <%= typeof grandTotal !== 'undefined' ? grandTotal : 0 %>;
+    
+    // 💡 পরিবর্তন: ইনপুট ফিল্ডের বদলে ইউজারের সিলেক্ট করা অ্যাড্রেসের আইডি নেওয়া হচ্ছে
+    const selectedAddressInput = document.querySelector('input[name="selectedAddressId"]:checked');
+    const selectedAddressId = selectedAddressInput ? selectedAddressInput.value : "";
+
+    try {
+      // ১. ব্যাকএন্ডে অর্ডার ক্রিয়েট করার রিকোয়েস্ট পাঠানো
+      const orderRes = await fetch("/payment/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: totalAmount })
+      });
+      const orderData = await orderRes.json();
+
+      if (!orderData.success) {
+        alert("Failed to initiate payment");
+        return;
+      }
+
+      // ২. Razorpay পপআপ উইন্ডো ওপেন করা
+      const options = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: "INR",
+        name: "ShopKart",
+        description: "Order Payment",
+        order_id: orderData.orderId,
+        handler: async function (response) {
+          // ৩. পেমেন্ট সাকসেস হওয়ার পর লোডিং টেক্সট দেখানো
+          payButton.disabled = true;
+          payButton.innerHTML = "Verifying Payment...";
+
+          // ৪. ব্যাকএন্ডে পেমেন্ট ভেরিফাই করার জন্য রিকোয়েস্ট পাঠানো
+          const verifyRes = await fetch("/payment/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              orderData: {
+                totalAmount: totalAmount,
+                deliveryAddressId: selectedAddressId, // 👈 সঠিক আইডি পাঠানো হলো যাতে ব্যাকএন্ড অ্যাড্রেস খুঁজে পায়
+                subtotal: <%= typeof subtotal !== 'undefined' ? subtotal : totalAmount %>
+              }
+            })
+          });
+
+          const verifyData = await verifyRes.json();
+          
+          if (verifyData.success) {
+            // ৫. সফল হলে কনফার্মেশন পেজে রিডাইরেক্ট হবে
+            window.location.href = verifyData.redirectUrl;
+          } else {
+            alert("Payment verification failed: " + (verifyData.message || ""));
+            payButton.disabled = false;
+            payButton.innerHTML = originalButtonText;
+          }
+        },
+        theme: { color: "#0B1A33" }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+
+    } catch (err) {
+      console.error("Payment Error:", err);
+      payButton.disabled = false;
+      payButton.innerHTML = originalButtonText; // (আগের কোডে originalButtonTest ছিল, সেটি ঠিক করে originalButtonText করা হয়েছে)
+    }
+});
+ 
+</script>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Return & Exchange - Delivery Portal</title>
+  
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <style>
+    :root {
+      --primary: #3E8E6F;
+      --primary-dark: #2F6D54;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #333333;
+      --text-soft: #666666;
+      --border-color: #E2E8F0;
+      --sidebar-width: 260px;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; }
+
+    /* Sidebar Styles */
+    aside {
+      width: var(--sidebar-width);
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-color);
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 20px;
+      z-index: 200;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      margin-bottom: 35px;
+    }
+    .brand span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: #E6F4EA;
+      color: var(--primary-dark);
+    }
+
+    .nav-item span.ic { font-size: 16px; }
+
+    /* Main Wrapper Area */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 30px 40px;
+      min-height: 100vh;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .page-sub {
+      color: var(--text-soft);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    /* Order Cards */
+    .order-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .customer-info, .address-info {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .customer-info strong, .address-info strong {
+      color: var(--text-main);
+    }
+
+    .product-box {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .product-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+    }
+
+    .update-form {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .form-control {
+      padding: 7px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+    }
+
+    .btn-update {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-update:hover {
+      background: var(--primary-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 768px) {
+      aside { display: none; }
+      .main-content { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Left Sidebar -->
+<aside>
+  <a class="brand" href="/staff/dashboard">Delivery<span>Portal</span></a>
+  
+  <div class="nav-links">
+    <a href="/staff/dashboard" class="nav-item">
+      <span class="ic">📊</span> Dashboard
+    </a>
+    <a href="/staff/returns" class="nav-item active">
+      <span class="ic">🔄</span> Return / Exchange
+    </a>
+    <a href="/staff/profile" class="nav-item">
+      <span class="ic">👤</span> My Profile
+    </a>
+  </div>
+</aside>
+
+<!-- Main Wrapper -->
+<div class="main-content">
+  
+  <div class="top-header">
+    <div>
+      <h1 class="page-title">Assigned Return & Exchange Pickups</h1>
+      <p class="page-sub">Manage and update status for your assigned return/exchange items.</p>
+    </div>
+    <div style="font-size: 13px; font-weight: 600; color: var(--text-soft);">
+      Staff Panel
+    </div>
+  </div>
+
+  <% if (returnOrders && returnOrders.length > 0) { %>
+    <% returnOrders.forEach(order => { %>
+      <div class="order-card">
+        
+        <div class="order-header">
+          <div>
+            <strong>Order ID: <%= order.orderId %></strong>
+            <span style="color: var(--text-soft); margin-left: 10px; font-size: 12px;">
+              Total: ৳<%= order.totalAmount %>
+            </span>
+          </div>
+          <span class="badge"><%= order.currentStatus %></span>
+        </div>
+
+        <div class="customer-info">
+          <strong>Customer:</strong> <%= order.customer?.name || order.deliveryAddress?.fullName %> | 
+          <strong>Phone:</strong> <a href="tel:<%= order.customer?.phone || order.deliveryAddress?.phone %>" style="color: var(--primary); text-decoration: none;"><%= order.customer?.phone || order.deliveryAddress?.phone %></a>
+        </div>
+
+        <div class="address-info">
+          <strong>Pickup Address:</strong> 
+          <%= order.deliveryAddress?.street %>, <%= order.deliveryAddress?.city %>, <%= order.deliveryAddress?.state %> - <%= order.deliveryAddress?.zipCode %>
+        </div>
+
+        <% if (order.returnReason) { %>
+          <div style="background: #F8FAFC; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 10px; border-left: 3px solid var(--primary);">
+            <strong>Reason:</strong> <%= order.returnReason %>
+          </div>
+        <% } %>
+
+        <!-- Product Details -->
+        <% order.items.forEach(item => { %>
+          <div class="product-box">
+            <img src="<%= item.productImage || '/uploads/default-product.png' %>" alt="Product" class="product-img">
+            <div>
+              <h4 style="font-size: 14px; font-weight: 600;"><%= item.productName %></h4>
+              <p style="font-size: 13px; color: var(--text-soft);">Qty: <%= item.quantity %> | Price: ৳<%= item.price %></p>
+            </div>
+          </div>
+        <% }) %>
+
+        <!-- Staff Status Update Form -->
+        <form action="/orders/admin/update-status/<%= order._id %>" method="POST" class="update-form">
+          <label style="font-size: 13px; font-weight: 600; color: var(--text-soft);">Update Status:</label>
+          <select name="currentStatus" class="form-control">
+            <option value="Return Pickup" <%= order.currentStatus === 'Return Pickup' ? 'selected' : '' %>>Return Pickup</option>
+            <option value="Returned" <%= order.currentStatus === 'Returned' ? 'selected' : '' %>>Returned (Received)</option>
+            <option value="Exchange" <%= order.currentStatus === 'Exchange' ? 'selected' : '' %>>Exchange Done</option>
+          </select>
+          <button type="submit" class="btn-update">Update Status</button>
+        </form>
+
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state">
+      <h3 style="font-size: 18px; margin-bottom: 5px;">No Return Pickups Assigned</h3>
+      <p style="color: var(--text-soft); font-size: 14px;">You currently have no return or exchange orders assigned to you.</p>
+    </div>
+  <% } %>
+
+</div>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script>
+  <% if (locals.success_msg && success_msg.length > 0) { %>
+    Toastify({
+      text: "<%= success_msg %>",
+      duration: 3000,
+      gravity: "top", 
+      position: "right", 
+      backgroundColor: "#10B981",
+      stopOnFocus: true
+    }).showToast();
+  <% } %>
+
+  <% if (locals.error_msg && error_msg.length > 0) { %>
+    Toastify({
+      text: "<%= error_msg %>",
+      duration: 3000,
+      gravity: "top", 
+      position: "right", 
+      backgroundColor: "#EF4444",
+      stopOnFocus: true
+    }).showToast();
+  <% } %>
+</script>
+
+</body>
+</html>

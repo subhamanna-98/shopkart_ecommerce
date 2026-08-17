@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      <%= typeof title !== 'undefined' ? title : 'ShopKart — My Account' %>
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0b1a33;
+        --navy-2: #132644;
+        --navy-3: #1c3560;
+        --gold: #c99a3e;
+        --gold-light: #e4bc6b;
+        --coral: #e85d4e;
+        --sage: #3e8e6f;
+        --paper: #fafaf9;
+        --paper-2: #f1f0ec;
+        --text: #151a23;
+        --text-soft: #5c6572;
+        --line: #e4e2db;
+        --white: #ffffff;
+        --shadow-sm: 0 2px 8px rgba(11, 26, 51, 0.06);
+        --shadow-md: 0 10px 30px rgba(11, 26, 51, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 44px;
+      }
+
+      /* ===== header ===== */
+      header {
+        background: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        box-shadow: var(--shadow-sm);
+      }
+      .topbar {
+        background: var(--navy);
+        color: #b9c4d6;
+        font-size: 12px;
+      }
+      .topbar .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 34px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        gap: 36px;
+      }
+      .logo {
+        font-family: "Sora";
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--navy);
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: var(--coral);
+      }
+      .search-bar {
+        flex: 1;
+        max-width: 540px;
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0 6px 0 16px;
+        height: 44px;
+        background: var(--paper-2);
+      }
+      .search-bar input {
+        border: none;
+        outline: none;
+        background: transparent;
+        flex: 1;
+        font-size: 14px;
+      }
+      .search-bar button {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        height: 33px;
+        padding: 0 16px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        position: relative;
+      }
+      .nav-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        text-decoration: none;
+      }
+      .nav-icon:hover {
+        color: var(--navy);
+      }
+      .nav-icon .badge {
+        position: absolute;
+        top: -4px;
+        right: -8px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 9.5px;
+        font-weight: 700;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* account dropdown preview attached under the Account icon */
+      .acc-dropdown {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow-md);
+        width: 230px;
+        padding: 8px;
+        z-index: 60;
+      }
+      .nav-icon:hover .acc-dropdown {
+        display: block;
+      }
+      .acc-dd-head {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 6px;
+      }
+      .acc-dd-head b {
+        font-size: 13.5px;
+        display: block;
+        color: var(--navy);
+      }
+      .acc-dd-head span {
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+      .acc-dd-item {
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-soft);
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .acc-dd-item:hover {
+        background: var(--paper-2);
+        color: var(--navy);
+      }
+      .acc-dd-item.danger {
+        color: var(--coral);
+      }
+
+      /* ===== page head ===== */
+      .page-head {
+        padding: 30px 0 24px;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .crumb {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        margin-bottom: 10px;
+      }
+      .crumb a {
+        color: var(--text-soft);
+      }
+      .crumb a:hover {
+        color: var(--navy);
+      }
+      .crumb span {
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .page-head h1 {
+        font-size: 27px;
+        color: var(--navy);
+      }
+
+      /* ===== layout ===== */
+      .acc-layout {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 32px;
+        padding: 32px 0 80px;
+      }
+
+      /* sidebar profile card */
+      .profile-card {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+        border-radius: 16px;
+        padding: 26px 22px;
+        color: #fff;
+        margin-bottom: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .profile-card::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        right: -20%;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: rgba(201, 154, 62, 0.18);
+      }
+      .profile-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 19px;
+        margin-bottom: 14px;
+        position: relative;
+        z-index: 2;
+      }
+      .profile-card h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+        position: relative;
+        z-index: 2;
+      }
+      .profile-card span {
+        font-size: 12px;
+        color: #aab8cc;
+        position: relative;
+        z-index: 2;
+      }
+      .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 12px;
+        color: var(--gold-light);
+        position: relative;
+        z-index: 2;
+      }
+
+      .acc-nav {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px;
+      }
+      .acc-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-soft);
+        cursor: pointer;
+        margin-bottom: 2px;
+        text-decoration: none;
+      }
+      .acc-nav-item .ic {
+        width: 18px;
+        text-align: center;
+      }
+      .acc-nav-item:hover {
+        background: var(--paper-2);
+        color: var(--navy);
+      }
+      .acc-nav-item.active {
+        background: var(--navy);
+        color: #fff;
+      }
+      .acc-nav-item .count {
+        margin-left: auto;
+        background: var(--paper-2);
+        color: var(--navy);
+        font-size: 10.5px;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+      .acc-nav-item.active .count {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+      .acc-nav-item.danger {
+        color: var(--coral);
+      }
+
+      /* ===== main content: overview ===== */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .stat-card .ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        margin-bottom: 14px;
+      }
+      .stat-card .label {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .stat-card .value {
+        font-family: "Sora";
+        font-size: 23px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .st1 .ic {
+        background: #eaf1fb;
+        color: #3b6fd6;
+      }
+      .st2 .ic {
+        background: #fbeaea;
+        color: var(--coral);
+      }
+      .st3 .ic {
+        background: #fbf1e3;
+        color: var(--gold);
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 18px;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .panel-head h3 {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .see-all {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--navy);
+        border-bottom: 1.5px solid var(--navy);
+        padding-bottom: 2px;
+      }
+
+      .order-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--paper-2);
+      }
+      .order-row:last-child {
+        border-bottom: none;
+      }
+      .order-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .order-info {
+        flex: 1;
+      }
+      .order-info b {
+        font-size: 13.5px;
+        display: block;
+        color: var(--navy);
+        margin-bottom: 3px;
+      }
+      .order-info span {
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+      .order-id {
+        font-family: "IBM Plex Mono";
+        font-size: 12px;
+        color: var(--text-soft);
+        margin-bottom: 3px;
+      }
+      .order-status {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .order-status.delivered {
+        background: #e9f9f3;
+        color: var(--sage);
+      }
+      .order-status.transit {
+        background: #eaf1fb;
+        color: #3b6fd6;
+      }
+      .order-status.pending {
+        background: #fbf1e3;
+        color: var(--gold);
+      }
+      .order-amt {
+        font-family: "IBM Plex Mono";
+        font-weight: 700;
+        color: var(--navy);
+        font-size: 13.5px;
+      }
+
+      .addr-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .addr-card {
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        position: relative;
+      }
+      .addr-card.default {
+        border-color: var(--gold);
+        background: #fbf7ee;
+      }
+      .addr-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        background: var(--gold);
+        color: #fff;
+        padding: 3px 9px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+      }
+      .addr-card b {
+        font-size: 13px;
+        display: block;
+        margin-bottom: 4px;
+        color: var(--navy);
+      }
+      .addr-card p {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+      .addr-actions {
+        display: flex;
+        gap: 14px;
+      }
+      .addr-actions span {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+      }
+
+      /* footer */
+      footer {
+        background: var(--navy);
+        color: #aab8cc;
+        padding: 36px 0;
+        text-align: center;
+        font-size: 12.5px;
+      }
+
+      @media (max-width: 1000px) {
+        .acc-layout {
+          grid-template-columns: 1fr;
+        }
+        .stat-row {
+          grid-template-columns: 1fr;
+        }
+        .addr-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="topbar">
+        <div class="wrap">
+          <span
+            >Free delivery on orders above ₹499 · Track your order anytime</span
+          >
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="nav">
+          <a href="/" class="logo">Shop<span>Kart</span></a>
+
+          <form action="/products/shop" method="GET" class="search-bar">
+            <input
+              type="text"
+              name="search"
+              placeholder="Search for products, brands and categories"
+              value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="nav-actions">
+            <!-- Wishlist -->
+            <a href="/wishlist" class="nav-icon">
+              <span style="font-size: 18px">♡</span>
+              <span>Wishlist</span>
+              <% if (typeof wishlistCount !== 'undefined' && wishlistCount > 0)
+              { %>
+              <span class="badge"><%= wishlistCount %></span>
+              <% } %>
+            </a>
+
+            <!-- User Account / Profile with Dropdown -->
+            <div class="nav-icon" style="position: relative">
+              <% if (locals.user && user) { %>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  text-align: center;
+                "
+              >
+                <img
+                  src="<%= user.avatar || '/uploads/default-avatar.png' %>"
+                  alt="User"
+                  width="34"
+                  height="34"
+                  style="
+                    object-fit: cover;
+                    border-radius: 50%;
+                    border: 1px solid #ddd;
+                    margin-bottom: 2px;
+                  "
+                />
+                <span
+                  ><%= user.name ? user.name.split(' ')[0] : 'Account' %></span
+                >
+              </div>
+
+              <div class="acc-dropdown">
+                <div class="acc-dd-head">
+                  <b><%= user.name %></b>
+                  <span><%= user.email %></span>
+                </div>
+                <a href="/account" class="acc-dd-item">📋 My Account</a>
+                <a href="/account/orders" class="acc-dd-item">📦 My Orders</a>
+                <a href="/wishlist" class="acc-dd-item">♡ Wishlist</a>
+                <a href="/account/addresses" class="acc-dd-item"
+                  >📍 Addresses</a
+                >
+                <a href="/logout" class="acc-dd-item danger">↩ Logout</a>
+              </div>
+              <% } else { %>
+              <a href="/login" class="nav-icon" style="text-decoration: none">
+                <span style="font-size: 18px; margin-bottom: 2px">👤</span>
+                <div style="display: flex; gap: 4px; align-items: center">
+                  <span>Login</span>
+                </div>
+              </a>
+              <% } %>
+            </div>
+
+            <!-- Cart -->
+            <a href="/cart" class="nav-icon">
+              <span style="font-size: 18px">🛒</span>
+              <span>Cart</span>
+              <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
+              <span class="badge"><%= cartCount %></span>
+              <% } %>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div class="wrap">
+        <div class="crumb"><a href="/">Home</a> / <span>My Account</span></div>
+        <h1>My Account</h1>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="acc-layout">
+        <aside>
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <% if (user && user.name) { %> <%= user.name.split(' ').map(n =>
+              n[0]).join('').toUpperCase().substring(0,2) %> <% } else { %> SK
+              <% } %>
+            </div>
+            <h3><%= user ? user.name : 'User' %></h3>
+            <span><%= user ? user.email : '' %></span>
+            <div class="profile-badge">⭐ Gold Member</div>
+          </div>
+
+          <div class="acc-nav">
+            <a href="/account" class="acc-nav-item active"
+              ><span class="ic">📋</span> Account Overview</a
+            >
+            <a href="/orders/my-orders" class="acc-nav-item"
+              ><span class="ic">📦</span> My Orders
+              <span class="count"><%= stats ? stats.totalOrders : 0 %></span></a
+            >
+            <a href="/wishlist" class="acc-nav-item"
+              ><span class="ic">♡</span> Wishlist
+              <span class="count"
+                ><%= stats ? stats.wishlistCount : 0 %></span
+              ></a
+            >
+            <a href="/account/addresses" class="acc-nav-item"
+              ><span class="ic">📍</span> Saved Addresses
+              <span class="count"
+                ><%= user && user.addresses ? user.addresses.length : 0 %></span
+              ></a
+            >
+            <a href="/account/coupons" class="acc-nav-item">
+              <span class="ic">🎟</span> My Coupons
+              <span class="count"
+                ><%= stats ? stats.activeCouponCount : 0 %></span
+              >
+            </a>
+            <a href="/reviews/account/reviews" class="acc-nav-item">
+              <span class="ic">⭐</span> My Reviews
+              <span class="count"><%= reviews.length %></span>
+            </a>
+            <a href="/account/profile" class="acc-nav-item"
+              ><span class="ic">🔒</span> Change-Profile</a
+            >
+            <a href="/logout" class="acc-nav-item danger"
+              ><span class="ic">↩</span> Logout</a
+            >
+          </div>
+        </aside>
+
+        <div>
+          <div class="stat-row">
+            <div class="stat-card st1">
+              <div class="ic">📦</div>
+              <div class="label">Total Orders</div>
+              <div class="value"><%= stats ? stats.totalOrders : 0 %></div>
+            </div>
+            <div class="stat-card st2">
+              <div class="ic">♡</div>
+              <div class="label">Wishlist Items</div>
+              <div class="value"><%= stats ? stats.wishlistCount : 0 %></div>
+            </div>
+            <div class="stat-card st3">
+              <div class="ic">🎟</div>
+              <div class="label">Active Coupons</div>
+              <div class="value">
+                <%= stats ? stats.activeCouponCount : 0 %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Section -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Recent Orders</h3>
+              <a href="/orders/my-orders" class="see-all">View all orders →</a>
+            </div>
+
+            <% if (recentOrders && recentOrders.length > 0) { %> <%
+            recentOrders.forEach(order => { %>
+            <div
+              class="order-row"
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+                border-bottom: 1px solid #eee;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div class="order-id" style="font-weight: bold">
+                  #<%= order.orderId || order._id %>
+                </div>
+                <span
+                  class="order-status <%= order.currentStatus === 'Delivered' ? 'delivered' : (order.currentStatus === 'In Transit' ? 'transit' : 'pending') %>"
+                  style="padding: 4px 8px; border-radius: 4px; font-size: 12px"
+                >
+                  <%= order.currentStatus %>
+                </span>
+              </div>
+
+              <!-- 💡 অর্ডার করা সব প্রোডাক্টের ছবি ও নাম দেখানোর লজিক -->
+              <div
+                class="order-items-list"
+                style="display: flex; flex-wrap: wrap; gap: 10px"
+              >
+                <% if (order.items && order.items.length > 0) { %> <%
+                order.items.forEach(item => { %>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    background: #fafafa;
+                    padding: 6px 10px;
+                    border-radius: 6px;
+                    border: 1px solid #eee;
+                  "
+                >
+                  <img
+                    src="<%= item.productImage || item.image || '/images/default-product.png' %>"
+                    alt="Product"
+                    style="
+                      width: 40px;
+                      height: 40px;
+                      object-fit: cover;
+                      border-radius: 4px;
+                    "
+                  />
+                  <div>
+                    <p style="margin: 0; font-size: 13px; font-weight: 600">
+                      <%= item.productName || item.name || 'Product' %>
+                    </p>
+                    <small style="color: #666"
+                      >Qty: <%= item.quantity %> | ₹<%= item.price %></small
+                    >
+                  </div>
+                </div>
+                <% }) %> <% } %>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  font-size: 13px;
+                  color: #666;
+                  border-top: 1px dashed #eee;
+                  padding-top: 8px;
+                "
+              >
+                <span
+                  >Ordered on <%= new
+                  Date(order.createdAt).toLocaleDateString('en-GB', { day:
+                  'numeric', month: 'short', year: 'numeric' }) %></span
+                >
+                <b style="color: #000; font-size: 14px"
+                  >Total: ₹<%= order.totalAmount || 0 %></b
+                >
+              </div>
+            </div>
+            <% }) %> <% } else { %>
+            <p
+              style="
+                color: var(--text-soft);
+                font-size: 13.5px;
+                padding: 10px 0;
+              "
+            >
+              No recent orders found.
+            </p>
+            <% } %>
+          </div>
+
+          <!-- Saved Addresses Section -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Saved Addresses</h3>
+              <a href="/account/addresses" class="see-all">+ Add new address</a>
+            </div>
+            <div class="addr-grid">
+              <% if (user && user.addresses && user.addresses.length > 0) { %>
+              <% user.addresses.forEach((addr, index) => { %>
+              <div class="addr-card <%= addr.isDefault ? 'default' : '' %>">
+                <span
+                  class="addr-tag"
+                  style="<%= addr.isDefault ? '' : 'background:var(--text-soft);' %>"
+                >
+                  <%= addr.isDefault ? 'Default · ' : '' %><%= addr.title ||
+                  'Home' %>
+                </span>
+                <b><%= addr.fullName || user.name %></b>
+                <p>
+                  <%= addr.street %>, <%= addr.city %>, <%= addr.state %> — <%=
+                  addr.zipCode %><br />+91 <%= addr.phone %>
+                </p>
+                <div class="addr-actions">
+                  <a href="/account/addresses"><span>Edit</span></a
+                  ><a href="/account/addresses"><span>Remove</span></a>
+                </div>
+              </div>
+              <% }) %> <% } else { %>
+              <p style="color: var(--text-soft); font-size: 13.5px">
+                No saved addresses found.
+              </p>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">© 2026 ShopKart. All rights reserved.</div>
+    </footer>
+    <script>
+      // User Profile Dropdown Toggle
+      function toggleUserDropdown(event) {
+        event.stopPropagation();
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu)
+          menu.style.display =
+            menu.style.display === "block" ? "none" : "block";
+      }
+
+      window.addEventListener("click", () => {
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu) menu.style.display = "none";
+      });
+
+      // Toast notification helper
+      function showToast(message, type = "success") {
+        Toastify({
+          text: message,
+          duration: 3000,
+          close: true,
+          gravity: "top",
+          position: "right",
+          backgroundColor: type === "success" ? "#3E8E6F" : "#E85D4E",
+          stopOnFocus: true,
+        }).showToast();
+      }
+
+      // Wishlist Toggle
+      function toggleWishlist(productId) {
+        fetch("/wishlist/toggle", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message, "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast("Please login first to use wishlist!", "error");
+              setTimeout(() => (location.href = "/login"), 1000);
+            }
+          })
+          .catch((err) => console.error(err));
+      }
+
+      // Add to Cart via AJAX with Toastify
+      function addToCart(productId) {
+        fetch("/cart/add", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId, quantity: 1 }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message || "Product added to cart!", "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast(data.message || "Please login first!", "error");
+              if (
+                data.message &&
+                data.message.toLowerCase().includes("login")
+              ) {
+                setTimeout(() => (location.href = "/login"), 1000);
+              }
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          });
+      }
+    </script>
+  </body>
+</html>

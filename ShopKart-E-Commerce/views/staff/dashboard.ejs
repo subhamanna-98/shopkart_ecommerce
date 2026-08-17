@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopKart Delivery — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Toastify CSS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <style>
+      :root {
+        --ink: #1b1130;
+        --violet: #6e3ac9;
+        --marigold: #ffb238;
+        --marigold-deep: #e89a1c;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+        --sidebar-w: 250px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: var(--sidebar-w) 1fr;
+        min-height: 100vh;
+      }
+
+      /* ===== sidebar ===== */
+      .sidebar {
+        background: var(--ink);
+        color: #bba9de;
+        padding: 26px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .logo {
+        font-family: "Space Grotesk";
+        font-weight: 700;
+        font-size: 21px;
+        color: #fff;
+        padding: 0 10px 28px;
+        display: block;
+      }
+      .logo span {
+        color: var(--rose);
+      }
+      .role-chip {
+        margin: 0 10px 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9px;
+        padding: 11px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .role-chip .av {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--marigold);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12.5px;
+        flex-shrink: 0;
+      }
+      .role-chip b {
+        font-size: 12.5px;
+        color: #fff;
+        display: block;
+      }
+      .role-chip span {
+        font-size: 10.5px;
+        color: #9585b8;
+      }
+
+      .nav-group {
+        margin-bottom: 22px;
+      }
+      .nav-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5f5286;
+        padding: 0 10px;
+        margin-bottom: 9px;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        cursor: pointer;
+        color: #bba9de;
+      }
+      .nav-item .ic {
+        width: 18px;
+        text-align: center;
+        opacity: 0.9;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--violet);
+        color: #fff;
+      }
+      .nav-item .count {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+      .nav-item .count.warn {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      .sidebar-bottom {
+        margin-top: auto;
+      }
+      .online-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9px;
+        padding: 12px 14px;
+        margin: 0 10px 14px;
+      }
+      .online-toggle b {
+        font-size: 12px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .online-toggle .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal-pop);
+      }
+      .toggle {
+        width: 36px;
+        height: 20px;
+        background: var(--teal-pop);
+        border-radius: 20px;
+        position: relative;
+        cursor: pointer;
+      }
+      .toggle::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 16px;
+        height: 16px;
+        background: #fff;
+        border-radius: 50%;
+      }
+
+      /* ===== main ===== */
+      .main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .topbar {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .topbar h1 {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .topbar .sub {
+        font-size: 12px;
+        color: var(--text-soft);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--marigold);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .content {
+        padding: 28px 30px;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .stat-card .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .stat-card .label {
+        font-size: 11.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .stat-card .value {
+        font-family: "Space Grotesk";
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .s1 .ic {
+        background: #efe7fb;
+        color: var(--violet);
+      }
+      .s2 .ic {
+        background: #e9f9f3;
+        color: var(--teal-pop);
+      }
+      .s3 .ic {
+        background: #fff3de;
+        color: var(--marigold-deep);
+      }
+      .s4 .ic {
+        background: #ffe9ee;
+        color: var(--rose);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .tab {
+        padding: 9px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--text-soft);
+      }
+      .tab.active {
+        background: var(--violet);
+        color: #fff;
+        border-color: var(--violet);
+      }
+
+      .d-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .d-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .d-order {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        color: var(--violet);
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .d-name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .d-status {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .d-status.pending {
+        background: #fff3de;
+        color: var(--marigold-deep);
+      }
+      .d-status.transit {
+        background: #efe7fb;
+        color: var(--violet);
+      }
+      .d-status.delivered {
+        background: #e9f9f3;
+        color: var(--teal-pop);
+      }
+      .d-status.failed {
+        background: #ffe9ee;
+        color: var(--rose);
+      }
+
+      .d-address {
+        display: flex;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text-soft);
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+      .d-meta {
+        display: flex;
+        gap: 20px;
+        padding: 12px 0;
+        border-top: 1px dashed var(--line);
+        border-bottom: 1px dashed var(--line);
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .d-meta div {
+        font-size: 12px;
+      }
+      .d-meta b {
+        display: block;
+        font-size: 13.5px;
+        margin-top: 2px;
+      }
+
+      .d-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-call {
+        background: var(--paper-2);
+        border: none;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 12.5px;
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-fail {
+        background: #fff;
+        border: 1.5px solid var(--rose);
+        color: var(--rose);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      .btn-update {
+        flex: 1;
+        background: var(--violet);
+        border: none;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 12.5px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-soft);
+        margin: 26px 0 12px;
+      }
+      /* Modal CSS */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-box {
+        background: #fff;
+        padding: 24px;
+        border-radius: 16px;
+        width: 400px;
+        max-width: 90%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+      .modal-box h3 {
+        margin-bottom: 12px;
+        font-size: 18px;
+        color: var(--text);
+      }
+      .modal-box textarea {
+        width: 100%;
+        height: 80px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-family: "Manrope";
+        resize: none;
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .btn-cancel {
+        background: var(--paper-2);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        color: var(--text-soft);
+      }
+      .btn-submit-fail {
+        background: var(--rose);
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+  <% if (staff && staff.avatar) { %>
+    <img src="<%= staff.avatar %>" alt="<%= staff.name ? staff.name : 'Staff' %>" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+  <% } else { %>
+    <%= staff && staff.name ? staff.name.split(' ').map(n => n[0]).join('').toUpperCase() : 'ST' %>
+  <% } %>
+</div>
+          <div>
+            <b><%= staff && staff.name ? staff.name : 'Staff Member' %></b>
+            <span>Delivery Staff</span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/staff/dashboard" class="nav-item active"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Tasks</div>
+          <a href="/staff/dashboard" class="nav-item"
+            ><span class="ic">🚚</span> My Deliveries
+            <span class="count"><%= counts.total %></span></a
+          >
+          <a href="/staff/dashboard" class="nav-item"
+            ><span class="ic">⚠</span> Failed Deliveries
+            <span class="count warn"><%= counts.failed %></span></a
+          >
+          <a href="/staff/returns" class="nav-item">
+            <span class="ic">🔄</span> Return / Exchange
+            <span class="count warn"><%= counts.returns || 0 %></span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Account</div>
+          <a href="/staff/profile" class="nav-item"
+            ><span class="ic">👤</span> My Profile</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="sub" id="current-date">
+              Here's your delivery summary
+            </div>
+          </div>
+          <div class="avatar">
+            <%= staff && staff.name ? staff.name.split(' ').map(n =>
+            n[0]).join('').toUpperCase() : 'ST' %>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- স্ট্যাট কার্ড ডাইনামিক কাউন্ট -->
+          <div class="stat-row">
+            <div class="stat-card s1">
+              <div class="ic">🚚</div>
+              <div class="label">Assigned Today</div>
+              <div class="value"><%= counts.total %></div>
+            </div>
+            <div class="stat-card s2">
+              <div class="ic">✓</div>
+              <div class="label">Delivered</div>
+              <div class="value"><%= counts.delivered %></div>
+            </div>
+            <div class="stat-card s3">
+              <div class="ic">↩</div>
+              <div class="label">Return Pickups</div>
+              <div class="value"><%= counts.returns %></div>
+            </div>
+            <div class="stat-card s4">
+              <div class="ic">⚠</div>
+              <div class="label">Failed</div>
+              <div class="value"><%= counts.failed %></div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab active">All (<%= counts.total %>)</div>
+            <div class="tab">In Transit (<%= counts.transit %>)</div>
+            <div class="tab">Delivered (<%= counts.delivered %>)</div>
+          </div>
+
+          <div class="section-label">Assigned Orders List</div>
+
+          <!-- ডাইনামিক অর্ডার লুপ -->
+          <% if (assignedOrders && assignedOrders.length > 0) { %> <%
+          assignedOrders.forEach(order => { %>
+          <div class="d-card">
+            <div class="d-top">
+              <div>
+                <div class="d-order"><%= order.orderId || order._id %></div>
+                <div class="d-name">
+                  <%= order.customer ? order.customer.name : 'Customer' %>
+                </div>
+              </div>
+              <span
+                class="d-status <%= order.currentStatus === 'Delivered' ? 'delivered' : (order.currentStatus === 'Failed' ? 'failed' : 'transit') %>"
+              >
+                <%= order.currentStatus %>
+              </span>
+            </div>
+
+            <div class="d-address">
+              📍 <%= order.deliveryAddress || 'Address not provided' %>
+            </div>
+
+            <div class="d-meta">
+              <div>
+                Payment<b
+                  ><%= order.paymentMethod || 'COD' %> · ₹<%= order.totalAmount
+                  ? order.totalAmount.toLocaleString('en-IN') : '0' %></b
+                >
+              </div>
+              <div>
+                Items<b><%= order.items ? order.items.length : 1 %> items</b>
+              </div>
+            </div>
+
+            <% if (order.currentStatus === 'In Transit' || order.currentStatus
+            === 'Ready to Dispatch') { %>
+            <div class="d-actions">
+              <a
+                href="tel:<%= order.customer ? order.customer.phone : '' %>"
+                class="btn-call"
+                >📞 Call</a
+              >
+              <button
+                class="btn-fail"
+                onclick="openFailModal('<%= order._id %>')"
+              >
+                ✕ Failed
+              </button>
+              <button
+                class="btn-update"
+                onclick="updateOrderStatus('<%= order._id %>', 'Delivered')"
+              >
+                Mark Delivered
+              </button>
+            </div>
+            <% } %>
+          </div>
+          <% }) %> <% } else { %>
+          <div
+            style="
+              text-align: center;
+              padding: 40px;
+              color: var(--text-soft);
+              background: #fff;
+              border-radius: 16px;
+              border: 1px solid var(--line);
+            "
+          >
+            No orders currently assigned to you.
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    <!-- Fail Reason Modal -->
+    <div class="modal-overlay" id="failModal">
+      <div class="modal-box">
+        <h3>Reason for Failure</h3>
+        <textarea
+          id="failReasonInput"
+          placeholder="Enter reason (e.g., Customer unreachable, wrong address)..."
+        ></textarea>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeFailModal()">Cancel</button>
+          <button class="btn-submit-fail" onclick="submitFailedOrder()">
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Toastify JS -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
+    <script>
+          // ১. তারিখ দেখানোর জন্য জাভাস্ক্রিপ্ট
+          const options = {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          };
+          document.getElementById("current-date").innerText =
+            new Date().toLocaleDateString("en-US", options) +
+            " · Here's your delivery summary";
+
+          // ২. সাধারণ স্ট্যাটাস আপডেট করার ফাংশন (যেমন: Delivered)
+          async function updateOrderStatus(orderId, status) {
+            try {
+              const response = await fetch(`/api/staff/update-status/${orderId}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status, failReason: null }),
+              });
+
+              const result = await response.json();
+              if (result.success) {
+                alert(`Order marked as ${status} successfully!`);
+                location.reload(); // পেজ রিফ্রেশ করে আপডেট দেখাবে
+              } else {
+                alert(result.message || "Failed to update status");
+              }
+            } catch (error) {
+              console.error("Error updating status:", error);
+              alert("Server error occurred");
+            }
+          }
+
+          // ৩. পপআপ (Modal) কন্ট্রোল করার জন্য ভ্যারিয়েবল ও ফাংশন
+          let selectedOrderId = null;
+
+          function openFailModal(orderId) {
+            selectedOrderId = orderId;
+            document.getElementById("failModal").style.display = "flex";
+          }
+
+          function closeFailModal() {
+            selectedOrderId = null;
+            document.getElementById("failModal").style.display = "none";
+            document.getElementById("failReasonInput").value = "";
+          }
+
+          // ৪. ফেল অর্ডার সাবমিট করার ফাংশন
+          async function submitFailedOrder() {
+            const failReason = document
+              .getElementById("failReasonInput")
+              .value.trim();
+            if (!failReason) {
+              alert("Please enter a reason!");
+              return;
+            }
+
+            try {
+              const response = await fetch(
+                `/api/staff/update-status/${selectedOrderId}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: "Failed", failReason }),
+                }
+              );
+
+              const result = await response.json();
+              if (result.success) {
+                alert("Order marked as Failed.");
+                location.reload();
+              } else {
+                alert(result.message || "Error updating status");
+              }
+            } catch (error) {
+              console.error("Error:", error);
+              alert("Server error");
+            }
+            closeFailModal();
+          }
+
+          // ৫. ট্যাব ফিল্ডারিং লজিক (All, In Transit, Delivered এ ক্লিক করলে কাজ করবে)
+          const tabs = document.querySelectorAll(".tabs .tab");
+          tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+              tabs.forEach((t) => t.classList.remove("active"));
+              tab.classList.add("active");
+
+              const filterText = tab.innerText.toLowerCase();
+              const cards = document.querySelectorAll(".d-card");
+
+              cards.forEach((card) => {
+                const statusSpan = card.querySelector(".d-status");
+                if (!statusSpan) return;
+                const status = statusSpan.innerText.toLowerCase();
+
+                if (filterText.includes("all")) {
+                  card.style.display = "block";
+                } else if (
+                  filterText.includes("transit") &&
+                  status.includes("in transit")
+                ) {
+                  card.style.display = "block";
+                } else if (
+                  filterText.includes("delivered") &&
+                  status.includes("delivered")
+                ) {
+                  card.style.display = "block";
+                } else {
+                  card.style.display = "none";
+                }
+              });
+            });
+          });
+
+          <% if (locals.success_msg && success_msg.length > 0) { %>
+        Toastify({
+          text: "<%= success_msg %>",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          backgroundColor: "#10B981", // Success Green
+          stopOnFocus: true
+        }).showToast();
+      <% } %>
+
+      <% if (locals.error_msg && error_msg.length > 0) { %>
+        Toastify({
+          text: "<%= error_msg %>",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          backgroundColor: "#EF4444", // Error Red
+          stopOnFocus: true
+        }).showToast();
+      <% } %>
+    </script>
+  </body>
+</html>

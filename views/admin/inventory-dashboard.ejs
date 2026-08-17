@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKart Admin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1B1130; --ink-2: #2A1B47; --violet: #6E3AC9; --violet-soft: #8B5FE0;
+      --marigold: #FFB238; --marigold-deep: #E89A1C; --rose: #FF4B72; --teal-pop: #17B394;
+      --paper: #FAF9FC; --paper-2: #F1EEF7; --text: #1E1530; --text-soft: #6B6180;
+      --line: #E4DFEE; --white: #FFFFFF; --sidebar-w: 256px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Manrope', sans-serif; background: var(--paper); color: var(--text); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    a { text-decoration: none; color: inherit; }
+    .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar { background: var(--ink); color: #BBA9DE; padding: 26px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 21px; color: #fff; padding: 0 10px 28px; display: block; }
+    .logo span { color: var(--rose); }
+    .role-chip { margin: 0 10px 24px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; }
+    .role-chip .av { width: 32px; height: 32px; border-radius: 8px; background: var(--teal-pop); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; text-transform: uppercase; }
+    .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+    .role-chip span { font-size: 10.5px; color: #9585B8; }
+    .nav-group { margin-bottom: 22px; }
+    .nav-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: #5F5286; padding: 0 10px; margin-bottom: 9px; font-weight: 700; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; cursor: pointer; color: #BBA9DE; }
+    .nav-item .ic { width: 18px; text-align: center; opacity: .9; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .nav-item.active { background: var(--violet); color: #fff; }
+    .nav-item .count { margin-left: auto; background: rgba(255,255,255,0.14); font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 700; }
+    .access-note { margin: 20px 10px 0; padding: 12px; background: rgba(255,178,56,0.08); border: 1px solid rgba(255,178,56,0.2); border-radius: 9px; font-size: 11px; color: #E8C989; line-height: 1.5; }
+
+    /* Main Area */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar { height: 72px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; position: sticky; top: 0; z-index: 10; }
+    .topbar h1 { font-size: 19px; font-weight: 700; }
+    .topbar .sub { font-size: 12px; color: var(--text-soft); font-weight: 500; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 18px; }
+
+    /* Notification Dropdown */
+    .icon-btn { width: 40px; height: 40px; border-radius: 9px; background: var(--paper-2); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: var(--text-soft); }
+    .icon-btn .dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--rose); border: 1.5px solid #fff; }
+    .notif-dropdown { display: none; position: absolute; top: 50px; right: 0; width: 320px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); z-index: 100; overflow: hidden; }
+    .notif-dropdown.show { display: block; }
+    .notif-header { padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 12.5px; background: var(--paper); display: flex; justify-content: space-between; align-items: center; }
+    .notif-item { padding: 10px 16px; border-bottom: 1px solid var(--paper-2); font-size: 12px; display: flex; justify-content: space-between; align-items: center; color: var(--text); }
+    .notif-item:hover { background: var(--paper); }
+
+    /* Admin Dropdown */
+    .admin-container { position: relative; display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid var(--line); cursor: pointer; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--teal-pop); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+    .admin-dropdown { display: none; position: absolute; top: 50px; right: 0; width: 180px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); z-index: 100; overflow: hidden; }
+    .admin-dropdown.show { display: block; }
+    .admin-dropdown a { display: block; padding: 11px 16px; font-size: 13px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--paper-2); }
+    .admin-dropdown a:hover { background: var(--paper); color: var(--violet); }
+    .admin-dropdown a.logout { color: var(--rose); border-bottom: none; }
+
+    .content { padding: 30px; }
+
+    /* Advanced Search & Filter Bar */
+    .filter-panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 24px; }
+    .filter-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; align-items: center; }
+    .filter-form input, .filter-form select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; font-family: 'Manrope', sans-serif; background: var(--paper); color: var(--text); outline: none; }
+    .filter-form input:focus, .filter-form select:focus { border-color: var(--violet); background: #fff; }
+    .filter-btn { background: var(--violet); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: background 0.2s; }
+    .filter-btn:hover { background: var(--violet-soft); }
+    .reset-btn { background: var(--paper-2); color: var(--text-soft); text-align: center; border: none; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer; display: inline-block; }
+
+    /* Stats Grid */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .stat-card .ic { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 16px; }
+    .stat-card .label { font-size: 12.5px; color: var(--text-soft); font-weight: 600; margin-bottom: 7px; }
+    .stat-card .value { font-family: 'Space Grotesk'; font-size: 26px; font-weight: 700; margin-bottom: 9px; }
+    .stat-card .trend { font-size: 12px; font-weight: 700; }
+    .trend.warn { color: var(--rose); }
+    .trend.ok { color: var(--teal-pop); }
+    .s1 .ic { background: #EFE7FB; color: var(--violet); }
+    .s2 .ic { background: #FFE9EE; color: var(--rose); }
+    .s3 .ic { background: #FFF3DE; color: var(--marigold-deep); }
+    .s4 .ic { background: #E9F9F3; color: var(--teal-pop); }
+
+    /* Table Panel */
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .panel-head h3 { font-size: 15px; font-weight: 700; }
+    .btn-primary { background: var(--violet); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-soft); font-weight: 700; padding: 0 14px 12px; border-bottom: 1px solid var(--line); }
+    td { padding: 15px 14px; border-bottom: 1px solid var(--paper-2); font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .prod-cell { display: flex; align-items: center; gap: 12px; }
+    .prod-thumb { width: 38px; height: 38px; border-radius: 8px; background: var(--paper-2); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sku { font-family: 'IBM Plex Mono'; font-size: 11.5px; color: var(--text-soft); }
+    .stock-badge { font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 20px; }
+    .stock-badge.low { background: #FFE9EE; color: var(--rose); }
+    .stock-badge.ok { background: #E9F9F3; color: var(--teal-pop); }
+    .edit-btn { background: var(--paper-2); border: none; padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
+
+    @media(max-width: 1100px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- Flash Messages -->
+<%- include('../partials/messages') %>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+    <div class="role-chip">
+      <div class="av" style="overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <% if (user && user.avatar && user.avatar !== '/uploads/default-avatar.png') { %>
+          <img src="<%= user.avatar %>" alt="<%= user.name %>" style="width: 100%; height: 100%; object-fit: cover;">
+        <% } else { %>
+          <%= user && user.role ? user.role.charAt(0).toUpperCase() : 'I' %>
+        <% } %>
+      </div>
+      <div>
+        <b><%= user ? user.name : 'Rahim Sk' %></b>
+        <span><%= user ? user.role : 'Inventory Manager' %></span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Overview</div>
+      <a href="/admin/dashboard" class="nav-item active"><span class="ic">▦</span> Dashboard</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Catalog</div>
+      <a href="/admin/products" class="nav-item"><span class="ic">📦</span> Products <span class="count"><%= totalProducts %></span></a>
+      <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+      <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+      <a href="/admin/inventory" class="nav-item"><span class="ic">📉</span> Inventory <span class="count"><%= lowStockCount %></span></a>
+    </div>
+
+    <div class="access-note">
+      🔒 Orders, Customers, Coupons, Reports and Settings are managed by Super Admin only.
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Inventory Dashboard</h1>
+        <div class="sub">Stock overview and product updates</div>
+      </div>
+      <div class="top-actions">
+        <!-- Notification Dropdown -->
+        <div class="icon-btn" onclick="toggleDropdown('notifDropdown')">
+          🔔
+          <span class="dot" id="notifDot" style="display: <%= recentProducts && recentProducts.length > 0 ? 'block' : 'none' %>;"></span>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <span>Recently Added Products</span>
+              <span class="mono" id="notifCountBadge" style="background: var(--violet); color: #fff; padding: 2px 6px; border-radius: 10px; font-size: 11px;"><%= recentProducts ? recentProducts.length : 0 %></span>
+            </div>
+            <div id="notifListContainer">
+              <% if (recentProducts && recentProducts.length > 0) { %>
+                <% recentProducts.forEach(prod => { %>
+                  <div class="notif-item">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <img src="<%= prod.image || '/images/default-product.png' %>" style="width: 26px; height: 26px; border-radius: 4px; object-fit: cover;" onerror="this.style.display='none'">
+                      <span><%= prod.name %></span>
+                    </div>
+                    <span class="mono" style="color: var(--text-soft); font-size: 11px;">Stock: <%= prod.stock %></span>
+                  </div>
+                <% }) %>
+              <% } else { %>
+                <div class="notif-item" style="justify-content: center; color: var(--text-soft);">No recent products</div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Profile & Logout Chip -->
+        <div class="admin-container" onclick="toggleDropdown('adminDropdown')">
+          <div class="avatar" style="overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <% if (user && user.avatar && user.avatar !== '/uploads/default-avatar.png') { %>
+              <img src="<%= user.avatar %>" alt="<%= user.name %>" style="width: 100%; height: 100%; object-fit: cover;">
+            <% } else { %>
+              <%= user && user.role ? user.role.charAt(0).toUpperCase() : 'I' %>
+            <% } %>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: center;">
+            <b ><%= user ? user.name : 'Rahim Sk' %></b>
+            <span style="font-size: 11.5px; color: var(--text-soft);"><%= user ? user.role : 'Inventory Manager' %></span>
+          </div>
+
+          <div class="admin-dropdown" id="adminDropdown">
+            <a href="/admin/profile">👤 Update Profile</a>
+            <a href="/auth/logout" class="logout">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- Product Search & Filter Section -->
+      <div class="filter-panel">
+        <form action="/admin/dashboard" method="GET" class="filter-form">
+          <input type="text" name="search" placeholder="Search Name/SKU..." value="<%= query && query.search ? query.search : '' %>">
+          
+          <select name="category">
+            <option value="">All Categories</option>
+            <% if (categories && categories.length > 0) { %>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat._id %>" <%= query && query.category == cat._id ? 'selected' : '' %>><%= cat.name %></option>
+              <% }) %>
+            <% } %>
+          </select>
+
+          <select name="brand">
+            <option value="">All Brands</option>
+            <% if (brands && brands.length > 0) { %>
+              <% brands.forEach(b => { %>
+                <option value="<%= b._id %>" <%= query && query.brand == b._id ? 'selected' : '' %>><%= b.name %></option>
+              <% }) %>
+            <% } %>
+          </select>
+
+          <select name="availability">
+            <option value="">Availability</option>
+            <option value="inStock" <%= query && query.availability === 'inStock' ? 'selected' : '' %>>In Stock</option>
+            <option value="lowStock" <%= query && query.availability === 'lowStock' ? 'selected' : '' %>>Low Stock</option>
+            <option value="outOfStock" <%= query && query.availability === 'outOfStock' ? 'selected' : '' %>>Out of Stock</option>
+          </select>
+
+          <select name="sort">
+            <option value="latest" <%= query && query.sort === 'latest' ? 'selected' : '' %>>Sort: Latest</option>
+            <option value="priceLow" <%= query && query.sort === 'priceLow' ? 'selected' : '' %>>Price: Low to High</option>
+            <option value="priceHigh" <%= query && query.sort === 'priceHigh' ? 'selected' : '' %>>Price: High to Low</option>
+            <option value="popular" <%= query && query.sort === 'popular' ? 'selected' : '' %>>Sort: Popularity</option>
+            <option value="rating" <%= query && query.sort === 'rating' ? 'selected' : '' %>>Filter by Rating</option>
+          </select>
+
+          <button type="submit" class="filter-btn">Filter</button>
+          <a href="/admin/dashboard" class="reset-btn">Reset</a>
+        </form>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stat-grid">
+        <div class="stat-card s1">
+          <div class="ic">📦</div>
+          <div class="label">Total Products</div>
+          <div class="value mono"><%= totalProducts %></div>
+          <div class="trend ok">Active inventory catalog</div>
+        </div>
+        <div class="stat-card s2">
+          <div class="ic">⚠</div>
+          <div class="label">Out of Stock</div>
+          <div class="value mono"><%= outOfStockCount %></div>
+          <div class="trend warn">Needs restock</div>
+        </div>
+        <div class="stat-card s3">
+          <div class="ic">📉</div>
+          <div class="label">Low Stock</div>
+          <div class="value mono"><%= lowStockCount %></div>
+          <div class="trend warn">Below threshold</div>
+        </div>
+        <div class="stat-card s4">
+          <div class="ic">🗂</div>
+          <div class="label">Categories</div>
+          <div class="value mono"><%= totalCategories %></div>
+          <div class="trend ok">All active</div>
+        </div>
+      </div>
+
+      <!-- Table Panel with Dynamic Images & Actions -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Stock Overview</h3>
+          <a href="/admin/products/add" class="btn-primary">+ Add Product</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <% if (stockProducts && stockProducts.length > 0) { %>
+                <% stockProducts.forEach(prod => { %>
+                  <tr>
+                    <td>
+                      <div class="prod-cell">
+                        <div class="prod-thumb">
+                          <% if (prod.thumbnail) { %>
+                            <img src="<%= prod.thumbnail %>" alt="<%= prod.name %>" style="width: 100%; height: 100%; object-fit: cover;">
+                          <% } else { %>
+                            <span>📦</span>
+                          <% } %>
+                        </div>
+                        <div>
+                          <strong><%= prod.name %></strong>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="sku"><%= prod.sku || 'N/A' %></td>
+                    <td><%= prod.category ? prod.category.name : 'General' %></td>
+                    <td class="mono">₹<%= prod.price || 0 %></td>
+                    <td><%= prod.stock %> units</td>
+                    <td>
+                      <% if (prod.stock === 0) { %>
+                        <span class="stock-badge low">Out of Stock</span>
+                      <% } else if (prod.stock <= 5) { %>
+                        <span class="stock-badge low">Low Stock</span>
+                      <% } else { %>
+                        <span class="stock-badge ok">In Stock</span>
+                      <% } %>
+                    </td>
+                    <td><a href="/admin/inventory" class="edit-btn">Update</a></td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="7" style="text-align: center; color: var(--text-soft); padding: 25px;">No products match your search or filter criteria.</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Socket.io Client Implementation -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  socket.on("productAdded", (newProduct) => {
+    console.log("New product added in real-time:", newProduct);
+    
+    const dot = document.getElementById('notifDot');
+    if(dot) dot.style.display = 'block';
+    
+    const countBadge = document.getElementById('notifCountBadge');
+    let currentCount = parseInt(countBadge.innerText) || 0;
+    countBadge.innerText = currentCount + 1;
+
+    const notifList = document.getElementById('notifListContainer');
+    const emptyMsg = notifList.querySelector('div[style*="justify-content: center"]');
+    if(emptyMsg) emptyMsg.remove();
+
+    const newItem = document.createElement('div');
+    newItem.className = 'notif-item';
+    newItem.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="${newProduct.image || '/images/default-product.png'}" style="width: 26px; height: 26px; border-radius: 4px; object-fit: cover;">
+        <span>${newProduct.name}</span>
+      </div>
+      <span class="mono" style="color: var(--text-soft); font-size: 11px;">Stock: ${newProduct.stock}</span>
+    `;
+    notifList.prepend(newItem);
+  });
+
+  socket.on("stockUpdated", (data) => {
+    console.log("Stock update received:", data.message);
+    setTimeout(() => { location.reload(); }, 800);
+  });
+
+  function toggleDropdown(id) {
+    event.stopPropagation();
+    document.querySelectorAll('.admin-dropdown, .notif-dropdown').forEach(el => {
+      if(el.id !== id) el.classList.remove('show');
+    });
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  window.onclick = function(event) {
+    if (!event.target.closest('.admin-container') && !event.target.closest('.icon-btn')) {
+      document.querySelectorAll('.admin-dropdown, .notif-dropdown').forEach(el => {
+        el.classList.remove('show');
+      });
+    }
+  }
+</script>
+
+</body>
+</html>

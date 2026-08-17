@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart — Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --navy-3:#1C3560;
+    --gold:#C99A3E; --gold-light:#E4BC6B; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; }
+
+  .page{ min-height:100vh; display:grid; grid-template-columns:1fr 1fr; }
+
+  .brand-panel{ background:linear-gradient(150deg, var(--navy) 0%, var(--navy-3) 100%); color:#fff; padding:56px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;}
+  .brand-panel::before{ content:''; position:absolute; top:-20%; right:-15%; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(201,154,62,0.2), transparent 70%); }
+  .brand-panel::after{ content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size:26px 26px; }
+  .bp-top{ position:relative; z-index:2; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:24px; }
+  .logo span{ color:var(--gold-light); }
+  .bp-content{ position:relative; z-index:2; max-width:380px; }
+  .bp-content h2{ font-size:30px; line-height:1.25; margin-bottom:16px; }
+  .bp-content h2 em{ font-style:normal; color:var(--gold-light); }
+  .bp-content p{ color:#AAB8CC; font-size:14.5px; margin-bottom:32px; }
+  .step-item{ display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+  .step-item .num{ width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; flex-shrink:0; color:var(--gold-light);}
+  .step-item.done .num{ background:var(--gold); color:var(--navy); }
+  .step-item div b{ font-size:13.5px; display:block; margin-bottom:2px;}
+  .step-item div span{ font-size:12px; color:#8FA0BC; }
+  .bp-bottom{ position:relative; z-index:2; font-size:12px; color:#7E8DA5; }
+
+  .form-panel{ display:flex; align-items:center; justify-content:center; padding:40px; overflow-y:auto; }
+  .form-box{ width:100%; max-width:420px; }
+  .form-box .mobile-logo{ display:none; }
+  
+  .form-tabs{ display:flex; gap:6px; background:var(--paper-2); border-radius:11px; padding:5px; margin-bottom:28px; }
+  .form-tab{ flex:1; text-align:center; padding:11px; border-radius:8px; font-size:13.5px; font-weight:700; cursor:pointer; color:var(--text-soft); }
+  .form-tab.active{ background:#fff; color:var(--navy); box-shadow:var(--shadow-md); }
+
+  .form-box h1{ font-size:24px; color:var(--navy); margin-bottom:6px; }
+  .form-box .sub{ font-size:13px; color:var(--text-soft); margin-bottom:24px; }
+
+  .field{ margin-bottom:16px; }
+  .field label{ font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:7px; display:block;}
+  .input-wrap{ position:relative; }
+  .input-wrap .ic{ position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--text-soft); font-size:14px;}
+  .field input{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:12px 15px 12px 42px; font-size:13.5px; font-family:'Inter'; outline:none; transition:.15s; background: #fff; }
+  .field input[type="file"]{ padding: 10px 15px 10px 42px; cursor: pointer; }
+  .field input:focus{ border-color:var(--navy); box-shadow:0 0 0 3px rgba(11,26,51,0.06); }
+  .toggle-eye{ position:absolute; right:15px; top:50%; transform:translateY(-50%); color:var(--text-soft); cursor:pointer; font-size:13px;}
+
+  .terms-row{ display:flex; align-items:flex-start; gap:9px; margin-bottom:22px; font-size:12px; color:var(--text-soft); }
+  .terms-row input{ width:15px; height:15px; accent-color:var(--navy); margin-top:2px; flex-shrink:0;}
+  .terms-row a{ color:var(--navy); font-weight:700; }
+
+  .btn-submit{ width:100%; background:var(--navy); color:#fff; border:none; padding:14px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; transition:.15s; margin-bottom:20px;}
+  .btn-submit:hover{ background:#000; }
+
+  .switch-line{ text-align:center; font-size:13px; color:var(--text-soft); }
+  .switch-line b{ color:var(--navy); cursor:pointer; }
+
+  @media(max-width:900px){
+    .page{ grid-template-columns:1fr; }
+    .brand-panel{ display:none; }
+    .form-box .mobile-logo{ display:block; font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); margin-bottom:26px; text-align:center;}
+    .form-box .mobile-logo span{ color:var(--coral); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Left Brand Panel -->
+  <div class="brand-panel">
+    <div class="bp-top"><div class="logo">Shop<span>Kart</span></div></div>
+
+    <div class="bp-content">
+      <h2>Join <em>2.4 million</em><br>happy shoppers.</h2>
+      <p>Create your free account in under a minute and unlock member-only deals.</p>
+
+      <div class="step-item done"><div class="num">✓</div><div><b>Create your account</b><span>Basic details — takes 30 seconds</span></div></div>
+      <div class="step-item"><div class="num">2</div><div><b>Verify your email</b><span>We'll send a 6-digit OTP</span></div></div>
+      <div class="step-item"><div class="num">3</div><div><b>Start shopping</b><span>Browse 50,000+ products instantly</span></div></div>
+    </div>
+
+    <div class="bp-bottom">© 2026 ShopKart. All rights reserved.</div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="form-panel">
+    <div class="form-box">
+      <div class="mobile-logo">Shop<span>Kart</span></div>
+
+      <div class="form-tabs">
+        <div class="form-tab" onclick="window.location.href='/login'">Login</div>
+        <div class="form-tab active">Register</div>
+      </div>
+
+      <h1>Create your account</h1>
+      <div class="sub">Fill in your details to get started</div>
+
+      <!-- Register Form -->
+      <form action="/register" method="POST" enctype="multipart/form-data">
+        
+        <div class="field">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <span class="ic">👤</span>
+            <input type="text" name="name" placeholder="Ritika Sharma" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="ic">✉</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          <div class="input-wrap">
+            <span class="ic">📱</span>
+            <input type="text" name="phone" placeholder="+91 98XXX XXXXX" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Profile Avatar</label>
+          <div class="input-wrap">
+            <span class="ic">🖼️</span>
+            <input type="file" name="avatar" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="ic">🔒</span>
+            <input type="password" name="password" id="password" placeholder="Create a password" required />
+            <span class="toggle-eye" onclick="togglePassword()">👁</span>
+          </div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" required />
+          <span>I agree to ShopKart's <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Create Account →</button>
+      </form>
+
+      <div class="switch-line">Already have an account? <b onclick="window.location.href='/login'">Login instead</b></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script>
+  // Helper Function to format array or string message
+  function getMessageText(msg) {
+    if (Array.isArray(msg)) return msg.join(', ');
+    if (typeof msg === 'object') return JSON.stringify(msg);
+    return msg;
+  }
+
+  // 🟢 Success Popup Message (Top Right)
+  <% if (locals.success_msg && success_msg.length > 0) { %>
+    Toastify({
+      text: getMessageText(<%- JSON.stringify(success_msg) %>),
+      duration: 4000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      stopOnFocus: true,
+      style: {
+        background: "linear-gradient(to right, #00b09b, #96c93d)",
+        borderRadius: "8px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        fontSize: "15px",
+        fontWeight: "500"
+      }
+    }).showToast();
+  <% } %>
+
+  // 🔴 Custom Error Popup Message (Top Right)
+  <% if (locals.error_msg && error_msg.length > 0) { %>
+    Toastify({
+      text: getMessageText(<%- JSON.stringify(error_msg) %>),
+      duration: 4000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      stopOnFocus: true,
+      style: {
+        background: "linear-gradient(to right, #ff5f6d, #ffc371)",
+        borderRadius: "8px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        fontSize: "15px",
+        fontWeight: "500"
+      }
+    }).showToast();
+  <% } %>
+
+  // 🔴 Passport/General Error Popup Message (Top Right)
+  <% if (locals.error && error.length > 0) { %>
+    Toastify({
+      text: getMessageText(<%- JSON.stringify(error) %>),
+      duration: 4000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      stopOnFocus: true,
+      style: {
+        background: "linear-gradient(to right, #ff5f6d, #ffc371)",
+        borderRadius: "8px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        fontSize: "15px",
+        fontWeight: "500"
+      }
+    }).showToast();
+  <% } %>
+
+  // Simple Toggle Password Visibility Script
+  function togglePassword() {
+    const pwInput = document.getElementById('password');
+    if (pwInput.type === 'password') {
+      pwInput.type = 'text';
+    } else {
+      pwInput.type = 'password';
+    }
+  }
+</script>
+
+</body>
+</html>

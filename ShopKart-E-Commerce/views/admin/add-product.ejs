@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'Add Product' %></title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <style>
+    body { background-color: #f8f9fc; font-family: "Segoe UI", sans-serif; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #131127; color: #a2a3b7; padding: 24px 16px; flex-shrink: 0; position: fixed; height: 100vh; top: 0; left: 0; }
+    .sidebar .logo { color: #fff; font-weight: 700; font-size: 1.3rem; text-decoration: none; display: block; margin-bottom: 20px; }
+    .sidebar .logo span { color: #8b5cf6; }
+    .role-chip { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 12px; margin-bottom: 24px; color: #fff; }
+    .role-chip .av { width: 38px; height: 38px; background: #8b5cf6; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .role-chip span { display: block; font-size: 0.75rem; color: #a2a3b7; }
+    .nav-group { margin-bottom: 20px; }
+    .nav-label { font-size: 0.75rem; text-transform: uppercase; color: #64748b; margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; color: #a2a3b7; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: 0.2s; }
+    .nav-item:hover, .nav-item.active { background: #8b5cf6; color: #fff; }
+    .main-content { margin-left: 260px; padding: 32px 40px; flex-grow: 1; width: calc(100% - 260px); }
+    .custom-card { background: #fff; border-radius: 16px; border: 1px solid #f1f5f9; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .btn-purple { background-color: #8b5cf6; color: #fff; border-radius: 10px; font-weight: 600; border: none; padding: 10px 24px; }
+    .btn-purple:hover { background-color: #7c3aed; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+      <div class="role-chip">
+        <div class="av">
+          <%= user && user.name ? user.name.charAt(0).toUpperCase() : 'I' %>
+        </div>
+        <div>
+          <b><%= user ? user.name : 'Admin' %></b>
+          <span><%= user ? user.role : 'Manager' %></span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a href="/admin/dashboard" class="nav-item"><span class="ic">▦</span> Dashboard</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Catalog</div>
+        <a href="/admin/products" class="nav-item active"><span class="ic">📦</span> Products</a>
+        <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+        <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+        <a href="/admin/inventory" class="nav-item"><span class="ic">📉</span> Inventory</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Add New Product</h2>
+        <a href="<%= typeof redirectSource !== 'undefined' && redirectSource === 'dashboard' ? '/admin/dashboard' : '/admin/products' %>" class="btn btn-light border fw-semibold">← Back</a>
+      </div>
+
+      <div class="custom-card">
+        <form action="/admin/products" method="POST" enctype="multipart/form-data" class="row g-3">
+          
+          <!-- Hidden Input to track where to redirect after saving -->
+          <input type="hidden" name="redirectTo" value="<%= typeof redirectSource !== 'undefined' ? redirectSource : 'products' %>">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Product Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter product name" required />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Base SKU</label>
+            <input type="text" name="sku" class="form-control" placeholder="e.g. SK-FA-3310" required />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Category</label>
+            <select name="category" class="form-select" required>
+              <option value="">Select Category</option>
+              <% if (typeof categories !== 'undefined') { categories.forEach(c => { %>
+                <option value="<%= c._id %>"><%= c.name %></option>
+              <% }) } %>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Brand</label>
+            <select name="brand" class="form-select" required>
+              <option value="">Select Brand</option>
+              <% if (typeof brands !== 'undefined') { brands.forEach(b => { %>
+                <option value="<%= b._id %>"><%= b.name %></option>
+              <% }) } %>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Price (₹)</label>
+            <input type="number" name="price" step="0.01" class="form-control" placeholder="0.00" required />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Stock Quantity</label>
+            <input type="number" name="stock" class="form-control" placeholder="0" required />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Stock Status</label>
+            <select name="stockStatus" class="form-select" required>
+              <option value="In Stock" selected>In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Product Status</label>
+            <select name="status" class="form-select" required>
+              <option value="Active" selected>Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Main Thumbnail</label>
+            <input type="file" name="thumbnail" class="form-control" accept="image/*" required />
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label fw-semibold">Gallery Images (Max 8)</label>
+            <input type="file" name="images" class="form-control" accept="image/*" multiple />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea name="description" class="form-control" rows="4" placeholder="Enter product description..." required></textarea>
+          </div>
+
+          <div class="col-12 d-flex gap-4 mt-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="isFeatured" id="addFeatured">
+              <label class="form-check-label fw-semibold" for="addFeatured">Featured</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="isTrending" id="addTrending">
+              <label class="form-check-label fw-semibold" for="addTrending">Trending</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="isNewArrival" id="addNewArrival" checked>
+              <label class="form-check-label fw-semibold" for="addNewArrival">New Arrival</label>
+            </div>
+          </div>
+
+          <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-purple">Save Product</button>
+          </div>
+
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

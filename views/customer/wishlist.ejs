@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title || 'ShopKart — My Wishlist' %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Toastify CSS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <style>
+      :root {
+        --navy: #0b1a33;
+        --navy-2: #132644;
+        --navy-3: #1c3560;
+        --gold: #c99a3e;
+        --gold-light: #e4bc6b;
+        --coral: #e85d4e;
+        --sage: #3e8e6f;
+        --paper: #fafaf9;
+        --paper-2: #f1f0ec;
+        --text: #151a23;
+        --text-soft: #5c6572;
+        --line: #e4e2db;
+        --white: #ffffff;
+        --shadow-sm: 0 2px 8px rgba(11, 26, 51, 0.06);
+        --shadow-md: 0 10px 30px rgba(11, 26, 51, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 44px;
+      }
+
+      /* ===== header ===== */
+      header {
+        background: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        box-shadow: var(--shadow-sm);
+      }
+      .topbar {
+        background: var(--navy);
+        color: #b9c4d6;
+        font-size: 12px;
+      }
+      .topbar .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 34px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        gap: 36px;
+      }
+      .logo {
+        font-family: "Sora";
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--navy);
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: var(--coral);
+      }
+      .search-bar {
+        flex: 1;
+        max-width: 540px;
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0 6px 0 16px;
+        height: 44px;
+        background: var(--paper-2);
+      }
+      .search-bar input {
+        border: none;
+        outline: none;
+        background: transparent;
+        flex: 1;
+        font-size: 14px;
+      }
+      .search-bar button {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        height: 33px;
+        padding: 0 16px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+      }
+      .nav-icon.current {
+        color: var(--navy);
+      }
+      .nav-icon .badge {
+        position: absolute;
+        top: -4px;
+        right: -11px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 9.5px;
+        font-weight: 700;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+      }
+
+      /* Badge styling fix */
+      .nav-icon .badge {
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ===== page head ===== */
+      .page-head {
+        padding: 30px 0 24px;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .crumb {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        margin-bottom: 10px;
+      }
+      .crumb span {
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .ph-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .page-head h1 {
+        font-size: 27px;
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .page-head h1 .heart {
+        color: var(--coral);
+      }
+      .result-count {
+        font-size: 13px;
+        color: var(--text-soft);
+        margin-top: 6px;
+      }
+      .ph-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-outline {
+        border: 1.5px solid var(--line);
+        background: #fff;
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 10px 18px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .btn-outline:hover {
+        border-color: var(--navy);
+      }
+      .btn-navy {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 10px 20px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      /* ===== wishlist grid ===== */
+      .section {
+        padding: 36px 0 80px;
+      }
+      .wish-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .wish-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: 0.2s;
+        position: relative;
+      }
+      .wish-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-5px);
+        border-color: transparent;
+      }
+      .wish-img {
+        height: 190px;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        background-color: #f1f0ec;
+      }
+      .wish-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 20px;
+        z-index: 2;
+      }
+      .remove-x {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 33px;
+        height: 33px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--coral);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        z-index: 2;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .oos-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(250, 250, 249, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+      .oos-overlay span {
+        background: var(--navy);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 7px 16px;
+        border-radius: 20px;
+      }
+      .wish-body {
+        padding: 19px;
+      }
+      .wish-cat {
+        font-size: 11px;
+        color: var(--text-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .wish-name {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 9px;
+        color: var(--navy);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .stars {
+        color: var(--gold);
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .stars span {
+        color: var(--text-soft);
+        margin-left: 5px;
+        font-weight: 600;
+      }
+      .price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        margin-bottom: 14px;
+      }
+      .price-row .now {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        color: var(--navy);
+        font-size: 17px;
+      }
+      .price-row .old {
+        font-family: "IBM Plex Mono";
+        font-size: 12.5px;
+        color: #b4b0a5;
+        text-decoration: line-through;
+      }
+      .wish-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .add-btn {
+        flex: 1;
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 11px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: 0.18s;
+      }
+      .add-btn:hover {
+        background: #000;
+      }
+      .add-btn:disabled {
+        background: var(--paper-2);
+        color: var(--text-soft);
+        cursor: not-allowed;
+      }
+
+      .empty-wishlist {
+        text-align: center;
+        padding: 60px 20px;
+        grid-column: 1 / -1;
+      }
+      .empty-wishlist h3 {
+        font-size: 22px;
+        color: var(--navy);
+        margin-bottom: 10px;
+      }
+      .empty-wishlist p {
+        color: var(--text-soft);
+        margin-bottom: 20px;
+      }
+
+      footer {
+        background: var(--navy);
+        color: #aab8cc;
+        padding: 36px 0;
+        text-align: center;
+        font-size: 12.5px;
+      }
+
+      @media (max-width: 1080px) {
+        .wish-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .ph-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="topbar">
+        <div class="wrap">
+          <span
+            >Free delivery on orders above ₹499 · Track your order anytime</span
+          >
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="nav">
+          <a href="/" class="logo">Shop<span>Kart</span></a>
+          <!-- Search Form -->
+          <form action="/admin/products/shop" method="GET" class="search-bar">
+            <input
+              type="text"
+              name="search"
+              placeholder="Search for products, brands and categories"
+              value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <div class="nav-actions">
+            <!-- Wishlist -->
+            <a href="/wishlist" class="nav-icon">
+              <span class="ic" style="font-size: 18px">♡</span>
+              <span>Wishlist</span>
+              <% if (locals.user && typeof wishlistCount !== 'undefined' &&
+              wishlistCount > 0) { %>
+              <span class="badge"><%= wishlistCount %></span>
+              <% } %>
+            </a>
+
+            <!-- User Account / Profile with Dropdown -->
+            <div class="nav-icon" style="position: relative">
+              <% if (locals.user) { %>
+              <div
+                class="user-dropdown-toggle"
+                onclick="toggleUserDropdown(event)"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  cursor: pointer;
+                  text-align: center;
+                "
+              >
+                <img
+                  src="<%= user.avatar || '/uploads/default-avatar.png' %>"
+                  alt="User"
+                  width="36"
+                  height="36"
+                  style="
+                    object-fit: cover;
+                    border-radius: 50%;
+                    border: 1px solid #ddd;
+                    margin-bottom: 2px;
+                  "
+                />
+                <span
+                  style="
+                    font-size: 11px;
+                    font-weight: 600;
+                    max-width: 80px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                  ><%= user.name ? user.name.split(' ')[0] : 'Account' %></span
+                >
+              </div>
+
+              <div
+                id="userDropdownMenu"
+                style="
+                  display: none;
+                  position: absolute;
+                  right: 0;
+                  top: 50px;
+                  background: #fff;
+                  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+                  border-radius: 8px;
+                  width: 140px;
+                  z-index: 1000;
+                  overflow: hidden;
+                "
+              >
+                <a
+                  href="/account"
+                  style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  "
+                  >My Account</a
+                >
+                <a href="/orders/my-orders" style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  ">📦 My Orders</a>
+              <a href="/wishlist"style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  " >♡ Wishlist</a>
+              <a href="/account/addresses"style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 13px;
+                    border-bottom: 1px solid #eee;
+                  " >📍 Addresses</a>
+                <a
+                  href="/logout"
+                  style="
+                    display: block;
+                    padding: 10px 14px;
+                    color: #e74c3c;
+                    text-decoration: none;
+                    font-size: 13px;
+                  "
+                  >Logout</a
+                >
+              </div>
+              <% } else { %>
+              <a
+                href="/login"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  text-decoration: none;
+                  text-align: center;
+                "
+              >
+                <span class="ic" style="font-size: 18px; margin-bottom: 2px"
+                  >👤</span
+                >
+                <div
+                  style="
+                    display: flex;
+                    gap: 4px;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  <span
+                    style="
+                      color: var(--text-soft);
+                      font-weight: 700;
+                      font-size: 11px;
+                    "
+                    >Login</span
+                  >
+                  <span style="color: var(--line); font-size: 11px">/</span>
+                  <span
+                    style="
+                      color: var(--navy);
+                      font-weight: 700;
+                      font-size: 11px;
+                    "
+                    >Register</span
+                  >
+                </div>
+              </a>
+              <% } %>
+            </div>
+
+            <!-- Cart -->
+            <a href="/cart" class="nav-icon">
+              <span class="ic" style="font-size: 18px">🛒</span>
+              <span>Cart</span>
+              <% if (locals.user && typeof cartCount !== 'undefined' &&
+              cartCount > 0) { %>
+              <span class="badge"><%= cartCount %></span>
+              <% } %>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div class="wrap">
+        <div class="crumb"><a href="/">Home</a> / <span>My Wishlist</span></div>
+        <div class="ph-row">
+          <div>
+            <h1><span class="heart">♥</span> My Wishlist</h1>
+            <div class="result-count">
+              <%= wishlist && wishlist.products ? wishlist.products.length : 0
+              %> items saved
+            </div>
+          </div>
+          <div class="ph-actions">
+            <button id="shareWishlistBtn" class="btn-outline">
+              Share Wishlist
+            </button>
+            <button id="addAllToCartBtn" class="btn-navy">
+              Add All to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="wish-grid">
+          <% if (!wishlist || !wishlist.products || wishlist.products.length ===
+          0) { %>
+          <div class="empty-wishlist">
+            <h3>Your wishlist is empty!</h3>
+            <p>You haven't added any products to your wishlist yet.</p>
+            <a href="/" class="btn-navy" style="display: inline-block"
+              >Explore Products</a
+            >
+          </div>
+          <% } else { %> <% wishlist.products.forEach(prod => { %>
+          <div class="wish-card">
+            <div
+              class="wish-img"
+              style="
+                background-image: url('<%= prod.images && prod.images[0] ? prod.images[0] : '' %>');
+              "
+            >
+              <% if (prod.stock === 0) { %>
+              <div class="oos-overlay"><span>Out of Stock</span></div>
+              <% } %>
+              <a
+                href="/wishlist/remove/<%= prod._id %>"
+                class="remove-x"
+                title="Remove"
+                >✕</a
+              >
+            </div>
+            <div class="wish-body">
+              <div class="wish-cat"><%= prod.category || 'General' %></div>
+              <div class="wish-name"><%= prod.name %></div>
+              <div class="stars">★★★★★ <span>(0)</span></div>
+              <div class="price-row">
+                <span class="now"
+                  >₹<%= prod.price ? prod.price.toLocaleString('en-IN') : '0'
+                  %></span
+                >
+                <% if (prod.oldPrice) { %>
+                <span class="old"
+                  >₹<%= prod.oldPrice.toLocaleString('en-IN') %></span
+                >
+                <% } %>
+              </div>
+              <div class="wish-actions">
+                <% if (prod.stock !== 0) { %>
+                <form action="/cart/add" method="POST" style="display: inline">
+                  <input
+                    type="hidden"
+                    name="productId"
+                    value="<%= prod._id %>"
+                  />
+                  <input type="hidden" name="quantity" value="1" />
+                  <button type="submit" class="add-btn">Add to Cart</button>
+                </form>
+                <% } else { %>
+                <button class="add-btn" disabled>Out of Stock</button>
+                <% } %>
+              </div>
+            </div>
+          </div>
+          <% }) %> <% } %>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">© 2026 ShopKart. All rights reserved.</div>
+    </footer>
+    <!-- Toastify JS -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/toastify-js"
+    ></script>
+
+    <script>
+      // User Profile Dropdown Toggle
+      function toggleUserDropdown(event) {
+        event.stopPropagation();
+        const menu = document.getElementById("userDropdownMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+      }
+
+      window.addEventListener("click", () => {
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu) menu.style.display = "none";
+      });
+
+      // Toast notification helper
+      function showToast(message, type = "success") {
+        Toastify({
+          text: message,
+          duration: 3000,
+          close: true,
+          gravity: "top",
+          position: "right",
+          backgroundColor: type === "success" ? "#3E8E6F" : "#E85D4E",
+          stopOnFocus: true,
+        }).showToast();
+      }
+
+      // Wishlist Toggle
+      function toggleWishlist(productId) {
+        fetch("/wishlist/toggle", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message, "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast("Please login first to use wishlist!", "error");
+              setTimeout(() => (location.href = "/login"), 1000);
+            }
+          })
+          .catch((err) => console.error(err));
+      }
+
+      // Add to Cart via AJAX with Toastify
+      function addToCart(productId) {
+        fetch("/cart/add", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId, quantity: 1 }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message || "Product added to cart!", "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast(data.message || "Please login first!", "error");
+              if (
+                data.message &&
+                data.message.toLowerCase().includes("login")
+              ) {
+                setTimeout(() => (location.href = "/login"), 1000);
+              }
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          });
+      }
+
+      // Add All to Cart Click Event (Fixed with Toastify & JSON handler)
+      document
+        .getElementById("addAllToCartBtn")
+        ?.addEventListener("click", async () => {
+          try {
+            const response = await fetch("/wishlist/add-all-to-cart", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+            });
+            const data = await response.json();
+            if (data.success) {
+              showToast(data.message || "All items added to cart!", "success");
+              setTimeout(() => {
+                window.location.href = "/cart";
+              }, 1000);
+            } else {
+              showToast(data.message || "Failed to add items", "error");
+            }
+          } catch (err) {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          }
+        });
+
+      // Share Wishlist Click Event (Fixed with Toastify)
+      document
+        .getElementById("shareWishlistBtn")
+        ?.addEventListener("click", async () => {
+          try {
+            const response = await fetch("/wishlist/share-link", {
+              headers: {
+                Accept: "application/json",
+              },
+            });
+            const data = await response.json();
+            if (data.success) {
+              navigator.clipboard.writeText(data.link);
+              showToast("Wishlist link copied to clipboard!", "success");
+            } else {
+              showToast("Could not generate share link", "error");
+            }
+          } catch (err) {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          }
+        });
+    </script>
+  </body>
+</html>

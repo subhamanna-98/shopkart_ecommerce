@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --marigold-deep:#E89A1C;
+    --rose:#FF4B72; --teal-pop:#17B394; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+  .sidebar{ background:var(--ink); color:#BBA9DE; padding:26px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .logo{ font-family:'Space Grotesk'; font-weight:700; font-size:21px; color:#fff; padding:0 10px 28px; display:block; }
+  .logo span{ color:var(--rose); }
+  .role-chip{ margin:0 10px 24px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:9px; padding:11px 12px; display:flex; align-items:center; gap:10px;}
+  .role-chip .av{ width:32px; height:32px; border-radius:8px; background:var(--marigold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;}
+  .role-chip b{ font-size:12.5px; color:#fff; display:block; }
+  .role-chip span{ font-size:10.5px; color:#9585B8; }
+  .nav-group{ margin-bottom:22px; }
+  .nav-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#5F5286; padding:0 10px; margin-bottom:9px; font-weight:700;}
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; margin-bottom:2px; cursor:pointer; color:#BBA9DE; }
+  .nav-item .ic{ width:18px; text-align:center; opacity:.9; }
+  .nav-item:hover{ background:rgba(255,255,255,0.05); color:#fff; }
+  .nav-item.active{ background:var(--violet); color:#fff; }
+  .nav-item .count{ margin-left:auto; background:rgba(255,255,255,0.14); font-size:10.5px; padding:2px 7px; border-radius:20px; font-weight:700;}
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--text-soft); font-weight:500; margin-top:2px;}
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+
+  .content{ padding:30px; }
+
+  /* Flash Messages */
+  .alert { padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; font-size: 13.5px; font-weight: 600; }
+  .alert-success { background: #E6F8F3; color: var(--teal-pop); border: 1px solid #BCF0E3; }
+  .alert-danger { background: #FFE9EE; color: var(--rose); border: 1px solid #FFC9D4; }
+
+  /* Summary Stat Row */
+  .stat-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .stat-card .label{ font-size:12px; color:var(--text-soft); font-weight:600; margin-bottom:8px;}
+  .stat-card .value{ font-family:'Space Grotesk'; font-size:23px; font-weight:700; }
+  .stat-card.warn .value{ color:var(--rose); }
+  .stat-card.ok .value{ color:var(--teal-pop); }
+  .stat-card .avg-stars{ color:var(--marigold-deep); font-size:14px; }
+
+  .tabs{ display:flex; gap:8px; margin-bottom:20px; }
+  .tab{ padding:10px 18px; border-radius:20px; font-size:13px; font-weight:700; cursor:pointer; background:#fff; border:1px solid var(--line); color:var(--text-soft);}
+  .tab.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tab .cnt{ opacity:.7; font-weight:600; margin-left:4px;}
+
+  .review-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:14px; }
+  .review-card.flagged{ border-color:#FFC9D4; background:#FFFAFB; }
+  .review-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+  .review-user{ display:flex; align-items:center; gap:12px; }
+  .review-user .av{ width:38px; height:38px; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--ink);}
+  .review-user b{ font-size:13.5px; display:block; }
+  .review-user span{ font-size:11.5px; color:var(--text-soft); }
+  .review-stars{ color:var(--marigold-deep); font-size:13px; margin-top:2px;}
+  .flag-badge{ font-size:10.5px; font-weight:700; background:#FFE9EE; color:var(--rose); padding:5px 10px; border-radius:20px; }
+  
+  .review-product{ display:flex; align-items:center; gap:10px; background:var(--paper-2); border-radius:9px; padding:8px 12px; margin-bottom:12px; width:fit-content;}
+  .review-product .thumb{ width:28px; height:28px; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; overflow:hidden; }
+  .review-product span{ font-size:12px; font-weight:700; color:var(--violet); }
+  
+  .review-text{ font-size:13.5px; color:var(--text); line-height:1.6; margin-bottom:16px; }
+  .review-text.flagged-text{ background:#FFF0F2; padding:10px 12px; border-radius:8px; border-left:3px solid var(--rose); }
+  .review-actions{ display:flex; gap:10px; align-items:center; flex-wrap: wrap; }
+  .btn-approve{ background:var(--teal-pop); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer;}
+  .btn-reject{ background:#fff; border:1.5px solid var(--rose); color:var(--rose); padding:9px 16px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer;}
+  .review-date{ margin-left:auto; font-size:11.5px; color:var(--text-soft); }
+  .no-reviews{ text-align:center; padding:40px; color:var(--text-soft); font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+     <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Overview</div>
+      <a href="/admin/dashboard" class="nav-item"><span class="ic">▦</span> Dashboard</a>
+    
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Catalog</div>
+      <a href="/admin/products" class="nav-item"><span class="ic">📦</span> Products</a>
+      <a href="/admin/categories" class="nav-item"><span class="ic">🗂</span> Categories</a>
+      <a href="/admin/brands" class="nav-item"><span class="ic">🏷</span> Brands</a>
+      <a href="/admin/inventory" class="nav-item"><span class="ic">📉</span> Inventory</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Sales</div>
+      <a href="/orders/admin/all" class="nav-item"><span class="ic">🧾</span> Orders</a>
+      <a href="/admin/customers" class="nav-item"><span class="ic">👥</span> Customers</a>
+      <a href="/admin/coupons" class="nav-item"><span class="ic">🎟</span> Coupons</a>
+      <a href="/admin/offers" class="nav-item"><span class="ic">🔥</span> Offers</a>
+      <a href="/reviews/admin/reviews" class="nav-item active"><span class="ic">⭐</span> Reviews <span class="count"><%= typeof stats !== 'undefined' && stats && stats.pendingCount ? stats.pendingCount : 0 %></span></a>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-label">System</div>
+   
+      <a href="/logout" class="nav-item"><span class="ic">↩</span> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Reviews Management</h1>
+        <div class="sub">Moderate customer reviews, ratings, and flagged feedback</div>
+      </div>
+      <div class="avatar"><%= typeof user !== 'undefined' && user && user.name ? user.name.substring(0,2).toUpperCase() : 'AD' %></div>
+    </div>
+
+    <div class="content">
+
+      <!-- Flash Messages -->
+      <% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+        <div class="alert alert-success"><%= success_msg %></div>
+      <% } %>
+      <% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+        <div class="alert alert-danger"><%= error_msg %></div>
+      <% } %>
+
+      <!-- Dynamic Stat Cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="label">Total Reviews</div>
+          <div class="value"><%= typeof stats !== 'undefined' && stats && stats.totalReviews ? stats.totalReviews : 0 %></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Average Rating</div>
+          <div class="value avg-stars"><%= typeof stats !== 'undefined' && stats && stats.overallAvgRating ? stats.overallAvgRating : 0 %> ★</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="label">Pending Approval</div>
+          <div class="value"><%= typeof stats !== 'undefined' && stats && stats.pendingCount ? stats.pendingCount : 0 %></div>
+        </div>
+        <div class="stat-card warn">
+          <div class="label">Flagged / Reported</div>
+          <div class="value"><%= typeof stats !== 'undefined' && stats && stats.flaggedCount ? stats.flaggedCount : 0 %></div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="tabs">
+        <a href="/reviews/admin/reviews?tab=pending" class="tab <%= typeof currentTab !== 'undefined' && currentTab === 'pending' ? 'active' : '' %>">
+          Pending <span class="cnt">(<%= typeof stats !== 'undefined' && stats && stats.pendingCount ? stats.pendingCount : 0 %>)</span>
+        </a>
+        <a href="/reviews/admin/reviews?tab=flagged" class="tab <%= typeof currentTab !== 'undefined' && currentTab === 'flagged' ? 'active' : '' %>">
+          Flagged <span class="cnt">(<%= typeof stats !== 'undefined' && stats && stats.flaggedCount ? stats.flaggedCount : 0 %>)</span>
+        </a>
+        <a href="/reviews/admin/reviews?tab=approved" class="tab <%= typeof currentTab !== 'undefined' && currentTab === 'approved' ? 'active' : '' %>">
+          Approved <span class="cnt">(<%= typeof stats !== 'undefined' && stats && stats.approvedCount ? stats.approvedCount : 0 %>)</span>
+        </a>
+        <a href="/reviews/admin/reviews?tab=all" class="tab <%= typeof currentTab !== 'undefined' && currentTab === 'all' ? 'active' : '' %>">
+          All Reviews
+        </a>
+      </div>
+
+      <!-- Dynamic Reviews Feed -->
+      <% if (typeof reviews !== 'undefined' && reviews && reviews.length > 0) { %>
+        <% reviews.forEach(review => { %>
+          <div class="review-card <%= review.isReported ? 'flagged' : '' %>">
+            <div class="review-top">
+              <div class="review-user">
+                <div class="av">
+                  <%= review.userId && review.userId.name ? review.userId.name.substring(0,2).toUpperCase() : 'U' %>
+                </div>
+                <div>
+                  <b><%= review.userId ? review.userId.name : 'Unknown User' %></b>
+                  <span><%= review.userId && review.userId.email ? review.userId.email : 'Verified Buyer' %></span>
+                </div>
+              </div>
+              <% if (review.isReported) { %>
+                <span class="flag-badge">🚩 Flagged / Reported</span>
+              <% } %>
+            </div>
+
+            <!-- Dynamic Product Thumbnail & Title -->
+            <div class="review-product">
+              <div class="thumb">
+                <% if (review.productId && review.productId.thumbnail) { %>
+                  <img src="<%= review.productId.thumbnail %>" alt="Product" style="width: 100%; height: 100%; object-fit: cover;">
+                <% } else { %>
+                  📦
+                <% } %>
+              </div>
+              <span><%= review.productId && review.productId.title ? review.productId.title : (review.productId && review.productId.name ? review.productId.name : 'Product Unavailable') %></span>
+            </div>
+
+            <div class="review-stars">
+              <% for(let i = 1; i <= 5; i++) { %>
+                <%= i <= review.rating ? '★' : '☆' %>
+              <% } %>
+            </div>
+
+            <% if (review.title) { %>
+              <h4 style="margin: 6px 0; font-size:14px; font-weight:700;"><%= review.title %></h4>
+            <% } %>
+
+            <p class="review-text <%= review.isReported ? 'flagged-text' : '' %>">
+              "<%= review.comment %>"
+            </p>
+
+            <div class="review-actions">
+              <!-- Approve / Unapprove Form -->
+              <form action="/reviews/admin/approve/<%= review._id %>" method="POST" style="display:inline;">
+                <button type="submit" class="btn-approve">
+                  <%= review.isApproved ? 'Unapprove' : 'Approve Review' %>
+                </button>
+              </form>
+
+              <!-- Delete / Remove Form -->
+              <form action="/reviews/admin/delete/<%= review._id %>" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this review?');">
+                <button type="submit" class="btn-reject">Remove Review</button>
+              </form>
+
+              <!-- Toggle Reply Button -->
+              <button type="button" onclick="toggleReplyBox('<%= review._id %>')" style="background: var(--violet); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer;">
+                <%= review.adminReply ? 'Edit Reply' : '💬 Reply' %>
+              </button>
+
+              <span class="review-date">
+                <%= review.createdAt ? new Date(review.createdAt).toLocaleDateString() : '' %> &bull; 
+                <strong style="color: <%= review.isApproved ? 'var(--teal-pop)' : 'var(--marigold-deep)' %>;">
+                  <%= review.isApproved ? 'Approved' : 'Pending' %>
+                </strong>
+              </span>
+            </div>
+
+            <!-- Existing Admin Reply Preview -->
+            <% if (review.adminReply) { %>
+              <div style="margin-top: 10px; font-size: 12.5px; background: var(--paper-2); padding: 8px 12px; border-radius: 6px; color: var(--text-soft);">
+                <strong>Admin Reply:</strong> <%= review.adminReply %>
+              </div>
+            <% } %>
+
+            <!-- Hidden Reply / Reject Form -->
+            <form id="reply-box-<%= review._id %>" action="/reviews/admin/reply/<%= review._id %>" method="POST" style="margin-top: 12px; display: none; gap: 8px; align-items: center;">
+              <input type="text" name="adminReply" placeholder="Write a reply or rejection reason..." value="<%= review.adminReply || '' %>" style="flex: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; outline: none;">
+              <button type="submit" style="background: var(--ink); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 700;">Send</button>
+            </form>
+
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="review-card">
+          <div class="no-reviews">No reviews found under this section.</div>
+        </div>
+      <% } %>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleReplyBox(reviewId) {
+    const box = document.getElementById('reply-box-' + reviewId);
+    if (box.style.display === 'none' || box.style.display === '') {
+      box.style.display = 'flex';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+</script>
+
+</body>
+</html>

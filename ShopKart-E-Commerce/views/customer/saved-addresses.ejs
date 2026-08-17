@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title || 'Saved Addresses — ShopKart' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<!-- Toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .topbar{ background:var(--navy); color:#B9C4D6; font-size:12px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:36px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+
+  /* Search Bar Styling */
+  .search-bar{ display:flex; align-items:center; flex:1; max-width:480px; background:var(--paper-2); border:1.5px solid var(--line); border-radius:10px; overflow:hidden; }
+  .search-bar input{ flex:1; padding:10px 14px; border:none; background:transparent; font-size:13.5px; outline:none; color:var(--text); }
+  .search-bar button{ background:var(--navy); color:#fff; border:none; padding:10px 18px; font-weight:600; font-size:13px; cursor:pointer; }
+  .search-bar button:hover{ background:var(--navy-2); }
+
+  /* Nav Actions */
+  .nav-actions{ display:flex; align-items:center; gap:24px; }
+  .nav-icon{ display:flex; flex-direction:column; align-items:center; color:var(--text-soft); font-size:11px; font-weight:600; position:relative; cursor:pointer; }
+  .nav-icon:hover{ color:var(--navy); }
+  .nav-icon .ic{ font-size:18px; margin-bottom:2px; }
+  .nav-icon .badge{ position:absolute; top:-4px; right:-8px; background:var(--coral); color:#fff; font-size:9.5px; font-weight:700; padding:2px 5px; border-radius:10px; }
+
+  .page-head{ padding:30px 0 24px; border-bottom:1px solid var(--line); background:#fff; }
+  .crumb{ font-size:12.5px; color:var(--text-soft); margin-bottom:10px; }
+  .crumb span{ color:var(--navy); font-weight:600; }
+  .page-head h1{ font-size:27px; color:var(--navy); }
+
+  .section{ padding:36px 0 80px; }
+  .address-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:40px; }
+  .address-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; position:relative; box-shadow:var(--shadow-sm); }
+  .address-card.default{ border-color:var(--sage); background:rgba(62,142,111,0.02); }
+  .default-badge{ position:absolute; top:20px; right:20px; background:var(--sage); color:#fff; font-size:10px; font-weight:700; padding:4px 10px; border-radius:20px; text-transform:uppercase; }
+  
+  .addr-title{ font-size:16px; font-weight:700; color:var(--navy); margin-bottom:12px; font-family:'Sora'; }
+  .addr-details{ font-size:13.5px; color:var(--text-soft); margin-bottom:20px; line-height:1.7; }
+  .addr-details b{ color:var(--text); }
+
+  .form-container{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px; max-width:700px; box-shadow:var(--shadow-sm); }
+  .form-container h2{ font-size:20px; color:var(--navy); margin-bottom:20px; }
+  .form-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .form-group{ margin-bottom:16px; }
+  .form-group.full{ grid-column:span 2; }
+  .form-group label{ display:block; font-size:12.5px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .form-group input, .form-group select{ width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:8px; font-size:13.5px; outline:none; background:var(--paper-2); }
+  .form-group input:focus{ border-color:var(--navy); background:#fff; }
+  
+  .btn-navy{ background:var(--navy); color:#fff; border:none; font-weight:700; font-size:13px; padding:12px 24px; border-radius:9px; cursor:pointer; }
+  .btn-navy:hover{ background:#000; }
+  
+  .empty-addr{ grid-column:1/-1; text-align:center; padding:40px; color:var(--text-soft); }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px; }
+
+  @media(max-width:900px){
+    .address-grid{ grid-template-columns:1fr; }
+    .form-grid{ grid-template-columns:1fr; }
+    .form-group.full{ grid-column:span 1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap"><span>Free delivery on orders above ₹499 · Track your order anytime</span></div>
+  </div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/" class="logo">Shop<span>Kart</span></a>
+      <!-- Search Form -->
+      <form action="/admin/products/shop" method="GET" class="search-bar">
+        <input type="text" name="search" placeholder="Search for products, brands and categories" value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="nav-actions">
+        <!-- Wishlist -->
+        <a href="/wishlist" class="nav-icon">
+          <span class="ic" style="font-size:18px;">♡</span>
+          <span>Wishlist</span>
+          <% if (locals.user && typeof wishlistCount !== 'undefined' && wishlistCount > 0) { %>
+            <span class="badge"><%= wishlistCount %></span>
+          <% } %>
+        </a>
+
+        <!-- User Account / Profile with Dropdown -->
+        <div class="nav-icon" style="position: relative;">
+          <% if (locals.user) { %>
+            <div class="user-dropdown-toggle" onclick="toggleUserDropdown(event)" style="display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center;">
+              <img src="<%= user.avatar || '/uploads/default-avatar.png' %>" alt="User" width="36" height="36" style="object-fit: cover; border-radius: 50%; border: 1px solid #ddd; margin-bottom: 2px;" />
+              <span style="font-size: 11px; font-weight: 600; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= user.name ? user.name.split(' ')[0] : 'Account' %></span>
+            </div>
+
+            <div id="userDropdownMenu" style="display: none; position: absolute; right: 0; top: 50px; background: #fff; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); border-radius: 8px; width: 140px; z-index: 1000; overflow: hidden;">
+              <a href="/account" style="display: block; padding: 10px 14px; color: #333; text-decoration: none; font-size: 13px; border-bottom: 1px solid #eee;">My Account</a>
+              <a href="/logout" style="display: block; padding: 10px 14px; color: #e74c3c; text-decoration: none; font-size: 13px;">Logout</a>
+            </div>
+          <% } else { %>
+            <a href="/login" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; text-align: center;">
+              <span class="ic" style="font-size: 18px; margin-bottom: 2px">👤</span>
+              <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                <span style="color: var(--text-soft); font-weight: 700; font-size: 11px">Login</span>
+                <span style="color: var(--line); font-size: 11px">/</span>
+                <span style="color: var(--navy); font-weight: 700; font-size: 11px">Register</span>
+              </div>
+            </a>
+          <% } %>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="nav-icon">
+          <span class="ic" style="font-size:18px;">🛒</span>
+          <span>Cart</span>
+          <% if (locals.user && typeof cartCount !== 'undefined' && cartCount > 0) { %>
+            <span class="badge"><%= cartCount %></span>
+          <% } %>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="/">Home</a> / <a href="/account">Account</a> / <span>Saved Addresses</span></div>
+    <h1>Saved Addresses</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    
+    <!-- Address List -->
+    <div class="address-grid">
+      <% if (!addresses || addresses.length === 0) { %>
+        <div class="empty-addr">
+          <h3>No Saved Addresses Found!</h3>
+          <p>Please add a delivery address using the form below.</p>
+        </div>
+      <% } else { %>
+        <% addresses.forEach(addr => { %>
+          <div class="address-card <%= addr.isDefault ? 'default' : '' %>" id="card-<%= addr._id %>">
+            <% if (addr.isDefault) { %>
+              <span class="default-badge">Default</span>
+            <% } %>
+            <div class="addr-title"><%= addr.title %></div>
+            <div class="addr-details">
+              <b><%= addr.fullName %></b><br>
+              <%= addr.street %><br>
+              <%= addr.city %>, <%= addr.state %> - <%= addr.zipCode %><br>
+              Phone: <%= addr.phone %>
+            </div>
+
+            <!-- Action Buttons: Edit & Delete -->
+            <div class="addr-actions" style="display: flex; gap: 10px; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 12px;">
+              <button type="button" onclick="openEditForm('<%= addr._id %>', '<%= addr.title %>', '<%= addr.fullName %>', '<%= addr.phone %>', '<%= addr.zipCode %>', '<%= addr.street %>', '<%= addr.city %>', '<%= addr.state %>', '<%= addr.isDefault %>')" style="background: transparent; border: 1.5px solid var(--navy); color: var(--navy); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">Edit</button>
+              
+              <form action="/account/address/delete/<%= addr._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this address?');" style="margin: 0;">
+                <button type="submit" style="background: transparent; border: 1.5px solid var(--coral); color: var(--coral); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+    <!-- Add / Edit Address Form Container -->
+    <div class="form-container" id="addressFormContainer">
+      <h2 id="formHeading">Add New Address</h2>
+      <form id="addressForm" action="/account/address/add" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Address Title (e.g. Home, Office)</label>
+            <input type="text" id="formTitle" name="title" placeholder="Home" required />
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="formFullName" name="fullName" placeholder="Enter full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="formPhone" name="phone" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label>Pincode / ZipCode</label>
+            <input type="text" id="formZipCode" name="zipCode" placeholder="Enter pincode" required />
+          </div>
+          <div class="form-group full">
+            <label>Street Address / Area</label>
+            <input type="text" id="formStreet" name="street" placeholder="House no, street, landmark" required />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="formCity" name="city" placeholder="City name" required />
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" id="formState" name="state" placeholder="State name" required />
+          </div>
+          <div class="form-group full">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="formIsDefault" name="isDefault" value="true" style="width:auto;" /> Make this my default address
+            </label>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button type="submit" id="formSubmitBtn" class="btn-navy">Save Address</button>
+          <button type="button" id="cancelEditBtn" onclick="resetToAddMode()" style="display: none; background: var(--line); color: var(--text); border: none; font-weight: 600; font-size: 13px; padding: 12px 20px; border-radius: 9px; cursor: pointer;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<footer>
+  <div class="wrap">© 2026 ShopKart. All rights reserved.</div>
+</footer>
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script>
+  // User Profile Dropdown Toggle
+  function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  window.addEventListener('click', () => {
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
+  });
+
+  // Toast notification helper
+  function showToast(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      backgroundColor: type === 'success' ? "#3E8E6F" : "#E85D4E",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+  // Wishlist Toggle
+  function toggleWishlist(productId) {
+    fetch('/wishlist/toggle', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message, 'success');
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        showToast("Please login first to use wishlist!", "error");
+        setTimeout(() => location.href = '/login', 1000);
+      }
+    }).catch(err => console.error(err));
+  }
+
+  // Add to Cart via AJAX with Toastify
+  function addToCart(productId) {
+    fetch('/cart/add', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message || "Product added to cart!", "success");
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        showToast(data.message || "Please login first!", "error");
+        if(data.message && data.message.toLowerCase().includes('login')) {
+          setTimeout(() => location.href = '/login', 1000);
+        }
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      showToast("Something went wrong!", "error");
+    });
+  }
+
+  function openEditForm(id, title, fullName, phone, zipCode, street, city, state, isDefault) {
+    const form = document.getElementById('addressForm');
+    form.action = `/account/address/edit/${id}`;
+    
+    document.getElementById('formHeading').innerText = 'Edit Address';
+    document.getElementById('formSubmitBtn').innerText = 'Update Address';
+    document.getElementById('cancelEditBtn').style.display = 'inline-block';
+
+    document.getElementById('formTitle').value = title;
+    document.getElementById('formFullName').value = fullName;
+    document.getElementById('formPhone').value = phone;
+    document.getElementById('formZipCode').value = zipCode;
+    document.getElementById('formStreet').value = street;
+    document.getElementById('formCity').value = city;
+    document.getElementById('formState').value = state;
+    document.getElementById('formIsDefault').checked = (isDefault === 'true' || isDefault === true);
+
+    // Scroll smoothly to form
+    document.getElementById('addressFormContainer').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetToAddMode() {
+    const form = document.getElementById('addressForm');
+    form.action = '/account/address/add';
+    form.reset();
+
+    document.getElementById('formHeading').innerText = 'Add New Address';
+    document.getElementById('formSubmitBtn').innerText = 'Save Address';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+  }
+
+  // Flash Messages from Backend Controller (Express-Flash / Connect-Flash)
+  <% if (locals.success_msg && success_msg.length > 0) { %>
+    showToast("<%= success_msg %>", "success");
+  <% } %>
+
+  <% if (locals.error_msg && error_msg.length > 0) { %>
+    showToast("<%= error_msg %>", "error");
+  <% } %>
+</script>
+</body>
+</html>

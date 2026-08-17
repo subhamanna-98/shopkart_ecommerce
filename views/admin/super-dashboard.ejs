@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopKart Admin — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1b1130;
+        --violet: #6e3ac9;
+        --violet-soft: #8b5fe0;
+        --marigold: #ffb238;
+        --marigold-deep: #e89a1c;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --blue: #3b7dd8;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+        --sidebar-w: 256px;
+        --shadow-sm: 0 2px 10px rgba(27, 17, 48, 0.05);
+        --shadow-md: 0 14px 34px rgba(27, 17, 48, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: var(--sidebar-w) 1fr;
+        min-height: 100vh;
+      }
+
+      /* Fixed Sidebar Scroll & Layout */
+      .sidebar {
+        background: var(--ink);
+        color: #bba9de;
+        padding: 26px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .logo {
+        font-family: "Space Grotesk";
+        font-weight: 700;
+        font-size: 21px;
+        color: #fff;
+        padding: 0 10px 28px;
+        display: block;
+      }
+      .logo span {
+        color: var(--rose);
+      }
+      .role-chip {
+        margin: 0 10px 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9px;
+        padding: 11px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .role-chip .av {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--marigold);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .role-chip b {
+        font-size: 12.5px;
+        color: #fff;
+        display: block;
+      }
+      .role-chip span {
+        font-size: 10.5px;
+        color: #9585b8;
+      }
+      .nav-group {
+        margin-bottom: 22px;
+      }
+      .nav-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5f5286;
+        padding: 0 10px;
+        margin-bottom: 9px;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        cursor: pointer;
+        color: #bba9de;
+      }
+      .nav-item .ic {
+        width: 18px;
+        text-align: center;
+        opacity: 0.9;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--violet);
+        color: #fff;
+      }
+      .nav-item .count {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+      .nav-item .count.new {
+        background: var(--rose);
+        color: #fff;
+      }
+/*  */
+      .main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .topbar {
+        height: 76px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .topbar h1 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .topbar .sub {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .top-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0 14px;
+        height: 42px;
+        width: 290px;
+        background: var(--paper-2);
+      }
+      .top-search input {
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 13px;
+        flex: 1;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        position: relative;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--paper-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+        color: var(--text-soft);
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--rose);
+        border: 1.5px solid #fff;
+      }
+
+      .admin-container {
+        position: relative;
+        cursor: pointer;
+      }
+      .admin-dropdown,
+      .notif-dropdown {
+        position: absolute;
+        right: 0;
+        top: 50px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        width: 280px;
+        display: none;
+        z-index: 100;
+        overflow: hidden;
+      }
+      .admin-dropdown.show,
+      .notif-dropdown.show {
+        display: block;
+      }
+      .admin-dropdown a {
+        display: block;
+        padding: 12px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        transition: background 0.2s;
+      }
+      .admin-dropdown a:hover {
+        background: var(--paper-2);
+        color: var(--violet);
+      }
+
+      .notif-header {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .notif-item {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--paper-2);
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .notif-item:last-child {
+        border-bottom: none;
+      }
+
+      .admin-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--violet);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        overflow: hidden;
+      }
+      .admin-chip b {
+        font-size: 13px;
+        display: block;
+      }
+      .admin-chip span {
+        font-size: 11px;
+        color: var(--text-soft);
+      }
+
+      .content {
+        padding: 28px 32px 40px;
+      }
+
+      .welcome-band {
+        background: linear-gradient(
+          120deg,
+          var(--ink) 0%,
+          #2a1b47 60%,
+          #3d2470 100%
+        );
+        border-radius: 20px;
+        padding: 28px 32px;
+        margin-bottom: 24px;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .welcome-band::before {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 178, 56, 0.14);
+      }
+      .welcome-band::after {
+        content: "";
+        position: absolute;
+        left: 30%;
+        bottom: -80px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(110, 58, 201, 0.35);
+      }
+      .welcome-text {
+        position: relative;
+        z-index: 2;
+      }
+      .welcome-text .greet {
+        font-size: 12.5px;
+        color: #bba9de;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .welcome-text h2 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      .welcome-text p {
+        font-size: 13px;
+        color: #9585b8;
+      }
+      .welcome-stats {
+        display: flex;
+        gap: 28px;
+        position: relative;
+        z-index: 2;
+      }
+      .wstat {
+        text-align: center;
+      }
+      .wstat b {
+        font-family: "Space Grotesk";
+        font-size: 24px;
+        display: block;
+        color: var(--marigold);
+      }
+      .wstat span {
+        font-size: 10.5px;
+        color: #9585b8;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: 0.2s;
+      }
+      .stat-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+      }
+      .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .stat-card .ic {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .stat-menu {
+        color: var(--text-soft);
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .stat-card .label {
+        font-size: 12.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+        margin-bottom: 7px;
+      }
+      .stat-card .value {
+        font-family: "Space Grotesk";
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .stat-card .trend {
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .trend.up {
+        color: var(--teal-pop);
+      }
+      .trend.down {
+        color: var(--rose);
+      }
+      .mini-spark {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 36px;
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        padding: 0 22px;
+        opacity: 0.5;
+      }
+      .mini-spark div {
+        flex: 1;
+        border-radius: 2px 2px 0 0;
+      }
+      .s1 .ic {
+        background: #e6f5ee;
+        color: var(--teal-pop);
+      }
+      .s1 .mini-spark div {
+        background: var(--teal-pop);
+      }
+      .s2 .ic {
+        background: #fceee9;
+        color: var(--rose);
+      }
+      .s2 .mini-spark div {
+        background: var(--rose);
+      }
+      .s3 .ic {
+        background: #fef3e0;
+        color: var(--marigold-deep);
+      }
+      .s3 .mini-spark div {
+        background: var(--marigold);
+      }
+      .s4 .ic {
+        background: #e9f0fc;
+        color: var(--blue);
+      }
+      .s4 .mini-spark div {
+        background: var(--blue);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .row3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .panel-head h3 {
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+      .panel-head .sub {
+        font-size: 11.5px;
+        color: var(--text-soft);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+      .panel-head .filter {
+        font-size: 12px;
+        color: var(--text-soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Area Chart */
+      .area-chart-wrap {
+        position: relative;
+      }
+      .area-tooltip {
+        position: absolute;
+        top: 8px;
+        right: 0;
+        background: var(--ink);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 11px;
+        text-align: center;
+      }
+      .area-tooltip b {
+        font-family: "Space Grotesk";
+        font-size: 15px;
+        display: block;
+        color: var(--marigold);
+      }
+      .chart-x-labels {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 4px 0;
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+      }
+      .chart-summary {
+        display: flex;
+        gap: 24px;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--paper-2);
+      }
+      .cs-item b {
+        font-family: "Space Grotesk";
+        font-size: 17px;
+        display: block;
+        color: var(--ink);
+      }
+      .cs-item span {
+        font-size: 11px;
+        color: var(--text-soft);
+        font-weight: 600;
+      }
+      .chart-point {
+        cursor: pointer;
+        transition: r 0.2s;
+      }
+
+      /* Radial Gauge */
+      .gauge-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gauge {
+        position: relative;
+        width: 150px;
+        height: 150px;
+      }
+      .gauge svg {
+        transform: rotate(-90deg);
+      }
+      .gauge-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .gauge-center b {
+        font-family: "Space Grotesk";
+        font-size: 24px;
+        color: var(--ink);
+      }
+      .gauge-center span {
+        font-size: 10px;
+        color: var(--text-soft);
+        font-weight: 600;
+      }
+      .gauge-foot {
+        text-align: center;
+        margin-top: 14px;
+      }
+      .gauge-foot b {
+        color: var(--ink);
+        font-family: "IBM Plex Mono";
+      }
+      .gauge-foot span {
+        font-size: 11.5px;
+        color: var(--text-soft);
+        display: block;
+        margin-top: 2px;
+      }
+
+      /* Horizontal Bars */
+      .hbar-item {
+        margin-bottom: 16px;
+      }
+      .hbar-item:last-child {
+        margin-bottom: 0;
+      }
+      .hbar-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 7px;
+      }
+      .hbar-name {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .hbar-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .hbar-val {
+        font-family: "IBM Plex Mono";
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .hbar-track {
+        height: 9px;
+        background: var(--paper-2);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .hbar-fill {
+        height: 100%;
+        border-radius: 5px;
+      }
+
+      /* Donut Chart */
+      .donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .donut {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--teal-pop) 0% <%= orderStatusPerc.delivered %>%,
+          var(--violet) <%= orderStatusPerc.delivered %>% <%=
+            orderStatusPerc.delivered + orderStatusPerc.transit %>%,
+          var(--marigold) <%= orderStatusPerc.delivered +
+            orderStatusPerc.transit %>% <%= orderStatusPerc.delivered +
+            orderStatusPerc.transit + orderStatusPerc.processing %>%,
+          var(--rose) <%= orderStatusPerc.delivered + orderStatusPerc.transit +
+            orderStatusPerc.processing %>% 100%
+        );
+        position: relative;
+        flex-shrink: 0;
+      }
+      .donut-center {
+        position: absolute;
+        inset: 20px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .donut-center b {
+        font-family: "Space Grotesk";
+        font-size: 19px;
+      }
+      .donut-center span {
+        font-size: 9.5px;
+        color: var(--text-soft);
+      }
+      .donut-legend div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        margin-bottom: 11px;
+        color: var(--text-soft);
+      }
+      .donut-legend b {
+        color: var(--ink);
+        margin-left: auto;
+        font-family: "IBM Plex Mono";
+      }
+      .dl-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      /* Heat Strip */
+      .heat-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .heat-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+      }
+      .heat-cell {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 6px;
+      }
+      .heat-col span {
+        font-size: 9.5px;
+        color: var(--text-soft);
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .heat-legend {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        font-size: 11px;
+        color: var(--text-soft);
+      }
+      .heat-legend .sq {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+      }
+
+      .stock-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--paper-2);
+      }
+      .stock-item:last-child {
+        border-bottom: none;
+      }
+      .stock-item .name {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .stock-item .sku {
+        font-size: 11px;
+        color: var(--text-soft);
+        font-family: "IBM Plex Mono";
+      }
+      .stock-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 20px;
+      }
+      .stock-badge.low {
+        background: #fceee9;
+        color: var(--rose);
+      }
+      .stock-badge.mid {
+        background: #fef3e0;
+        color: var(--marigold-deep);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-soft);
+        font-weight: 700;
+        padding: 0 14px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--paper-2);
+        font-size: 13px;
+      }
+      tbody tr:hover {
+        background: var(--paper-2);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .cust {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .cust .av {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--paper-2);
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .order-id {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        color: var(--violet);
+      }
+      .status {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 20px;
+        display: inline-block;
+      }
+      .status.delivered {
+        background: #e6f5ee;
+        color: var(--teal-pop);
+      }
+      .status.transit {
+        background: #efe7fb;
+        color: var(--violet);
+      }
+      .status.pending {
+        background: #fef3e0;
+        color: var(--marigold-deep);
+      }
+      .status.cancelled {
+        background: #fceee9;
+        color: var(--rose);
+      }
+      .amt {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+      }
+      .see-all {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--violet);
+        cursor: pointer;
+      }
+
+      #custom-tooltip {
+        position: fixed;
+        display: none;
+        background: var(--ink);
+        color: #fff;
+        padding: 6px 10px;
+        font-size: 11px;
+        border-radius: 6px;
+        pointer-events: none;
+        z-index: 1000;
+      }
+
+      @media (max-width: 1200px) {
+        .row,
+        .row3 {
+          grid-template-columns: 1fr;
+        }
+        .stat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .welcome-band {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Flash Messages & Toastify Support -->
+    <%- include('../partials/messages') %>
+    <div class="app">
+      <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item active"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="sub">
+              <% const options = { weekday: 'long', year: 'numeric', month:
+              'long', day: 'numeric' }; const todayStr = new
+              Date().toLocaleDateString('en-US', options); %> <%= todayStr %> ·
+              Here's what's happening with your store today
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="top-search">
+              🔍<input placeholder="Search orders, products..." />
+            </div>
+
+            <div class="icon-btn" onclick="toggleDropdown('notifDropdown')">
+              🔔
+              <span
+                class="dot"
+                id="notifDot"
+                style="display: <%= recentProducts && recentProducts.length > 0 ? 'block' : 'none' %>;"
+              ></span>
+              <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-header">
+                  <span>Recent Activities</span>
+                  <span
+                    class="mono"
+                    id="notifCountBadge"
+                    style="
+                      background: var(--violet);
+                      color: #fff;
+                      padding: 2px 6px;
+                      border-radius: 10px;
+                      font-size: 11px;
+                    "
+                  >
+                    <%= recentProducts ? recentProducts.length : 0 %>
+                  </span>
+                </div>
+                <div id="notifListContainer">
+                  <% if (recentProducts && recentProducts.length > 0) { %> <%
+                  recentProducts.forEach(prod => { %>
+                  <div class="notif-item">
+                    <div style="display: flex; align-items: center; gap: 8px">
+                      <img
+                        src="<%= prod.image || '/images/default-product.png' %>"
+                        style="
+                          width: 26px;
+                          height: 26px;
+                          border-radius: 4px;
+                          object-fit: cover;
+                        "
+                        onerror="this.style.display='none'"
+                      />
+                      <span>New product added: <%= prod.name %></span>
+                    </div>
+                  </div>
+                  <% }) %> <% } else { %>
+                  <div
+                    class="notif-item"
+                    style="justify-content: center; color: var(--text-soft)"
+                  >
+                    No recent activities
+                  </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+
+            <div class="icon-btn">✉</div>
+
+            <div
+              class="admin-container"
+              onclick="toggleDropdown('adminDropdown')"
+            >
+              <div class="admin-chip">
+                <div class="avatar">
+                  <% if (user && user.avatar && user.avatar !==
+                  '/uploads/default-avatar.png') { %>
+                  <img
+                    src="<%= user.avatar %>"
+                    alt="<%= user.name %>"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                  />
+                  <% } else { %> <%= user && user.name ?
+                  user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+                </div>
+                <div>
+                  <b><%= user ? user.name : 'Subha Admin' %></b>
+                  <span><%= user ? user.role : 'Super Admin' %></span>
+                </div>
+              </div>
+
+              <div class="admin-dropdown" id="adminDropdown">
+                <a href="/admin/profile">👤 Update Profile</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- WELCOME BAND: Total Orders instead of Orders Today -->
+          <div class="welcome-band">
+            <div class="welcome-text">
+              <div class="greet">
+                <%= greeting && greeting.timeOfDay ?
+                greeting.timeOfDay.toUpperCase() : 'HELLO' %>
+              </div>
+              <h2>
+                Welcome back, <%= admin && admin.firstName ? admin.firstName :
+                (user ? user.name : 'Admin') %> 👋
+              </h2>
+              <p>
+                Your store has a total of
+                <b><%= stats && stats.totalOrders ? stats.totalOrders : 0 %></b>
+                orders overall.
+              </p>
+            </div>
+            <div class="welcome-stats">
+              <div class="wstat">
+                <b><%= stats && stats.totalOrders ? stats.totalOrders : 0 %></b
+                ><span>Total Orders</span>
+              </div>
+              <div class="wstat">
+                <b
+                  ><%= typeof todayNewCustomers !== 'undefined' ?
+                  todayNewCustomers : 0 %></b
+                >
+                <span>New Customers</span>
+              </div>
+              <div class="wstat">
+                <b
+                  ><%= typeof pendingActionsCount !== 'undefined' ?
+                  pendingActionsCount : 0 %></b
+                >
+                <span>Pending Actions</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAT GRID -->
+          <div class="stat-grid">
+            <div class="stat-card s1">
+              <div class="stat-top">
+                <div class="ic">₹</div>
+                <div class="stat-menu">⋯</div>
+              </div>
+              <div class="label">Total Sales</div>
+              <div class="value mono">
+                ₹<%= stats && stats.totalSales ? stats.totalSales : '0' %>
+              </div>
+              <div
+                class="trend <%= (stats && stats.salesTrend || 0) >= 0 ? 'up' : 'down' %>"
+              >
+                <%= (stats && stats.salesTrend || 0) >= 0 ? '↑' : '↓' %> <%=
+                Math.abs(stats && stats.salesTrend ? stats.salesTrend : 0) %>%
+                vs last month
+              </div>
+              <div class="mini-spark">
+                <% if (locals.sparklines && sparklines.sales) { %> <%
+                sparklines.sales.forEach(val => { %>
+                <div style="height: <%= val %>%"></div>
+                <% }) %> <% } %>
+              </div>
+            </div>
+
+            <div class="stat-card s2">
+              <div class="stat-top">
+                <div class="ic">🧾</div>
+                <div class="stat-menu">⋯</div>
+              </div>
+              <div class="label">Total Orders</div>
+              <div class="value mono">
+                <%= stats && stats.totalOrders ? stats.totalOrders : '0' %>
+              </div>
+              <div
+                class="trend <%= (stats && stats.ordersTrend || 0) >= 0 ? 'up' : 'down' %>"
+              >
+                <%= (stats && stats.ordersTrend || 0) >= 0 ? '↑' : '↓' %> <%=
+                Math.abs(stats && stats.ordersTrend ? stats.ordersTrend : 0) %>%
+                vs last month
+              </div>
+              <div class="mini-spark">
+                <% if (locals.sparklines && sparklines.orders) { %> <%
+                sparklines.orders.forEach(val => { %>
+                <div style="height: <%= val %>%"></div>
+                <% }) %> <% } %>
+              </div>
+            </div>
+
+            <div class="stat-card s3">
+              <div class="stat-top">
+                <div class="ic">👥</div>
+                <div class="stat-menu">⋯</div>
+              </div>
+              <div class="label">Total Customers</div>
+              <div class="value mono">
+                <%= stats && stats.totalCustomers ? stats.totalCustomers : '0'
+                %>
+              </div>
+              <div
+                class="trend <%= (stats && stats.customersTrend || 0) >= 0 ? 'up' : 'down' %>"
+              >
+                <%= (stats && stats.customersTrend || 0) >= 0 ? '↑' : '↓' %> <%=
+                Math.abs(stats && stats.customersTrend ? stats.customersTrend :
+                0) %>% vs last month
+              </div>
+              <div class="mini-spark">
+                <% if (locals.sparklines && sparklines.customers) { %> <%
+                sparklines.customers.forEach(val => { %>
+                <div style="height: <%= val %>%"></div>
+                <% }) %> <% } %>
+              </div>
+            </div>
+
+            <div class="stat-card s4">
+              <div class="stat-top">
+                <div class="ic">📦</div>
+                <div class="stat-menu">⋯</div>
+              </div>
+              <div class="label">Total Products</div>
+              <div class="value mono">
+                <%= stats && stats.totalProducts ? stats.totalProducts : '0' %>
+              </div>
+              <div class="trend down">
+                ↓ <%= stats && stats.outOfStockCount ? stats.outOfStockCount : 0
+                %> out of stock
+              </div>
+              <div class="mini-spark">
+                <% if (locals.sparklines && sparklines.products) { %> <%
+                sparklines.products.forEach(val => { %>
+                <div style="height: <%= val %>%"></div>
+                <% }) %> <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- REVENUE TREND & MONTHLY TARGET -->
+          <div class="row">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Revenue Trend — This Week</h3>
+                  <div class="sub">Daily revenue with weekly comparison</div>
+                </div>
+                <span class="filter">This Week ▾</span>
+              </div>
+
+              <div class="area-chart-wrap" id="revenueChartWrap">
+                <svg
+                  viewBox="0 0 700 220"
+                  width="100%"
+                  height="220"
+                  preserveAspectRatio="none"
+                >
+                  <defs>
+                    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop
+                        offset="0%"
+                        stop-color="#6E3AC9"
+                        stop-opacity="0.28"
+                      />
+                      <stop
+                        offset="100%"
+                        stop-color="#6E3AC9"
+                        stop-opacity="0"
+                      />
+                    </linearGradient>
+                  </defs>
+                  <line
+                    x1="0"
+                    y1="20"
+                    x2="700"
+                    y2="20"
+                    stroke="#F1EEF7"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="0"
+                    y1="75"
+                    x2="700"
+                    y2="75"
+                    stroke="#F1EEF7"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="0"
+                    y1="130"
+                    x2="700"
+                    y2="130"
+                    stroke="#F1EEF7"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="0"
+                    y1="185"
+                    x2="700"
+                    y2="185"
+                    stroke="#F1EEF7"
+                    stroke-width="1"
+                  />
+
+                  <path
+                    d="<%= revenueChart && revenueChart.areaPath ? revenueChart.areaPath : 'M0,220 L700,220' %>"
+                    fill="url(#areaFill)"
+                  />
+                  <path
+                    d="<%= revenueChart && revenueChart.linePath ? revenueChart.linePath : 'M0,220 L700,220' %>"
+                    fill="none"
+                    stroke="#6E3AC9"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+
+                  <% if (revenueChart && revenueChart.points) { %> <%
+                  revenueChart.points.forEach((pt, idx) => { %>
+                  <circle
+                    class="chart-point"
+                    cx="<%= pt.cx %>"
+                    cy="<%= pt.cy %>"
+                    r="<%= pt.highlight ? 7 : 5 %>"
+                    fill="<%= pt.highlight ? '#FFB238' : '#fff' %>"
+                    stroke="<%= pt.highlight ? '#fff' : '#6E3AC9' %>"
+                    stroke-width="3"
+                    data-label="<%= revenueChart.labels[idx] %>: <%= pt.value || '₹0' %>"
+                  />
+                  <% }) %> <% } %>
+                </svg>
+                <div class="area-tooltip">
+                  <span id="tooltipTitle"
+                    ><%= revenueChart && revenueChart.peakLabel ?
+                    revenueChart.peakLabel.title : 'Peak' %></span
+                  ><b id="tooltipVal"
+                    ><%= revenueChart && revenueChart.peakLabel ?
+                    revenueChart.peakLabel.value : '₹0' %></b
+                  >
+                </div>
+              </div>
+              <div class="chart-x-labels">
+                <% if (revenueChart && revenueChart.labels) { %> <%
+                revenueChart.labels.forEach(lbl => { %>
+                <span><%= lbl %></span>
+                <% }) %> <% } %>
+              </div>
+
+              <div class="chart-summary">
+                <div class="cs-item">
+                  <b
+                    ><%= revenueSummary && revenueSummary.totalThisWeek ?
+                    revenueSummary.totalThisWeek : '₹0' %></b
+                  ><span>Total This Week</span>
+                </div>
+                <div class="cs-item">
+                  <b
+                    ><%= revenueSummary && revenueSummary.dailyAverage ?
+                    revenueSummary.dailyAverage : '₹0' %></b
+                  ><span>Daily Average</span>
+                </div>
+                <div class="cs-item">
+                  <b style="color: var(--teal-pop)"
+                    ><%= revenueSummary && revenueSummary.vsLastWeek ?
+                    revenueSummary.vsLastWeek : '+0%' %></b
+                  ><span>vs Last Week</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Daily Target</h3></div>
+              <div class="gauge-wrap">
+                <div class="gauge">
+                  <svg width="150" height="150" viewBox="0 0 150 150">
+                    <circle
+                      cx="75"
+                      cy="75"
+                      r="62"
+                      fill="none"
+                      stroke="#F1EEF7"
+                      stroke-width="14"
+                    />
+                    <circle
+                      cx="75"
+                      cy="75"
+                      r="62"
+                      fill="none"
+                      stroke="#FFB238"
+                      stroke-width="14"
+                      stroke-linecap="round"
+                      stroke-dasharray="389.6"
+                      stroke-dashoffset="<%= 389.6 - (389.6 * (dailyTarget ? dailyTarget.percentage : 0) / 100) %>"
+                    />
+                  </svg>
+                  <div class="gauge-center">
+                    <b><%= dailyTarget ? dailyTarget.percentage : 0 %>%</b
+                    ><span>Achieved</span>
+                  </div>
+                </div>
+                <div class="gauge-foot">
+                  <b
+                    ><%= dailyTarget ? dailyTarget.current : '₹0' %> / <%=
+                    dailyTarget ? dailyTarget.target : '₹15,000' %></b
+                  >
+                  <span>Daily sales target progress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOP PRODUCTS, ORDER STATUS, WEEKLY ACTIVITY -->
+          <div class="row3">
+            <div class="panel">
+              <div class="panel-head"><h3>Top Products</h3></div>
+              <% if (topProducts && topProducts.length > 0) { %> <% const
+              maxRevenue = topProducts[0].totalRevenue || 1; const colors =
+              ['#6E3AC9', '#3B82F6', '#10B981', '#F59E0B', '#EF4444']; const
+              bgColors = ['#E9F0FC', '#E0F2FE', '#D1FAE5', '#FEF3C7',
+              '#FEE2E2']; %> <% topProducts.forEach((prod, index) => { %> <% let
+              percentage = Math.round((prod.totalRevenue / maxRevenue) * 100);
+              let formattedVal = ""; if (prod.totalRevenue >= 100000) {
+              formattedVal = "₹" + (prod.totalRevenue / 100000).toFixed(1) +
+              "L"; } else { formattedVal = "₹" +
+              prod.totalRevenue.toLocaleString('en-IN'); } let barColor =
+              colors[index % colors.length]; let thumbBg = bgColors[index %
+              bgColors.length]; %>
+              <div class="hbar-item">
+                <div class="hbar-top">
+                  <div class="hbar-name">
+                    <div class="hbar-thumb" style="background: <%= thumbBg %>">
+                      <% if (prod.thumbnail) { %>
+                      <img
+                        src="<%= prod.thumbnail %>"
+                        alt=""
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          object-fit: cover;
+                          border-radius: inherit;
+                        "
+                      />
+                      <% } else { %> 🛍 <% } %>
+                    </div>
+                    <%= prod.name %>
+                  </div>
+                  <span class="hbar-val"><%= formattedVal %></span>
+                </div>
+                <div class="hbar-track">
+                  <!--  -->
+                  <div
+                    class="hbar-fill"
+                    style="
+                      width: <%= percentage %>%;
+                      background: <%= barColor %>;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <% }) %> <% } else { %>
+              <p
+                style="
+                  color: var(--text-soft);
+                  font-size: 13px;
+                  text-align: center;
+                  padding: 30px 0;
+                "
+              >
+                No top products data found.
+              </p>
+              <% } %>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Order Status</h3></div>
+              <div class="donut-wrap">
+                <div
+                  class="donut"
+                  style="
+                    background: conic-gradient(
+                      var(--teal-pop) 0% <%= orderStatusPerc ?
+                        orderStatusPerc.delivered: 0 %>%,
+
+                      var(--violet) <%= orderStatusPerc ?
+                        orderStatusPerc.delivered: 0 %>% <%= orderStatusPerc ?
+                        (orderStatusPerc.delivered + orderStatusPerc.transit): 0
+                        %>%,
+
+                      var(--marigold) <%= orderStatusPerc ?
+                        (orderStatusPerc.delivered + orderStatusPerc.transit): 0
+                        %>% <%= orderStatusPerc ?
+                        (
+                          orderStatusPerc.delivered + orderStatusPerc.transit +
+                            orderStatusPerc.processing
+                        ):
+                        0 %>%,
+
+                      var(--rose) <%= orderStatusPerc ?
+                        (
+                          orderStatusPerc.delivered + orderStatusPerc.transit +
+                            orderStatusPerc.processing
+                        ):
+                        0 %>% 100%
+                    );
+                  "
+                >
+                  <div class="donut-center">
+                    <b
+                      ><%= totalOrdersCount || (stats ? stats.totalOrders : 0)
+                      %></b
+                    >
+                    <span>Orders</span>
+                  </div>
+                </div>
+
+                <div class="donut-legend">
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--teal-pop)"
+                    ></span>
+                    Delivered
+                    <b
+                      ><%= orderStatusPerc ? orderStatusPerc.delivered : 0
+                      %>%</b
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--violet)"
+                    ></span>
+                    Transit
+                    <b><%= orderStatusPerc ? orderStatusPerc.transit : 0 %>%</b>
+                  </div>
+                  <div>
+                    <span
+                      class="dl-dot"
+                      style="background: var(--marigold)"
+                    ></span>
+                    Processing
+                    <b
+                      ><%= orderStatusPerc ? orderStatusPerc.processing : 0
+                      %>%</b
+                    >
+                  </div>
+                  <div>
+                    <span class="dl-dot" style="background: var(--rose)"></span>
+                    Cancelled
+                    <b
+                      ><%= orderStatusPerc ? orderStatusPerc.cancelled : 0
+                      %>%</b
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Weekly Order Activity</h3></div>
+              <div class="heat-grid">
+                <% if (weeklyActivity && weeklyActivity.length > 0) { %> <%
+                weeklyActivity.forEach(col => { %>
+                <div class="heat-col">
+                  <% col.cells.forEach(bg => { %>
+                  <div class="heat-cell" style="background: <%= bg %>"></div>
+                  <% }) %>
+                  <span><%= col.day %></span>
+                </div>
+                <% }) %> <% } %>
+              </div>
+              <div class="heat-legend">
+                <span>Less</span>
+                <span class="sq" style="background: #f1eef7"></span>
+                <span class="sq" style="background: #efe7fb"></span>
+                <span class="sq" style="background: var(--violet-soft)"></span>
+                <span class="sq" style="background: var(--violet)"></span>
+                <span class="sq" style="background: var(--ink)"></span>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT ORDERS & LOW STOCK -->
+          <div class="row">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Recent Orders</h3>
+                <span class="see-all">View all →</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Date</th>
+                      <th>Items</th>
+                      <th>Amount</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (recentOrders && recentOrders.length > 0) { %> <%
+                    recentOrders.forEach(order => { %>
+                    <tr>
+                      <!-- Order ID -->
+                      <td class="order-id"><%= order.orderId %></td>
+
+                      <!-- Customer Name & Initial Avatar -->
+                      <td>
+                        <div class="cust">
+                          <div
+                            class="av"
+                            style="
+                              overflow: hidden;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                            "
+                          >
+                            <% if (order.customer && order.customer.avatar) { %>
+                            <img
+                              src="<%= order.customer.avatar %>"
+                              alt="Customer"
+                              style="
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                              "
+                            />
+                            <% } else { %> <%= order.customer &&
+                            order.customer.name ?
+                            order.customer.name.charAt(0).toUpperCase() : 'C' %>
+                            <% } %>
+                          </div>
+                          <%= order.customer && order.customer.name ?
+                          order.customer.name : 'Customer' %>
+                        </div>
+                      </td>
+
+                      <!-- Date (createdAt ) -->
+                      <td>
+                        <%= order.createdAt ? new
+                        Date(order.createdAt).toLocaleDateString('en-IN', { day:
+                        '2-digit', month: 'short', year: 'numeric' }) : 'N/A' %>
+                      </td>
+
+                      <!-- Items Count -->
+                      <td>
+                        <%= order.items ? order.items.reduce((acc, item) => acc
+                        + item.quantity, 0) : 1 %> items
+                      </td>
+
+                      <!-- Amount -->
+                      <td class="amt">
+                        ₹<%= order.totalAmount ?
+                        order.totalAmount.toLocaleString('en-IN') : 0 %>
+                      </td>
+
+                      <!-- Payment Method -->
+                      <td><%= order.paymentMethod || 'Online' %></td>
+
+                      <!-- Status -->
+                      <td>
+                        <span
+                          class="status <%= order.currentStatus ? order.currentStatus.toLowerCase().replace(/\s+/g, '-') : 'pending' %>"
+                        >
+                          <%= order.currentStatus || 'Processing' %>
+                        </span>
+                      </td>
+                    </tr>
+                    <% }) %> <% } else { %>
+                    <tr>
+                      <td
+                        colspan="7"
+                        style="text-align: center; color: var(--text-soft)"
+                      >
+                        No recent orders found
+                      </td>
+                    </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Low Stock Alerts</h3>
+
+                <span class="badge-count"
+                  ><%= typeof lowStockCount !== 'undefined' ? lowStockCount : 0
+                  %> items</span
+                >
+              </div>
+
+              <div class="low-stock-list">
+                <% if (typeof lowStockProducts !== 'undefined' &&
+                lowStockProducts.length > 0) { %> <%
+                lowStockProducts.forEach(product => { %>
+                <div
+                  class="stock-item"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 10px 0;
+                    border-bottom: 1px solid #edf2f7;
+                  "
+                >
+                  <!-- প্রোডাক্টের ছবি ও নাম -->
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <% if (product.thumbnail) { %>
+                    <img
+                      src="<%= product.thumbnail %>"
+                      alt="<%= product.name %>"
+                      style="
+                        width: 40px;
+                        height: 40px;
+                        object-fit: cover;
+                        border-radius: 6px;
+                      "
+                    />
+                    <% } %>
+                    <div>
+                      <h4
+                        style="
+                          margin: 0;
+                          font-size: 14px;
+                          font-weight: 600;
+                          color: #2d3748;
+                        "
+                      >
+                        <%= product.name %>
+                      </h4>
+                      <span style="font-size: 12px; color: #718096"
+                        ><%= product.sku || 'N/A' %></span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- (Stock Left) -->
+                  <div style="text-align: right">
+                    <span
+                      style="
+                        font-size: 13px;
+                        font-weight: bold;
+                        color: #e53e3e;
+                        background: #fff5f5;
+                        padding: 4px 8px;
+                        border-radius: 4px;
+                      "
+                    >
+                      <%= product.stock %> left
+                    </span>
+                  </div>
+                </div>
+                <% }) %> <% } else { %>
+                <p style="text-align: center; color: #718096; padding: 15px">
+                  No low stock items found
+                </p>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- SALES BY CATEGORY -->
+          <div
+            class="panel"
+            style="
+              padding: 24px;
+              background: #fff;
+              border-radius: 12px;
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+              margin-bottom: 24px;
+            "
+          >
+            <div
+              class="panel-head"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+              "
+            >
+              <div>
+                <h3
+                  style="
+                    margin: 0;
+                    font-size: 18px;
+                    font-weight: bold;
+                    color: #1a202c;
+                  "
+                >
+                  Sales by Category
+                </h3>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #718096">
+                  Revenue share across product categories this week
+                </p>
+              </div>
+              <span
+                class="dropdown-toggle"
+                style="
+                  background: #f7fafc;
+                  border: 1px solid #e2e8f0;
+                  padding: 6px 12px;
+                  border-radius: 6px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: #4a5568;
+                  cursor: pointer;
+                "
+                >This Week ▾</span
+              >
+            </div>
+
+            <div
+              class="category-grid"
+              style="
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+              "
+            >
+              <% if (typeof salesCategories !== 'undefined' &&
+              salesCategories.length > 0) { %> <% salesCategories.forEach(cat =>
+              { %>
+
+              <div
+                class="category-card"
+                style="
+                  background: #fff;
+                  padding: 14px;
+                  border-radius: 8px;
+                  border: 1px solid #edf2f7;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                      font-weight: 600;
+                      font-size: 14px;
+                      color: #2d3748;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 6px;
+                        overflow: hidden;
+                        background: #f1f5f9;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      <% if (cat.image) { %>
+                      <img
+                        src="<%= cat.image %>"
+                        alt="<%= cat.name %>"
+                        style="width: 100%; height: 100%; object-fit: cover"
+                      />
+                      <% } else { %>
+                      <span>📦</span>
+                      <% } %>
+                    </div>
+                    <span><%= cat.name %></span>
+                  </div>
+                  <span
+                    style="font-weight: bold; font-size: 14px; color: #1a202c"
+                    ><%= cat.val %>%</span
+                  >
+                </div>
+
+                <div
+                  style="
+                    width: 100%;
+                    background: #f1f5f9;
+                    height: 6px;
+                    border-radius: 3px;
+                    overflow: hidden;
+                  "
+                >
+                  <div
+                    style="
+                      width: <%= cat.val %>%;
+                      height: 100%;
+                      background: <%= cat.color %>;
+                      border-radius: 3px;
+                    "
+                  ></div>
+                </div>
+              </div>
+              <% }) %> <% } else { %>
+              <p
+                style="
+                  grid-column: span 3;
+                  text-align: center;
+                  color: #718096;
+                  padding: 15px;
+                "
+              >
+                No sales data for this week
+              </p>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="custom-tooltip"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const tooltip = document.getElementById("custom-tooltip");
+      document.querySelectorAll("[data-tooltip]").forEach((element) => {
+        element.addEventListener("mouseenter", (e) => {
+          tooltip.innerText = element.getAttribute("data-tooltip");
+          tooltip.style.display = "block";
+        });
+        element.addEventListener("mousemove", (e) => {
+          tooltip.style.left = e.clientX + 12 + "px";
+          tooltip.style.top = e.clientY + 12 + "px";
+        });
+        element.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+      });
+
+      const socket = io();
+      socket.on("productAdded", (newProduct) => {
+        const dot = document.getElementById("notifDot");
+        if (dot) dot.style.display = "block";
+        const countBadge = document.getElementById("notifCountBadge");
+        let currentCount = parseInt(countBadge.innerText) || 0;
+        countBadge.innerText = currentCount + 1;
+      });
+
+      function toggleDropdown(id) {
+        event.stopPropagation();
+        document
+          .querySelectorAll(".admin-dropdown, .notif-dropdown")
+          .forEach((el) => {
+            if (el.id !== id) el.classList.remove("show");
+          });
+        document.getElementById(id).classList.toggle("show");
+      }
+
+      window.onclick = function (event) {
+        if (
+          !event.target.closest(".admin-container") &&
+          !event.target.closest(".icon-btn")
+        ) {
+          document
+            .querySelectorAll(".admin-dropdown, .notif-dropdown")
+            .forEach((el) => {
+              el.classList.remove("show");
+            });
+        }
+      };
+    </script>
+  </body>
+</html>

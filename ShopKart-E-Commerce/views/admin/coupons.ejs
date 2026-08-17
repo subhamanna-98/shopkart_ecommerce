@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= locals.title || 'ShopKart Admin — Coupons' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1130;
+    --ink-2:#2A1B47;
+    --violet:#6E3AC9;
+    --violet-soft:#8B5FE0;
+    --marigold:#FFB238;
+    --marigold-deep:#E89A1C;
+    --rose:#FF4B72;
+    --teal-pop:#17B394;
+    --paper:#FAF9FC;
+    --paper-2:#F1EEF7;
+    --text:#1E1530;
+    --text-soft:#6B6180;
+    --line:#E4DFEE;
+    --white:#FFFFFF;
+    --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Manrope',sans-serif; background:var(--paper); color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+
+  .app{ display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100vh; }
+
+  /* ---- sidebar ---- */
+     .sidebar { 
+        background: var(--ink); 
+        color: #bba9de; 
+        padding: 26px 16px; 
+        position: sticky; 
+        top: 0; 
+        height: 100vh; 
+        overflow-y: auto; 
+      }
+      .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 21px; color: #fff; padding: 0 10px 28px; display: block; }
+      .logo span { color: var(--rose); }
+      .role-chip { margin: 0 10px 24px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; }
+      .role-chip .av { width: 32px; height: 32px; border-radius: 8px; background: var(--teal-pop); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+      .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+      .role-chip span { font-size: 10.5px; color: #9585b8; }
+      .nav-group { margin-bottom: 22px; }
+      .nav-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #5f5286; padding: 0 10px; margin-bottom: 9px; font-weight: 700; }
+      .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; color: #bba9de; }
+      .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+      .nav-item.active { background: var(--violet); color: #fff; }
+
+  /* ---- main ---- */
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--text-soft); font-weight:500; margin-top:2px;}
+
+  /* Admin Dropdown */
+  .admin-container { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; overflow:hidden;}
+  .admin-chip{ display:flex; align-items:center; gap:10px; }
+  .admin-chip b{ font-size:13px; display:block; text-align: left; }
+  .admin-chip span{ font-size:11px; color:var(--text-soft); text-align: left; }
+  
+  .content{ padding:30px; }
+
+  /* Coupon Specific Styles */
+  .grid-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; height: fit-content; }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .panel-head h3{ font-size:15px; font-weight:700; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; }
+  .form-control { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 9px; padding: 0 12px; font-size: 13px; background: var(--paper-2); outline: none; font-family: 'Manrope', sans-serif; }
+  .form-control:focus { border-color: var(--violet); background: #fff; }
+  
+  .btn { background: var(--violet); color: #fff; border: none; padding: 11px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; width: 100%; transition: background 0.2s; }
+  .btn:hover { background: var(--violet-soft); }
+
+  .table-wrap{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; padding:0 12px 12px; border-bottom:1px solid var(--line); }
+  td{ padding:14px 12px; border-bottom:1px solid var(--paper-2); font-size:13px; }
+  tr:last-child td{ border-bottom:none; }
+
+  .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+  .badge.active { background: #E9F9F3; color: var(--teal-pop); }
+  .badge.expired { background: #FFE9EE; color: var(--rose); }
+  
+  .action-btns { display: flex; gap: 8px; }
+  .del-btn { background: #FFE9EE; color: var(--rose); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 11px; }
+  .del-btn:hover { background: var(--rose); color: #fff; }
+
+  @media(max-width: 1000px) {
+    .grid-layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Flash Messages Support -->
+<%- include('../partials/messages') %>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item "
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item active"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+  <!-- Main Content Area -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Coupon Management</h1>
+        <div class="sub">Create and manage discount codes for your customers</div>
+      </div>
+      <div class="admin-container">
+        <div class="admin-chip">
+          <div class="avatar">
+            <% if (user && user.avatar && user.avatar !== '/uploads/default-avatar.png') { %>
+              <img src="<%= user.avatar %>" alt="<%= user.name %>" style="width: 100%; height: 100%; object-fit: cover;">
+            <% } else { %>
+              <%= user && user.name ? user.name.charAt(0).toUpperCase() : 'SA' %>
+            <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="grid-layout">
+        
+        <!-- Create Coupon Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Create New Coupon</h3>
+          </div>
+          <form action="/admin/coupon/create" method="POST">
+            <div class="form-group">
+              <label>Coupon Code</label>
+              <input type="text" name="code" class="form-control mono" placeholder="e.g. FESTIVE50" required style="text-transform: uppercase;">
+            </div>
+
+            <div class="form-group">
+              <label>Discount Type</label>
+              <select name="discountType" class="form-control" required>
+                <option value="percentage">Percentage (%)</option>
+                <option value="flat">Flat Amount (₹)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Discount Value</label>
+              <input type="number" name="discountValue" class="form-control mono" placeholder="e.g. 20 or 500" required min="1">
+            </div>
+
+            <div class="form-group">
+              <label>Min Purchase Amount (₹)</label>
+              <input type="number" name="minPurchaseAmount" class="form-control mono" placeholder="0 for no minimum" min="0" value="0">
+            </div>
+
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="date" name="expiresAt" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label>Usage Limit (Optional)</label>
+              <input type="number" name="usageLimit" class="form-control mono" placeholder="Total uses allowed" min="1">
+            </div>
+
+            <button type="submit" class="btn">Create Coupon</button>
+          </form>
+        </div>
+
+        <!-- Coupons List Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Active Coupons</h3>
+            <span class="filter" style="font-size: 12px; color: var(--text-soft); font-weight: 600;"><%= coupons ? coupons.length : 0 %> total</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Discount</th>
+                  <th>Min Buy</th>
+                  <th>Expires</th>
+                  <th>Used</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (coupons && coupons.length > 0) { %>
+                  <% coupons.forEach(coupon => { %>
+                    <tr>
+                      <td class="mono" style="font-weight: 700; color: var(--violet);"><%= coupon.code %></td>
+                      <td><%= coupon.discountType === 'percentage' ? coupon.discountValue + '%' : '₹' + coupon.discountValue %></td>
+                      <td class="mono">₹<%= coupon.minPurchaseAmount %></td>
+                      <td><%= new Date(coupon.expiresAt).toLocaleDateString('en-GB') %></td>
+                      <td class="mono"><%= coupon.usedCount %> <%= coupon.usageLimit ? '/ ' + coupon.usageLimit : '' %></td>
+                      <td>
+                        <% const isExpired = new Date() > new Date(coupon.expiresAt); %>
+                        <span class="badge <%= !isExpired && coupon.isActive ? 'active' : 'expired' %>">
+                          <%= isExpired ? 'Expired' : (coupon.isActive ? 'Active' : 'Inactive') %>
+                        </span>
+                      </td>
+                      <td>
+                        <div class="action-btns" style="display: flex; gap: 6px;">
+                          <!-- Edit Button -->
+                          <button type="button" class="edit-btn" onclick="openEditModal('<%= coupon._id %>', '<%= coupon.code %>', '<%= coupon.discountType %>', '<%= coupon.discountValue %>', '<%= coupon.minPurchaseAmount %>', '<%= coupon.expiresAt.toISOString().split("T")[0] %>', '<%= coupon.usageLimit %>', '<%= coupon.isActive %>')" style="background: #E8F0FE; color: #1A73E8; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 11px;">Edit</button>
+                          
+                          <!-- Delete Button -->
+                          <button type="button" class="del-btn" onclick="deleteCoupon('<%= coupon._id %>')">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  <% }) %>
+                <% } else { %>
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-soft); padding: 20px;">No coupons created yet</td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Coupon Modal -->
+<div id="editModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center;">
+  <div style="background: #fff; padding: 24px; border-radius: 14px; width: 400px; max-width: 90%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <h3 style="font-size: 16px; font-weight: 700;">Edit Coupon</h3>
+      <button type="button" onclick="closeEditModal()" style="background: none; border: none; font-size: 18px; cursor: pointer;">&times;</button>
+    </div>
+    
+    <form id="editForm" method="POST">
+  <input type="hidden" id="editCouponId">
+  
+  <div class="form-group" style="margin-bottom: 12px;">
+    <label style="font-size: 12px; font-weight: 600;">Coupon Code</label>
+    <input type="text" id="editCode" name="code" class="form-control mono" required style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;">
+  </div>
+
+  <div class="form-group" style="margin-bottom: 12px;">
+    <label style="font-size: 12px; font-weight: 600;">Discount Type</label>
+    <select id="editDiscountType" name="discountType" class="form-control" required style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;">
+      <option value="percentage">Percentage (%)</option>
+      <option value="flat">Flat Amount (₹)</option>
+    </select>
+  </div>
+
+  <div class="form-group" style="margin-bottom: 12px;">
+    <label style="font-size: 12px; font-weight: 600;">Discount Value</label>
+    <input type="number" id="editDiscountValue" name="discountValue" class="form-control mono" required style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;">
+  </div>
+
+  <div class="form-group" style="margin-bottom: 12px;">
+    <label style="font-size: 12px; font-weight: 600;">Min Purchase Amount</label>
+    <input type="number" id="editMinPurchase" name="minPurchaseAmount" class="form-control mono" style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;">
+  </div>
+
+  <div class="form-group" style="margin-bottom: 12px;">
+    <label style="font-size: 12px; font-weight: 600;">Expiry Date</label>
+    <input type="date" id="editExpiresAt" name="expiresAt" class="form-control" required style="width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;">
+  </div>
+
+  <div class="form-group" style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+    <input type="checkbox" id="editIsActive" name="isActive" value="on">
+    <label for="editIsActive" style="font-size: 12px; font-weight: 600; margin-bottom: 0;">Active Status</label>
+  </div>
+
+ 
+  <button type="submit" class="btn" style="width: 100%; padding: 10px; background: var(--violet); color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">Update Coupon</button>
+</form>
+  </div>
+</div>
+
+<script>
+ async function deleteCoupon(id) {
+    if (confirm('Are you sure you want to delete this coupon?')) {
+      try {
+        const response = await fetch(`/admin/coupon/delete/${id}`, {
+          method: 'DELETE'
+        });
+        const data = await response.json();
+        if (data.success) {
+          window.location.reload();
+        } else {
+          alert(data.message || 'Error deleting coupon');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Server error while deleting coupon');
+      }
+    }
+  }
+
+  function openEditModal(id, code, type, value, minBuy, expires, limit, isActive) {
+    document.getElementById('editModal').style.display = 'flex';
+    
+   
+    document.getElementById('editForm').action = `/admin/coupon/update/${id}`;
+
+    document.getElementById('editCouponId').value = id;
+    document.getElementById('editCode').value = code;
+    document.getElementById('editDiscountType').value = type;
+    document.getElementById('editDiscountValue').value = value;
+    document.getElementById('editMinPurchase').value = minBuy;
+    document.getElementById('editExpiresAt').value = expires;
+    document.getElementById('editIsActive').checked = (isActive === 'true');
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').style.display = 'none';
+  }
+
+  async function updateCoupon() {
+    const id = document.getElementById('editCouponId').value;
+    const code = document.getElementById('editCode').value;
+    const discountType = document.getElementById('editDiscountType').value;
+    const discountValue = document.getElementById('editDiscountValue').value;
+    const minPurchaseAmount = document.getElementById('editMinPurchase').value;
+    const expiresAt = document.getElementById('editExpiresAt').value;
+    const isActive = document.getElementById('editIsActive').checked ? 'on' : 'off';
+
+    try {
+      const response = await fetch(`/admin/coupon/update/${id}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ code, discountType, discountValue, minPurchaseAmount, expiresAt, isActive })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        window.location.reload();
+      } else {
+        alert(data.message || 'Error updating coupon');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Server error while updating coupon');
+    }
+  }
+</script>
+</body>
+</html>

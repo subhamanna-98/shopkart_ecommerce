@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart Admin — All Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1130; --violet:#6E3AC9; --marigold:#FFB238; --rose:#FF4B72; 
+    --teal-pop:#17B394; --paper:#FAF9FC; --paper-2:#F1EEF7;
+    --text:#1E1530; --text-soft:#6B6180; --line:#E4DFEE; --white:#FFFFFF; --sidebar-w:256px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  /* 🟢 Fix 1: Lock HTML and body height to full viewport */
+      html, body { 
+        font-family: "Manrope", sans-serif; 
+        background: var(--paper); 
+        color: var(--text);
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", monospace; }
+      a { text-decoration: none; color: inherit; }
+      
+      /* 🟢 Fix 2: App container takes exact 100vh viewport height */
+      .app { 
+        display: grid; 
+        grid-template-columns: var(--sidebar-w) 1fr; 
+        height: 100vh;
+        overflow: hidden;
+      }
+
+   .sidebar { 
+        background: var(--ink); 
+        color: #bba9de; 
+        padding: 26px 16px; 
+        position: sticky; 
+        top: 0; 
+        height: 100vh; 
+        overflow-y: auto; 
+      }
+      .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 21px; color: #fff; padding: 0 10px 28px; display: block; }
+      .logo span { color: var(--rose); }
+      .role-chip { margin: 0 10px 24px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; }
+      .role-chip .av { width: 32px; height: 32px; border-radius: 8px; background: var(--teal-pop); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+      .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+      .role-chip span { font-size: 10.5px; color: #9585b8; }
+      .nav-group { margin-bottom: 22px; }
+      .nav-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #5f5286; padding: 0 10px; margin-bottom: 9px; font-weight: 700; }
+      .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; color: #bba9de; }
+      .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+      .nav-item.active { background: var(--violet); color: #fff; }
+
+  .main{ display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:72px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 30px; position:sticky; top:0; z-index:10; }
+  .topbar h1{ font-size:19px; font-weight:700; }
+
+  .content{ padding:30px; }
+  .filter-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .filter-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text-soft); }
+  .filter-btn.active { background: var(--violet); color: #fff; border-color: var(--violet); }
+
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; }
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-soft); font-weight:700; padding:12px 14px; border-bottom:1px solid var(--line); }
+  td{ padding:14px; border-bottom:1px solid var(--paper-2); font-size:13px; }
+  tr:last-child td{ border-bottom:none; }
+  .amt{ font-family:'IBM Plex Mono'; font-weight:700; }
+  
+  .badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .badge.Processing { background: #EFE7FB; color: var(--violet); }
+  .badge.Delivered { background: #E9F9F3; color: var(--teal-pop); }
+  .badge.Cancelled { background: #FDE8EC; color: var(--rose); }
+  .badge.In-Transit { background: #FFF3DE; color: var(--marigold); }
+
+  .btn-view { background: var(--paper-2); padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; color: var(--violet); }
+  .btn-view:hover { background: var(--violet); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item "
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item active">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>Manage Orders</h1>
+    </div>
+
+    <div class="content">
+      <div class="filter-tabs">
+        <a href="/orders/admin/all" class="filter-btn <%= currentStatus === 'All' ? 'active' : '' %>">All Orders</a>
+        <a href="/orders/admin/all?status=Processing" class="filter-btn <%= currentStatus === 'Processing' ? 'active' : '' %>">Processing</a>
+        <a href="/orders/admin/all?status=In Transit" class="filter-btn <%= currentStatus === 'In Transit' ? 'active' : '' %>">In Transit</a>
+        <a href="/orders/admin/all?status=Delivered" class="filter-btn <%= currentStatus === 'Delivered' ? 'active' : '' %>">Delivered</a>
+        <a href="/orders/admin/all?status=Cancelled" class="filter-btn <%= currentStatus === 'Cancelled' ? 'active' : '' %>">Cancelled</a>
+      </div>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (orders && orders.length > 0) { %>
+              <% orders.forEach(order => { %>
+                <tr>
+                  <td><b>#<%= order.orderId %></b></td>
+                  <td><%= order.customer ? order.customer.name : 'N/A' %></td>
+                  <td><%= new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></td>
+                  <td class="amt">₹<%= order.totalAmount %></td>
+                  <td><%= order.paymentMethod %></td>
+                  <td><span class="badge <%= order.currentStatus.replace(/\s+/g, '-') %>"><%= order.currentStatus %></span></td>
+                  <td><a href="/orders/admin/details/<%= order._id %>" class="btn-view">View Details</a></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="7" style="text-align: center; color: var(--text-soft); padding: 30px;">No orders found.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+
+        <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+        <div class="pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 20px; padding-bottom: 10px;">
+          <% for(let i = 1; i <= totalPages; i++) { %>
+            <a href="/orders/admin/all?page=<%= i %>&status=<%= currentStatus !== 'All' ? currentStatus : '' %>" 
+               class="btn <%= currentPage === i ? 'btn-primary' : 'btn-outline-primary' %>"
+               style="padding: 6px 12px; border-radius: 4px; text-decoration: none; background: <%= currentPage === i ? '#ff4757' : '#f1f1f1' %>; color: <%= currentPage === i ? '#fff' : '#333' %>;">
+              <%= i %>
+            </a>
+          <% } %>
+        </div>
+      <% } %>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> — ShopKart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1b1130;
+        --violet: #6e3ac9;
+        --rose: #ff4b72;
+        --teal-pop: #17b394;
+        --paper: #faf9fc;
+        --paper-2: #f1eef7;
+        --text: #1e1530;
+        --text-soft: #6b6180;
+        --line: #e4dfee;
+        --white: #ffffff;
+        --sidebar-w: 256px;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      
+      /* 🟢 Fix 1: Lock HTML and body height to full viewport */
+      html, body { 
+        font-family: "Manrope", sans-serif; 
+        background: var(--paper); 
+        color: var(--text);
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", monospace; }
+      a { text-decoration: none; color: inherit; }
+      
+      /* 🟢 Fix 2: App container takes exact 100vh viewport height */
+      .app { 
+        display: grid; 
+        grid-template-columns: var(--sidebar-w) 1fr; 
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Sidebar */
+      .sidebar { 
+        background: var(--ink); 
+        color: #bba9de; 
+        padding: 26px 16px; 
+        position: sticky; 
+        top: 0; 
+        height: 100vh; 
+        overflow-y: auto; 
+      }
+      .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 21px; color: #fff; padding: 0 10px 28px; display: block; }
+      .logo span { color: var(--rose); }
+      .role-chip { margin: 0 10px 24px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; }
+      .role-chip .av { width: 32px; height: 32px; border-radius: 8px; background: var(--teal-pop); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+      .role-chip b { font-size: 12.5px; color: #fff; display: block; }
+      .role-chip span { font-size: 10.5px; color: #9585b8; }
+      .nav-group { margin-bottom: 22px; }
+      .nav-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #5f5286; padding: 0 10px; margin-bottom: 9px; font-weight: 700; }
+      .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; color: #bba9de; }
+      .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+      .nav-item.active { background: var(--violet); color: #fff; }
+
+      /* 🟢 Fix 3: Make main area scrollable independently while sidebar stays fixed */
+      .main { 
+        display: flex; 
+        flex-direction: column; 
+        min-width: 0; 
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .topbar { height: 72px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; position: sticky; top: 0; z-index: 10; flex-shrink: 0; }
+      .topbar h1 { font-size: 19px; font-weight: 700; }
+      .content { padding: 30px; }
+
+      /* Stats Overview Row */
+      .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+      .stat-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; }
+      .stat-card span { font-size: 12px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; }
+      .stat-card h2 { font-size: 24px; margin-top: 6px; }
+
+      /* Layout Card */
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+
+      /* Forms */
+      .form-control { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 12px; font-size: 13.5px; outline: none; background: var(--paper); }
+      .form-control:focus { border-color: var(--violet); background: #fff; }
+      .btn-submit { height: 42px; background: var(--violet); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0 20px; }
+
+      /* Search Bar */
+      .search-box { display: flex; gap: 10px; margin-bottom: 18px; }
+      .search-box input { flex: 1; }
+
+      /* Table */
+      table { width: 100%; border-collapse: collapse; }
+      th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); font-weight: 700; padding: 0 14px 12px; border-bottom: 1px solid var(--line); }
+      td { padding: 14px; border-bottom: 1px solid var(--paper-2); font-size: 13.5px; vertical-align: middle; }
+      .prod-img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--paper-2); border: 1px solid var(--line); }
+      
+      .status-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+      .status-badge.In-Stock { background: #e9f9f3; color: var(--teal-pop); }
+      .status-badge.Low-Stock { background: #fff8e6; color: #f59e0b; }
+      .status-badge.Out-of-Stock { background: #ffe9ee; color: var(--rose); }
+
+      .action-btn { background: var(--paper-2); border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .action-btn:hover { background: var(--line); }
+
+      /* Modal */
+      .modal { display: none; position: fixed; inset: 0; background: rgba(27, 17, 48, 0.5); z-index: 100; align-items: center; justify-content: center; }
+      .modal.open { display: flex; }
+      .modal-content { background: #fff; border-radius: 14px; width: 400px; padding: 24px; position: relative; }
+      .close-modal { position: absolute; top: 18px; right: 18px; font-size: 18px; cursor: pointer; border: none; background: none; color: var(--text-soft); }
+    </style>
+    
+  </head>
+  <body>
+    <!-- Flash Messages Partial -->
+    <%- include('../partials/messages') %>
+
+    <div class="app">
+      <!-- Sidebar -->
+       <aside class="sidebar">
+        <a href="/admin/dashboard" class="logo">Shop<span>Kart</span></a>
+
+        <div class="role-chip">
+          <div class="av">
+            <% if (user && user.avatar && user.avatar !==
+            '/uploads/default-avatar.png') { %>
+            <img
+              src="<%= user.avatar %>"
+              alt="<%= user.name %>"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+            <% } else { %> <%= user && user.name ?
+            user.name.charAt(0).toUpperCase() : 'SA' %> <% } %>
+          </div>
+          <div>
+            <b><%= user ? user.name : 'Subha Admin' %></b>
+            <span><%= user ? user.role : 'Super Admin' %></span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Overview</div>
+          <a href="/admin/dashboard" class="nav-item"
+            ><span class="ic">▦</span> Dashboard</a
+          >
+          <a href="/admin/reports" class="nav-item"
+            ><span class="ic">📊</span> Reports & Analytics</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Catalog</div>
+          <a href="/admin/products" class="nav-item"
+            ><span class="ic">📦</span> Products
+            <span class="count"><%= locals.totalProducts || '842' %></span></a
+          >
+          <a href="/admin/categories" class="nav-item"
+            ><span class="ic">🗂</span> Categories
+            <span class="count"
+              ><%= typeof totalCategories !== 'undefined' ? totalCategories : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/brands" class="nav-item"
+            ><span class="ic">🏷</span> Brands
+            <span class="count"
+              ><%= typeof totalBrands !== 'undefined' ? totalBrands : 0 %></span
+            ></a
+          >
+          <a href="/admin/inventory" class="nav-item active"
+            ><span class="ic">📉</span> Inventory
+            <span class="count"><%= locals.lowStockCount || '14' %></span></a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Sales</div>
+          <a href="/orders/admin/all" class="nav-item">
+            <span class="ic">🧾</span> Orders
+            <span class="count"><%= locals.totalOrders || '36' %></span>
+          </a>
+          <a href="/admin/customers" class="nav-item"
+            ><span class="ic">👥</span> Customers
+            <span class="count"
+              ><%= typeof totalCustomers !== 'undefined' ? totalCustomers : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/coupons" class="nav-item"
+            ><span class="ic">🎟</span> Coupons
+            <span class="count"
+              ><%= typeof totalCoupons !== 'undefined' ? totalCoupons : 0
+              %></span
+            >
+          </a>
+          <a href="/admin/offers" class="nav-item"
+            ><span class="ic">🔥</span> Offers
+          </a>
+          <a href="/reviews/admin/reviews" class="nav-item"
+            ><span class="ic">⭐</span> Reviews
+            <span class="count"
+              ><%= typeof totalReviews !== 'undefined' ? totalReviews : 0
+              %></span
+            >
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Content</div>
+          <a href="/admin/cms" class="nav-item"
+            ><span class="ic">🖼</span> Banners & CMS</a
+          >
+          <a href="/admin/subscribers" class="nav-item">
+            <span class="ic">📬</span> Subscribers <% if (typeof
+            totalSubscribers !== 'undefined' && totalSubscribers > 0) { %>
+            <span class="count new"><%= totalSubscribers %></span>
+            <% } %>
+          </a>
+          <a href="/admin/contact-messages" class="nav-item">
+            <span class="ic">✉</span> Contact Messages
+            <span class="count"
+              ><%= typeof totalContactMessages !== 'undefined' ?
+              totalContactMessages : 0 %></span
+            >
+          </a>
+          <a href="/admin/delivery-staff" class="nav-item"
+            ><span class="ic">🚚</span> Delivery Staff</a
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">System</div>
+          <a href="/admin/settings" class="nav-item"
+            ><span class="ic">⚙</span> Settings</a
+          >
+          <a href="/logout" class="nav-item"
+            ><span class="ic">↩</span> Logout</a
+          >
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="main">
+        <div class="topbar">
+          <h1>Inventory Management</h1>
+        </div>
+
+        <div class="content">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>Low Stock Items</span>
+              <h2 style="color: #f59e0b;"><%= lowStockCount %></h2>
+            </div>
+            <div class="stat-card">
+              <span>Out of Stock Items</span>
+              <h2 style="color: var(--rose);"><%= outOfStockCount %></h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <!-- Search & Filter Form -->
+            <form action="/admin/inventory" method="GET" class="search-box">
+              <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search inventory by product name..."
+                value="<%= searchQuery %>"
+              />
+              <button type="submit" class="btn-submit" style="width: 100px">
+                Search
+              </button>
+            </form>
+
+            <!-- Inventory Table -->
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product Name</th>
+                  <th>SKU</th>
+                  <th>Stock Quantity</th>
+                  <th>Status</th>
+                  <th>Warehouse</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <% if (products && products.length > 0) { %> 
+                  <% products.forEach(prod => { %>
+                  <tr id="prod-row-<%= prod._id %>">
+                    <td>
+                      <img
+                        src="<%= prod.image || prod.thumbnail || 'https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg' %>"
+                        class="prod-img"
+                        alt="<%= prod.name %>"
+                        onerror="this.src='https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg'"
+                      />
+                    </td>
+                    <td><b id="prod-name-<%= prod._id %>"><%= prod.name %></b></td>
+                    <td><code class="mono"><%= prod.sku || 'N/A' %></code></td>
+                    <td><span class="mono"><b id="prod-stock-<%= prod._id %>"><%= prod.stock %></b> units</span></td>
+                    <td>
+                      <span id="prod-badge-<%= prod._id %>" class="status-badge <%= prod.stockStatus ? prod.stockStatus.replace(/\s+/g, '-') : 'In-Stock' %>">
+                        <%= prod.stockStatus || 'In Stock' %>
+                      </span>
+                    </td>
+                    <td><span id="prod-warehouse-<%= prod._id %>"><%= prod.warehouseLocation || 'Main Warehouse' %></span></td>
+                    <td>
+                      <button
+                        class="action-btn"
+                        onclick="openStockModal('<%= prod._id %>', '<%= prod.name %>', '<%= prod.stock %>', '<%= prod.warehouseLocation || '' %>')"
+                      >
+                        Update Stock
+                      </button>
+                    </td>
+                  </tr>
+                  <% }); %> 
+                <% } else { %>
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-soft); padding: 30px;">
+                      No inventory items found.
+                    </td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Stock Modal -->
+    <div class="modal" id="stockModal">
+      <div class="modal-content">
+        <button class="close-modal" onclick="closeStockModal()">&times;</button>
+        <h3 style="margin-bottom: 16px">Update Stock Quantity</h3>
+        
+        <form id="stockForm" method="POST">
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-soft);">Product</label>
+            <input type="text" id="stockProdName" class="form-control" disabled style="background: var(--paper-2);" />
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-soft);">New Stock Quantity</label>
+            <input type="number" name="newStock" id="newStockQty" class="form-control" min="0" required />
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-soft);">Reason for Change</label>
+            <input type="text" name="reason" class="form-control" placeholder="e.g., Restock, Damaged, Correction" value="Manual Stock Update" />
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-soft);">Warehouse Name (Optional)</label>
+            <input type="text" name="warehouseName" id="warehouseNameInput" class="form-control" placeholder="e.g., Central Warehouse" />
+          </div>
+
+          <button type="submit" class="btn-submit" style="width: 100%;">Save Stock Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Socket.io Client Script for Live Updates -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+
+      socket.on("stockUpdated", (data) => {
+        const { productId, newStock, stockStatus } = data;
+        const stockEl = document.getElementById(`prod-stock-${productId}`);
+        const badgeEl = document.getElementById(`prod-badge-${productId}`);
+
+        if (stockEl && badgeEl) {
+          stockEl.textContent = newStock;
+          let formattedStatusClass = stockStatus ? stockStatus.replace(/\s+/g, '-') : 'In-Stock';
+          badgeEl.className = `status-badge ${formattedStatusClass}`;
+          badgeEl.textContent = stockStatus;
+        }
+      });
+
+      function openStockModal(id, name, stock, warehouse) {
+        document.getElementById("stockForm").action = `/admin/inventory/update/${id}`;
+        document.getElementById("stockProdName").value = name;
+        document.getElementById("newStockQty").value = stock;
+        document.getElementById("warehouseNameInput").value = warehouse;
+        document.getElementById("stockModal").classList.add("open");
+      }
+
+      function closeStockModal() {
+        document.getElementById("stockModal").classList.remove("open");
+      }
+    </script>
+  </body>
+</html>

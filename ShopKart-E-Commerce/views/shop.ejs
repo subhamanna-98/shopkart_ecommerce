@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title || "ShopKart — Shop All Products" %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!-- Toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-2:#132644; --navy-3:#1C3560;
+    --gold:#C99A3E; --gold-light:#E4BC6B; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+    --shadow-md:0 10px 30px rgba(11,26,51,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  /* Header Styles */
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .topbar{ background:var(--navy); color:#B9C4D6; font-size:12px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:36px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); flex-shrink:0; }
+  .logo span{ color:var(--coral); }
+  
+  .search-bar{ flex:1; max-width:540px; display:flex; align-items:center; border:1.5px solid var(--line); border-radius:10px; padding:0 6px 0 16px; height:44px; background:var(--paper-2); }
+  .search-bar input{ border:none; outline:none; background:transparent; flex:1; font-size:14px; }
+  .search-bar button{ background:var(--navy); color:#fff; border:none; height:33px; padding:0 16px; border-radius:7px; font-weight:600; font-size:13px; cursor:pointer; }
+  
+  .nav-actions{ display:flex; align-items:center; gap:28px; }
+  .nav-icon{ display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--text-soft); font-weight:600; cursor:pointer; position:relative;}
+  
+  /* Badge styling fix */
+  .nav-icon .badge{ position:absolute; top:-6px; right:-10px; background:var(--coral); color:#fff; font-size:10px; font-weight:700; min-width:18px; height:18px; padding:0 4px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  /* Page Head */
+  .page-head{ padding:26px 0 22px; border-bottom:1px solid var(--line); background:#fff; }
+  .crumb{ font-size:12.5px; color:var(--text-soft); margin-bottom:10px; }
+  .crumb span{ color:var(--navy); font-weight:600; }
+  .page-head h1{ font-size:26px; color:var(--navy); }
+  .result-count{ font-size:13px; color:var(--text-soft); margin-top:4px; }
+
+  /* Shop Layout */
+  .shop-layout{ display:grid; grid-template-columns:260px 1fr; gap:32px; padding:32px 0 80px; }
+  .filters{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; align-self:start; position:sticky; top:96px; }
+  .filter-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .filter-head h3{ font-size:14px; font-weight:700; color:var(--navy); }
+  .clear-link{ font-size:11.5px; color:var(--coral); font-weight:600; cursor:pointer;}
+  .filter-group{ padding:18px 0; border-bottom:1px solid var(--line); }
+  .filter-group:last-child{ border-bottom:none; }
+  .filter-group h4{ font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text); margin-bottom:14px;}
+  .check-row{ display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:13.5px; color:var(--text-soft); cursor:pointer;}
+  .check-row input{ width:16px; height:16px; accent-color:var(--navy); cursor:pointer;}
+  .price-range{ display:flex; align-items:center; gap:10px; }
+  .price-range input[type=number]{ width:100%; border:1.5px solid var(--line); border-radius:7px; padding:8px 10px; font-size:13px; font-family:'IBM Plex Mono'; }
+  .filter-apply{ width:100%; background:var(--navy); color:#fff; border:none; padding:12px; border-radius:9px; font-weight:700; font-size:13.5px; cursor:pointer; margin-top:6px;}
+
+  /* Toolbar */
+  .toolbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+  .sort-select{ display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-soft); }
+  .sort-select select{ border:1.5px solid var(--line); border-radius:8px; padding:9px 14px; font-family:'Inter'; font-size:13px; font-weight:600; color:var(--navy); background:#fff; cursor:pointer;}
+
+  /* Product Grid */
+  .prod-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .prod-card{ background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:.2s; position:relative; }
+  .prod-card:hover{ box-shadow:var(--shadow-md); transform:translateY(-5px); border-color:transparent; }
+  
+  .prod-img{ height:210px; position:relative; background:#f8f9fa; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .prod-card:hover .prod-img img { transform: scale(1.05); }
+  
+  .prod-badge{ position:absolute; top:14px; left:14px; background:var(--coral); color:#fff; font-size:11px; font-weight:700; padding:6px 12px; border-radius:20px; z-index:2;}
+  .prod-badge.new{ background:var(--sage); }
+  .wish{ position:absolute; top:12px; right:12px; width:33px; height:33px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--text-soft); box-shadow:0 3px 10px rgba(0,0,0,0.12); cursor:pointer; z-index:2; font-size:14px;}
+  
+  .prod-body{ padding:18px; }
+  .prod-cat{ font-size:11px; color:var(--text-soft); text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-bottom:7px; }
+  .prod-name{ font-size:15px; font-weight:700; margin-bottom:9px; color:var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+  
+  .stars{ color:var(--gold); font-size:12px; margin-bottom:12px; }
+  .stars span{ color:var(--text-soft); margin-left:5px; font-weight:600;}
+  
+  .price-row{ display:flex; align-items:baseline; gap:9px; margin-bottom:15px;}
+  .price-row .now{ font-family:'IBM Plex Mono'; font-weight:600; color:var(--navy); font-size:16.5px;}
+  .price-row .old{ font-family:'IBM Plex Mono'; font-size:12px; color:#B4B0A5; text-decoration:line-through;}
+  
+  .add-btn{ width:100%; background:var(--paper-2); color:var(--navy); border:none; font-weight:700; font-size:13px; padding:10px; border-radius:9px; cursor:pointer; transition:.18s; }
+  .add-btn:hover{ background:var(--navy); color:#fff; }
+
+  /* Pagination */
+  .pagination{ display:flex; justify-content:center; align-items:center; gap:8px; margin-top:44px; }
+  .pg{ width:38px; height:38px; border-radius:9px; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--text-soft); cursor:pointer;}
+  .pg.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  @media(max-width:1000px){
+    .shop-layout{ grid-template-columns:1fr; }
+    .filters{ position:static; }
+    .prod-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Free delivery on orders above ₹499 · Track your order anytime</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/admin/products/shop" class="logo">Shop<span>Kart</span></a>
+      
+      <!-- Search Form -->
+      <form action="/admin/products/shop" method="GET" class="search-bar">
+        <input type="text" name="search" placeholder="Search for products, brands and categories" value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="nav-actions">
+        <!-- Wishlist -->
+        <a href="/wishlist" class="nav-icon">
+          <span class="ic" style="font-size:18px;">♡</span>
+          <span>Wishlist</span>
+          <% if (locals.user && typeof wishlistCount !== 'undefined' && wishlistCount > 0) { %>
+            <span class="badge"><%= wishlistCount %></span>
+          <% } %>
+        </a>
+
+        <!-- User Account / Profile with Dropdown -->
+        <div class="nav-icon" style="position: relative;">
+          <% if (locals.user) { %>
+            <div class="user-dropdown-toggle" onclick="toggleUserDropdown(event)" style="display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center;">
+              <img src="<%= user.avatar || '/uploads/default-avatar.png' %>" alt="User" width="36" height="36" style="object-fit: cover; border-radius: 50%; border: 1px solid #ddd; margin-bottom: 2px;" />
+              <span style="font-size: 11px; font-weight: 600; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= user.name ? user.name.split(' ')[0] : 'Account' %></span>
+            </div>
+
+            <div id="userDropdownMenu" style="display: none; position: absolute; right: 0; top: 50px; background: #fff; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15); border-radius: 8px; width: 140px; z-index: 1000; overflow: hidden;">
+              <a href="/account" style="display: block; padding: 10px 14px; color: #333; text-decoration: none; font-size: 13px; border-bottom: 1px solid #eee;">My Account</a>
+              <a href="/logout" style="display: block; padding: 10px 14px; color: #e74c3c; text-decoration: none; font-size: 13px;">Logout</a>
+            </div>
+          <% } else { %>
+            <a href="/login" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; text-align: center;">
+              <span class="ic" style="font-size: 18px; margin-bottom: 2px">👤</span>
+              <div style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                <span style="color: var(--text-soft); font-weight: 700; font-size: 11px">Login</span>
+                <span style="color: var(--line); font-size: 11px">/</span>
+                <span style="color: var(--navy); font-weight: 700; font-size: 11px">Register</span>
+              </div>
+            </a>
+          <% } %>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="nav-icon">
+          <span class="ic" style="font-size:18px;">🛒</span>
+          <span>Cart</span>
+          <% if (locals.user && typeof cartCount !== 'undefined' && cartCount > 0) { %>
+            <span class="badge"><%= cartCount %></span>
+          <% } %>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="/">Home</a> / <span>All Products</span></div>
+    <h1>All Products</h1>
+    <div class="result-count">Showing total <b><%= typeof totalProducts !== 'undefined' ? totalProducts : 0 %></b> products</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shop-layout">
+
+    <!-- Filters Sidebar Form -->
+    <aside class="filters">
+      <form action="/admin/products/shop" method="GET">
+        <div class="filter-head">
+          <h3>Filters</h3>
+          <a href="/admin/products/shop" class="clear-link">Clear all</a>
+        </div>
+
+        <!-- Dynamic Categories -->
+        <div class="filter-group">
+          <h4>Category</h4>
+          <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+            <% categories.forEach(cat => { %>
+              <label class="check-row">
+                <input type="checkbox" name="category" value="<%= cat._id %>" 
+                  <%= typeof query !== 'undefined' && query.category && (query.category === cat._id.toString() || (Array.isArray(query.category) && query.category.includes(cat._id.toString()))) ? 'checked' : '' %>>
+                <%= cat.name %>
+              </label>
+            <% }) %>
+          <% } else { %>
+            <p style="font-size:12px; color:var(--text-soft);">No categories found</p>
+          <% } %>
+        </div>
+
+        <!-- Price Range -->
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="number" name="minPrice" placeholder="₹ Min" value="<%= typeof query !== 'undefined' ? query.minPrice || '' : '' %>">
+            <span style="color:var(--text-soft);">–</span>
+            <input type="number" name="maxPrice" placeholder="₹ Max" value="<%= typeof query !== 'undefined' ? query.maxPrice || '' : '' %>">
+          </div>
+        </div>
+
+        <!-- Dynamic Brands -->
+        <div class="filter-group">
+          <h4>Brand</h4>
+          <% if (typeof brands !== 'undefined' && brands.length > 0) { %>
+            <% brands.forEach(brand => { %>
+              <label class="check-row">
+                <input type="checkbox" name="brand" value="<%= brand._id %>"
+                  <%= typeof query !== 'undefined' && query.brand && (query.brand === brand._id.toString() || (Array.isArray(query.brand) && query.brand.includes(brand._id.toString()))) ? 'checked' : '' %>>
+                <%= brand.name %>
+              </label>
+            <% }) %>
+          <% } else { %>
+            <p style="font-size:12px; color:var(--text-soft);">No brands found</p>
+          <% } %>
+        </div>
+
+        <!-- Availability Filter -->
+        <div class="filter-group">
+          <h4>Availability</h4>
+          <label class="check-row">
+            <input type="checkbox" name="inStock" value="true" <%= typeof query !== 'undefined' && query.inStock === 'true' ? 'checked' : '' %>> 
+            In Stock Only
+          </label>
+        </div>
+
+        <button type="submit" class="filter-apply">Apply Filters</button>
+      </form>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <div></div>
+        <div style="display:flex; align-items:center;">
+          <div class="sort-select">
+            Sort by:
+            <select onchange="location.href=this.value">
+              <option value="/admin/products/shop?sort=newest" <%= typeof query !== 'undefined' && query.sort === 'newest' ? 'selected' : '' %>>Newest First</option>
+              <option value="/admin/products/shop?sort=price-low" <%= typeof query !== 'undefined' && query.sort === 'price-low' ? 'selected' : '' %>>Price: Low to High</option>
+              <option value="/admin/products/shop?sort=price-high" <%= typeof query !== 'undefined' && query.sort === 'price-high' ? 'selected' : '' %>>Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div class="prod-grid">
+        <% if (typeof products !== 'undefined' && products.length > 0) { %>
+          <% products.forEach(product => { %>
+            <div class="prod-card">
+              <div class="prod-img">
+                <% if (product.salePrice && product.salePrice > 0 && product.price > product.salePrice) { %>
+                  <% const discount = Math.round(((product.price - product.salePrice) / product.price) * 100); %>
+                  <span class="prod-badge">-<%= discount %>%</span>
+                <% } else if (product.isNewArrival) { %>
+                  <span class="prod-badge new">NEW</span>
+                <% } %>
+                
+                <span class="wish" onclick="toggleWishlist('<%= product._id %>')">♡</span>
+                
+                <% if (product.images && product.images.length > 0) { %>
+                  <img src="<%= product.images[0] %>" alt="<%= product.name %>">
+                <% } else if (product.thumbnail) { %>
+                  <img src="<%= product.thumbnail %>" alt="<%= product.name %>">
+                <% } else { %>
+                  <span style="font-size:36px;">📦</span>
+                <% } %>
+              </div>
+              
+              <div class="prod-body">
+                <div class="prod-cat"><%= product.category ? product.category.name : 'General' %></div>
+                <div class="prod-name" title="<%= product.name %>">
+                  <a href="/admin/products/details/<%= product._id %>"><%= product.name %></a>
+                </div>
+                
+                <div class="stars">★★★★☆ <span>(4.5)</span></div>
+                
+                <div class="price-row">
+                  <% if (product.salePrice && product.salePrice > 0) { %>
+                    <span class="now">₹<%= product.salePrice %></span>
+                    <span class="old">₹<%= product.price %></span>
+                  <% } else { %>
+                    <span class="now">₹<%= product.price %></span>
+                  <% } %>
+                </div>
+
+                <!-- Add to Cart Form / Button -->
+                <button type="button" onclick="addToCart('<%= product._id %>')" class="add-btn">Add to Cart</button>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div style="grid-column: span 3; text-align: center; padding: 60px; color: var(--text-soft);">
+            <h3>No products found matching your criteria.</h3>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Pagination Links -->
+      <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+        <div class="pagination">
+          <% for(let i=1; i<=totalPages; i++) { %>
+            <a href="/admin/products/shop?page=<%= i %>" class="pg <%= typeof currentPage !== 'undefined' && currentPage === i ? 'active' : '' %>"><%= i %></a>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</div>
+
+<%- include('./partials/chatbot') %>
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script>
+  // User Profile Dropdown Toggle
+  function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const menu = document.getElementById('userDropdownMenu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  window.addEventListener('click', () => {
+    const menu = document.getElementById('userDropdownMenu');
+    if (menu) menu.style.display = 'none';
+  });
+
+  // Toast notification helper
+  function showToast(message, type = 'success') {
+    Toastify({
+      text: message,
+      duration: 3000,
+      close: true,
+      gravity: "top",
+      position: "right",
+      backgroundColor: type === 'success' ? "#3E8E6F" : "#E85D4E",
+      stopOnFocus: true
+    }).showToast();
+  }
+
+  // Wishlist Toggle
+  function toggleWishlist(productId) {
+    fetch('/wishlist/toggle', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message, 'success');
+        setTimeout(() => location.reload(), 1000);
+      } else {
+        showToast("Please login first to use wishlist!", "error");
+        setTimeout(() => location.href = '/login', 1000);
+      }
+    }).catch(err => console.error(err));
+  }
+
+  // Add to Cart via AJAX with Toastify
+  function addToCart(productId) {
+    fetch('/cart/add', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ productId, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success) {
+        showToast(data.message || "Product added to cart!", "success");
+        setTimeout(() => location.reload(), 1000); // Reload to update cart badge count
+      } else {
+        showToast(data.message || "Please login first!", "error");
+        if(data.message && data.message.toLowerCase().includes('login')) {
+          setTimeout(() => location.href = '/login', 1000);
+        }
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      showToast("Something went wrong!", "error");
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3099 @@
+{
+  "info": {
+    "_postman_id": "a271de31-d742-43b0-a0f0-f0ca23b9393f",
+    "name": "SHOPKART-ECOMMERCE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53357715",
+    "_collection_link": "https://go.postman.co/collection/53357715-a271de31-d742-43b0-a0f0-f0ca23b9393f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "ADMIN-DELIVARY-MANG",
+          "item": []
+        },
+        {
+          "name": "http://localhost:3008/api/register",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "jhon deo",
+                  "type": "text",
+                  "uuid": "9ef9eb23-c3d5-46aa-9820-581490c3b217"
+                },
+                {
+                  "key": "email",
+                  "value": "jhon1@yopmail.com\n",
+                  "type": "text",
+                  "uuid": "029a6310-3a82-4793-8d27-0eaf07a3be09"
+                },
+                {
+                  "key": "phone",
+                  "value": "8901253478",
+                  "type": "text",
+                  "uuid": "40c2051b-cf95-4bf4-896d-a9d72262c86e"
+                },
+                {
+                  "key": "password",
+                  "value": "jhon@123",
+                  "type": "text",
+                  "uuid": "d7b8023a-66f8-4d79-ac01-ae08805022f4"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "uuid": "fe3f7358-deae-4307-a891-42ec033f0558",
+                  "src": "/C:/Users/subha/Downloads/photo-1445205170230-053b83016050.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/verify-otp",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"jhon1@yopmail.com\",\r\n    \"otp\": \"898411\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/verify-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "verify-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/forgot-password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"jhon1@yopmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/forgot-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/reset-password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"jhon1@yopmail.com\",\r\n  \"otp\": \"755338\",\r\n  \"newPassword\": \"jhon@1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin1@yopmail.com\",\r\n  \"password\": \"Admin@1234\",\r\n  \"remember\": \"on\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"inventory1@yopmail.com\",\r\n  \"password\": \"Inventory@1234\",\r\n  \"remember\": \"on\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/api/login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"email\": \"jhon1@yopmail.com\",\r\n     \"password\": \"jhon@1234\",\r\n     \"remember\": \"on\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "InVENTORY-CATEGORY",
+      "item": [
+        {
+          "name": "http://localhost:3008/admin/categories",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_08ye}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Electronics & Gadgets1",
+                  "type": "text",
+                  "uuid": "0caf0fdd-3a8a-4375-80df-3a5cec0f423e"
+                },
+                {
+                  "key": "status",
+                  "value": "Inactive",
+                  "type": "text",
+                  "uuid": "48598783-2020-4539-84a2-90c9af8f0eb0"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "2c4c2dfb-16fe-465c-b383-efbcce3448a9",
+                  "src": "/C:/Users/subha/Downloads/electronic.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/categories",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/categories/6a61f87180e21b3792020f93",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_08ye}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Smart Eletronic",
+                  "type": "text",
+                  "uuid": "8658670a-851d-4aa8-8fe9-6810dc05094d"
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "type": "text",
+                  "uuid": "7c48f9eb-6928-411a-ae58-633433a434e3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/categories/6a61f87180e21b3792020f93",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "categories",
+                "6a61f87180e21b3792020f93"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/categories/6a61f87180e21b3792020f93",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_08ye}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/categories/6a61f87180e21b3792020f93",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "categories",
+                "6a61f87180e21b3792020f93"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "INVENTORY-BRAND",
+      "item": [
+        {
+          "name": "http://localhost:3008/admin/brands",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0afs}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Nike",
+                  "type": "text",
+                  "uuid": "f4e32c69-271b-4edb-a0eb-86cf08fc7d72"
+                },
+                {
+                  "key": "status",
+                  "value": "Inactive",
+                  "type": "text",
+                  "uuid": "e0dbf66d-9cca-481c-9ea4-11a68c164f18"
+                },
+                {
+                  "key": "logo",
+                  "type": "file",
+                  "uuid": "d9d01152-98c6-40b3-b5f5-0f137e673719",
+                  "src": "/C:/Users/subha/Downloads/zara-fashion.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/brands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/brands",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0afs}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/brands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/brands/6a620d5529d9c5dbb7892158",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0afs}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Nike Sportswear\",\r\n  \"status\": \"Active\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/brands/6a620d5529d9c5dbb7892158",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "brands",
+                "6a620d5529d9c5dbb7892158"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/brands/6a620c7b29d9c5dbb7892157",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0afs}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/brands/6a620c7b29d9c5dbb7892157",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "brands",
+                "6a620c7b29d9c5dbb7892157"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "INVENTORY-PRODUCT",
+      "item": [
+        {
+          "name": "Superadmin",
+          "item": [
+            {
+              "name": "http://localhost:3008/admin/products/6a62ddf9b48b84f50c5e2c5e",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3008/admin/products/6a62ddf9b48b84f50c5e2c5e",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "products",
+                    "6a62ddf9b48b84f50c5e2c5e"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "http://localhost:3008/admin/products",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0ja7}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Cotton Casual Shirt (M)",
+                  "type": "text",
+                  "uuid": "0f96c9db-ad85-432b-b9ea-1523d4e389b7"
+                },
+                {
+                  "key": "sku",
+                  "value": "SK-FA-3310",
+                  "type": "text",
+                  "uuid": "78896625-afba-4022-86f8-646618c9f045"
+                },
+                {
+                  "key": "description",
+                  "value": "High performance ",
+                  "type": "text",
+                  "uuid": "589a1dcd-b7b0-40ea-b1dc-f2bf242b1bab"
+                },
+                {
+                  "key": "price",
+                  "value": "500",
+                  "type": "text",
+                  "uuid": "f8e26790-dff7-461d-bf7a-2bbc009d9ce1"
+                },
+                {
+                  "key": "stock",
+                  "value": "25",
+                  "type": "text",
+                  "uuid": "a8aa85f0-d16c-4589-af6a-25dfc813abd9"
+                },
+                {
+                  "key": "category",
+                  "value": "6a61f459fd75600ea679a829",
+                  "type": "text",
+                  "uuid": "125b1ccd-3054-4106-b5eb-8c15ccccfdc7"
+                },
+                {
+                  "key": "brand",
+                  "value": "6a62d5f7fa30ab3a56cfcbfe",
+                  "type": "text",
+                  "uuid": "6b141790-64ee-41f7-a80e-76a974ecc201"
+                },
+                {
+                  "key": "stockStatus",
+                  "value": "In Stock",
+                  "type": "text",
+                  "uuid": "afb74ebf-454b-46ef-85a0-9c065e4942c4"
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "type": "text",
+                  "uuid": "452a41c7-e09e-4459-99c9-bdc39b6f3fe2"
+                },
+                {
+                  "key": "isFeatured",
+                  "value": "true",
+                  "type": "text",
+                  "uuid": "7bd8ff53-5ef4-4c57-86d1-b8ed5bd3e2fc"
+                },
+                {
+                  "key": "isTrending",
+                  "value": "false",
+                  "type": "text",
+                  "uuid": "59efa49f-5272-4d1e-90b7-c460913a4fbb"
+                },
+                {
+                  "key": "isNewArrival",
+                  "value": "true",
+                  "type": "text",
+                  "uuid": "ea1ade19-9228-44f9-8e5d-18fa63403059"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "uuid": "66393234-af19-4ce0-ae1d-cce7c999db81",
+                  "src": "/C:/Users/subha/Downloads/shirt.webp"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "uuid": "0dcaa358-5e81-47d4-be98-eaf4d813849a",
+                  "src": "/C:/Users/subha/Downloads/shirt-1.webp"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/products",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0ja7}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/products/6a62ddf9b48b84f50c5e2c5e",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0ja7}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "uuid": "ba328179-6f26-4238-ba6f-cc5aed69851c",
+                  "src": "/C:/Users/subha/Downloads/shirt-3.webp"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/products/6a62ddf9b48b84f50c5e2c5e",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "products",
+                "6a62ddf9b48b84f50c5e2c5e"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "INVENTORY-STOCK",
+      "item": [
+        {
+          "name": "http://localhost:3008/admin/inventory",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0qoi}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/inventory",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "inventory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/inventory/update/6a62ddf9b48b84f50c5e2c5e",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0qoi}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"newStock\": 5,\r\n    \"reason\":\"Restock from supplier\",\r\n    \"warehouseName\":\"Main Warehouse\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/inventory/update/6a62ddf9b48b84f50c5e2c5e",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "inventory",
+                "update",
+                "6a62ddf9b48b84f50c5e2c5e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/inventory/history",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0tro}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/inventory/history",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "inventory",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SUPER-ADMIN-COUPON",
+      "item": [
+        {
+          "name": "CUSTER-APPLY-COUPON",
+          "item": []
+        },
+        {
+          "name": "http://localhost:3008/admin/coupon/create",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0a6y}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"code\": \"UAVE50\",\r\n  \"discountType\": \"flat\",\r\n  \"discountValue\": 20,\r\n  \"minPurchaseAmount\": 500,\r\n  \"expiresAt\": \"2026-12-31\",\r\n  \"usageLimit\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/coupon/create",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "coupon",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/coupons",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_13wz}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/coupons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "coupons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/coupon/update/6a644e026392bad5dca74389",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_0a6y}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"code\": \"UAVE50\",\r\n  \"discountType\": \"flat\",\r\n  \"discountValue\": 50,\r\n  \"minPurchaseAmount\": 500,\r\n  \"expiresAt\": \"2026-12-31\",\r\n  \"usageLimit\": 12,\r\n  \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/coupon/update/6a644e026392bad5dca74389",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "coupon",
+                "update",
+                "6a644e026392bad5dca74389"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/coupon/delete/6a6448d238e8e6e7a6fe7cf0",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3008/admin/coupon/delete/6a6448d238e8e6e7a6fe7cf0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "coupon",
+                "delete",
+                "6a6448d238e8e6e7a6fe7cf0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SUPER-ADMIN-OFFER",
+      "item": [
+        {
+          "name": "http://localhost:3008/admin/offers",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1811}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/offers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "offers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/offer/create",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1811}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Summer Flash Sale\",\r\n  \"offerType\": \"Flash Sale\",\r\n  \"discountType\": \"percentage\",\r\n  \"discountValue\": \"25\",\r\n  \"applicableOn\": \"all\",\r\n  \"targetId\": \"\",\r\n  \"startDate\": \"2026-07-26\",\r\n  \"endDate\": \"2026-08-05\",\r\n  \"isActive\": \"on\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/offer/create",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "offer",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/offer/update/6a65e74f87691fce26a6ee86",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1811}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \" Summer Flash Sale\",\r\n  \"offerType\": \"Brand Offer\",\r\n  \"discountType\": \"percentage\",\r\n  \"discountValue\": \"25\",\r\n  \"applicableOn\": \"all\",\r\n  \"targetId\": \"\",\r\n  \"startDate\": \"2026-07-26\",\r\n  \"endDate\": \"2026-08-05\",\r\n  \"isActive\": \"on\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/offer/update/6a65e74f87691fce26a6ee86",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "offer",
+                "update",
+                "6a65e74f87691fce26a6ee86"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/offer/delete/6a65e74f87691fce26a6ee86",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/offer/delete/6a65e74f87691fce26a6ee86",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "offer",
+                "delete",
+                "6a65e74f87691fce26a6ee86"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SUPER-ADIM-REVIEW(customer)",
+      "item": [
+        {
+          "name": "ADMIN-APPROVE",
+          "item": [
+            {
+              "name": "http://localhost:3008/reviews/admin/approve/6a65ff32204e97fa186e32c8",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0h1a}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/reviews/admin/approve/6a65ff32204e97fa186e32c8",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "reviews",
+                    "admin",
+                    "approve",
+                    "6a65ff32204e97fa186e32c8"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/reviews/admin/delete/6a65fa7128fff4e835babeaf",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{json_web_token_11ff}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3008/reviews/admin/delete/6a65fa7128fff4e835babeaf",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "reviews",
+                    "admin",
+                    "delete",
+                    "6a65fa7128fff4e835babeaf"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "http://localhost:3008/reviews/add",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_15w5}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6a638ce2e582f0b296f693d9\",\r\n  \"rating\": 5,\r\n  \"title\": \"Amazing Product!\",\r\n  \"comment\": \"I really loved this product. Quality is super good.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/reviews/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "reviews",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/reviews/edit/6a65ff32204e97fa186e32c8",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0ogk}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6a638ce2e582f0b296f693d9\",\r\n  \"rating\": 1,\r\n  \"title\": \"Amazing Product!\",\r\n  \"comment\": \"I really loved this product. Quality is super good.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/reviews/edit/6a65ff32204e97fa186e32c8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "reviews",
+                "edit",
+                "6a65ff32204e97fa186e32c8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/reviews/delete/6a65ff32204e97fa186e32c8",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0it0}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/reviews/delete/6a65ff32204e97fa186e32c8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "reviews",
+                "delete",
+                "6a65ff32204e97fa186e32c8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/reviews/report/6a65fd6028fff4e835babeb0",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0hgp}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/reviews/report/6a65fd6028fff4e835babeb0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "reviews",
+                "report",
+                "6a65fd6028fff4e835babeb0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ADMIN(BANNER&CMS)",
+      "item": [
+        {
+          "name": "STATIC-PAGE(ADMIN)",
+          "item": [
+            {
+              "name": "http://localhost:3008/admin/static-pages/create",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0du9}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Contact Us\",\r\n  \"slug\": \"contact-us\",\r\n  \"pageKey\": \"contact_us\",\r\n  \"status\": \"Published\",\r\n  \"group\": \"Company\",\r\n  \"content\": \"<h2>Get in Touch</h2><p>Have questions or feedback? We are here to help!</p>\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/static-pages/create",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "static-pages",
+                    "create"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/static-pages",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3008/admin/static-pages",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "static-pages"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/static-pages/update/6a6833dbcdf2cdc55f0a8ff3",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0du9}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Contact Us\",\r\n  \"slug\": \"contact-us\",\r\n  \"pageKey\": \"contact_us\",\r\n  \"status\": \"Published\",\r\n  \"group\": \"Company\",\r\n  \"content\": \"<h2>Get in Touch</h2><p>Have questions or feedback? We are here to help!</p>\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/static-pages/update/6a6833dbcdf2cdc55f0a8ff3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "static-pages",
+                    "update",
+                    "6a6833dbcdf2cdc55f0a8ff3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/static-pages/delete/6a6833dbcdf2cdc55f0a8ff3",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3008/admin/static-pages/delete/6a6833dbcdf2cdc55f0a8ff3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "static-pages",
+                    "delete",
+                    "6a6833dbcdf2cdc55f0a8ff3"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "CONTACT-CUSTOMAR",
+          "item": [
+            {
+              "name": "http://localhost:3008/api/contact",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0za0}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Tanvir Ahmed\",\r\n  \"email\": \"tanvir@example.com\",\r\n  \"phone\": \"+8801712345678\",\r\n  \"subject\": \"Order Issue\",\r\n  \"message\": \"My order has not arrived yet. Please check and update.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/api/contact",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "api",
+                    "contact"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "ADMIN-GET-ALL-CUSTOMAR",
+          "item": [
+            {
+              "name": "http://localhost:3008/admin/contact-messages",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0mi4}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3008/admin/contact-messages",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "contact-messages"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "http://localhost:3008/admin/banners/create",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1bvs}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "bannerType",
+                  "value": "Advertisement Banner",
+                  "type": "text",
+                  "uuid": "a46d4a43-8d1d-4d9c-a150-82fe77c22487"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "4e8b68fa-da7d-410f-bb8f-ad1fafbc9be9",
+                  "src": "/C:/Users/subha/Downloads/ika-home.jpg"
+                },
+                {
+                  "key": "title",
+                  "value": "Festive Sale",
+                  "type": "text",
+                  "uuid": "651cee40-2823-4401-bed8-d249be8b6429"
+                },
+                {
+                  "key": "subtitle",
+                  "value": "Up to 50% off on all items",
+                  "type": "text",
+                  "uuid": "c5c8bad5-9897-435d-9842-e1059da018ed"
+                },
+                {
+                  "key": "link",
+                  "value": "/deals",
+                  "type": "text",
+                  "uuid": "0ffb1b75-9a7e-4f92-8565-605453a36cf9"
+                },
+                {
+                  "key": "positionTag",
+                  "value": "Hero — Slot 2",
+                  "type": "text",
+                  "uuid": "190b4d47-38ad-4e51-a6be-984296aabc74"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-07-01",
+                  "type": "text",
+                  "uuid": "c1eff8dc-cf74-4e1e-b653-24c52c441ab4"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-07-31",
+                  "type": "text",
+                  "uuid": "94017811-d105-413a-a45d-6f3798e1391f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/banners/create",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "banners",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/cms",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/cms",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "cms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/banners/toggle/6a66dd52b35e43bb8f35c281",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1bvs}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/banners/toggle/6a66dd52b35e43bb8f35c281",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "banners",
+                "toggle",
+                "6a66dd52b35e43bb8f35c281"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/banners/update/6a66dd52b35e43bb8f35c281",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1bvs}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "434a835b-69a9-48e1-a892-c9225dedbcdd",
+                  "src": "/C:/Users/subha/Downloads/shirt-3.webp"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-07-01",
+                  "type": "text",
+                  "uuid": "051ec9b9-8807-4c24-88a3-1e74f07f93d9"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-07-01",
+                  "type": "text",
+                  "uuid": "aa0da3b7-c888-4562-81c5-bc30e235b092"
+                },
+                {
+                  "key": "positionTag",
+                  "value": "Sidebar — Shop Page",
+                  "type": "text",
+                  "uuid": "49f9d5f1-3289-44e5-9171-f1ed368db678"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/banners/update/6a66dd52b35e43bb8f35c281",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "banners",
+                "update",
+                "6a66dd52b35e43bb8f35c281"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/banners/delete/6a66dd52b35e43bb8f35c281",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/banners/delete/6a66dd52b35e43bb8f35c281",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "banners",
+                "delete",
+                "6a66dd52b35e43bb8f35c281"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-DELIVARY-MANG",
+      "item": [
+        {
+          "name": "ADMIN-STUFF",
+          "item": [
+            {
+              "name": "http://localhost:3008/api/staff/login",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"phone\": \"01712345678\",\r\n  \"staffId\": \"STAFF101\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/api/staff/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "api",
+                    "staff",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "http://localhost:3008/admin/delivery-staff",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1de7}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3008/admin/delivery-staff",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "delivery-staff"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/deliveries/assign",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{supabase_service_role_api_key_1de7}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"orderId\": \"64a7f2b1c9e4a1234567890a\",\r\n  \"staffId\": \"64a7f2b1c9e4a1234567890b\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/deliveries/assign",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "deliveries",
+                "assign"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/deliveries/dispatch/",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/deliveries/dispatch/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "deliveries",
+                "dispatch",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:3008/admin/deliveries/reschedule/",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/admin/deliveries/reschedule/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "admin",
+                "deliveries",
+                "reschedule",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-SETTING",
+      "item": [
+        {
+          "name": "ADMIN_SHIPPING",
+          "item": [
+            {
+              "name": "http://localhost:3008/admin/settings/shipping/add",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0tpx}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"zoneName\": \"South India Zone\",\r\n  \"coveredAreas\": \"Bangalore, Chennai, Hyderabad\",\r\n  \"deliveryCharge\": 49,\r\n  \"freeDeliveryAbove\": 499,\r\n  \"minDays\": 2,\r\n  \"maxDays\": 5,\r\n  \"codType\": \"Available\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/settings/shipping/add",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "settings",
+                    "shipping",
+                    "add"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/settings/shipping/update/6a6a20a22a4f506b618618dc",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0tpx}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"zoneName\": \"South India Zone\",\r\n  \"coveredAreas\": \"Bangalore, Chennai, Hyderabad, Kochi\",\r\n  \"deliveryCharge\": 59,\r\n  \"freeDeliveryAbove\": 599,\r\n  \"minDays\": 3,\r\n  \"maxDays\": 6,\r\n  \"codType\": \"Limited\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/settings/shipping/update/6a6a20a22a4f506b618618dc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "settings",
+                    "shipping",
+                    "update",
+                    "6a6a20a22a4f506b618618dc"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "ADMIN_TAX",
+          "item": [
+            {
+              "name": "http://localhost:3008/admin/settings/tax/add",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0tpx}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"category\": \"Electronics & Gadgets\",\r\n  \"taxRate\": \"18%\",\r\n  \"hsnCode\": \"8517\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/settings/tax/add",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "settings",
+                    "tax",
+                    "add"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/settings/tax/update/6a61f42cfd75600ea679a828",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_0tpx}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/settings/tax/update/6a61f42cfd75600ea679a828",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "settings",
+                    "tax",
+                    "update",
+                    "6a61f42cfd75600ea679a828"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/admin/settings/marquee/add",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{supabase_service_role_api_key_14h9}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"text\": \"📦 All orders placed before 4 PM will be shipped <b>same day</b> · Support: <b>support@yourstore.com</b>\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/admin/settings/marquee/add",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "admin",
+                    "settings",
+                    "marquee",
+                    "add"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LANDING(SUBCRIBE)",
+      "item": [
+        {
+          "name": "http://localhost:3008/api/subscribe",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{json_web_token_0a63}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"sm825560@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3008/api/subscribe",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3008",
+              "path": [
+                "api",
+                "subscribe"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CUSTOMAR",
+      "item": [
+        {
+          "name": "ADDRESS",
+          "item": [
+            {
+              "name": "http://localhost:3008/account/address/add",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{json_web_token_1byb}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Home\",\r\n  \"fullName\": \"John Doe\",\r\n  \"phone\": \"9876543210\",\r\n  \"zipCode\": \"123456\",\r\n  \"street\": \"123 Main Street, Near Park\",\r\n  \"city\": \"Kolkata\",\r\n  \"state\": \"West Bengal\",\r\n  \"isDefault\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/account/address/add",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "account",
+                    "address",
+                    "add"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/account/address/edit/6a71696efd3e4e9c1a38b7ae",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{json_web_token_0je9}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Home\",\r\n  \"fullName\": \"John Doe\",\r\n  \"phone\": \"9876543210\",\r\n  \"zipCode\": \"123456\",\r\n  \"street\": \"123 Main Street, Near Park\",\r\n  \"city\": \"Mumbai\",\r\n  \"state\": \"West Bengal\",\r\n  \"isDefault\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3008/account/address/edit/6a71696efd3e4e9c1a38b7ae",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "account",
+                    "address",
+                    "edit",
+                    "6a71696efd3e4e9c1a38b7ae"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "http://localhost:3008/account/address/delete/6a71696efd3e4e9c1a38b7ae",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:3008/account/address/delete/6a71696efd3e4e9c1a38b7ae",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3008",
+                  "path": [
+                    "account",
+                    "address",
+                    "delete",
+                    "6a71696efd3e4e9c1a38b7ae"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_08ye",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_08ye",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0afs",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0ja7",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0qoi",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0tro",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0a6y",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_13wz",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_1811",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_15w5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ogk",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0it0",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0hgp",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0h1a",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_11ff",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_1bvs",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0du9",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0za0",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0mi4",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_1de7",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0tpx",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_14h9",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0a63",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1byb",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0je9",
+      "secret": true
+    }
+  ]
+}

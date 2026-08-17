@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title || 'ShopKart — My Reviews' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A33; --navy-3:#1C3560; --gold:#C99A3E; --coral:#E85D4E; --sage:#3E8E6F;
+    --paper:#FAFAF9; --paper-2:#F1F0EC; --text:#151A23; --text-soft:#5C6572;
+    --line:#E4E2DB; --white:#FFFFFF; --shadow-sm:0 2px 8px rgba(11,26,51,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Inter',sans-serif; background:var(--paper); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Sora',sans-serif; letter-spacing:-0.02em; }
+  a{ text-decoration:none; color:inherit; }
+  .wrap{ max-width:1300px; margin:0 auto; padding:0 44px; }
+
+  header{ background:var(--white); position:sticky; top:0; z-index:50; box-shadow:var(--shadow-sm); }
+  .topbar{ background:var(--navy); color:#B9C4D6; font-size:12px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:36px; }
+  .logo{ font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy); }
+  .logo span{ color:var(--coral); }
+  .search-bar{ flex:1; max-width:540px; display:flex; align-items:center; border:1.5px solid var(--line); border-radius:10px; padding:0 6px 0 16px; height:44px; background:var(--paper-2); }
+  .search-bar input{ border:none; outline:none; background:transparent; flex:1; font-size:14px; }
+  .search-bar button{ background:var(--navy); color:#fff; border:none; height:33px; padding:0 16px; border-radius:7px; font-weight:600; font-size:13px; cursor:pointer; }
+  .nav-actions{ display:flex; align-items:center; gap:28px; }
+  .nav-icon{ display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--text-soft); font-weight:600; cursor:pointer; position:relative;}
+  .nav-icon.current{ color:var(--navy); }
+  .nav-icon .badge{ position:absolute; top:-4px; right:-11px; background:var(--coral); color:#fff; font-size:9.5px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  .page-head{ padding:30px 0 24px; border-bottom:1px solid var(--line); background:#fff; }
+  .crumb{ font-size:12.5px; color:var(--text-soft); margin-bottom:10px; }
+  .crumb span{ color:var(--navy); font-weight:600; }
+  .page-head h1{ font-size:27px; color:var(--navy); }
+
+  .acc-layout{ display:grid; grid-template-columns:270px 1fr; gap:32px; padding:32px 0 80px; }
+  .profile-card{ background:linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%); border-radius:16px; padding:26px 22px; color:#fff; margin-bottom:18px; position:relative; overflow:hidden;}
+  .profile-card::before{ content:''; position:absolute; top:-30%; right:-20%; width:160px; height:160px; border-radius:50%; background:rgba(201,154,62,0.18); }
+  .profile-avatar{ width:56px; height:56px; border-radius:50%; background:var(--gold); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:19px; margin-bottom:14px; position:relative; z-index:2;}
+  .profile-card h3{ font-size:17px; margin-bottom:4px; position:relative; z-index:2;}
+  .profile-card span{ font-size:12px; color:#AAB8CC; position:relative; z-index:2;}
+  .acc-nav{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px; }
+  .acc-nav-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--text-soft); cursor:pointer; margin-bottom:2px;}
+  .acc-nav-item .ic{ width:18px; text-align:center; }
+  .acc-nav-item.active{ background:var(--navy); color:#fff; }
+  .acc-nav-item .count{ margin-left:auto; background:var(--paper-2); color:var(--navy); font-size:10.5px; padding:2px 8px; border-radius:20px; font-weight:700;}
+  .acc-nav-item.active .count{ background:rgba(255,255,255,0.15); color:#fff; }
+  .acc-nav-item.danger{ color:var(--coral); }
+ /* account dropdown preview attached under the Account icon */
+      .acc-dropdown {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow-md);
+        width: 230px;
+        padding: 8px;
+        z-index: 60;
+      }
+      .nav-icon:hover .acc-dropdown {
+        display: block;
+      }
+      .acc-dd-head {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 6px;
+      }
+      .acc-dd-head b {
+        font-size: 13.5px;
+        display: block;
+        color: var(--navy);
+      }
+      .acc-dd-head span {
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+      .acc-dd-item {
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-soft);
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .acc-dd-item:hover {
+        background: var(--paper-2);
+        color: var(--navy);
+      }
+      .acc-dd-item.danger {
+        color: var(--coral);
+      }
+
+  .review-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+  .rc-top{ display:flex; gap:14px; margin-bottom:14px; }
+  .rc-thumb{ width:52px; height:52px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; overflow:hidden;}
+  .rc-info{ flex:1; }
+  .rc-info b{ font-size:14px; display:block; color:var(--navy); margin-bottom:3px;}
+  .rc-info span{ font-size:11.5px; color:var(--text-soft); }
+  .rc-status{ font-size:10.5px; font-weight:700; padding:5px 11px; border-radius:20px; height:fit-content;}
+  .rc-status.approved{ background:#E6F5EE; color:var(--sage); }
+  .rc-status.pending{ background:#FBF1E3; color:var(--gold); }
+  .rc-stars{ color:var(--gold); font-size:13px; margin-bottom:10px; }
+  .rc-text{ font-size:13.5px; color:var(--text-soft); margin-bottom:16px; line-height:1.6;}
+  .rc-actions{ display:flex; gap:10px; padding-top:14px; border-top:1px solid var(--paper-2);}
+  .rc-actions span{ font-size:12.5px; font-weight:700; color:var(--navy); cursor:pointer; }
+  .rc-actions span.danger{ color:var(--coral); }
+
+  footer{ background:var(--navy); color:#AAB8CC; padding:36px 0; text-align:center; font-size:12.5px;}
+  @media(max-width:1000px){ .acc-layout{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+ <header>
+      <div class="topbar">
+        <div class="wrap">
+          <span
+            >Free delivery on orders above ₹499 · Track your order anytime</span
+          >
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="nav">
+          <a href="/" class="logo">Shop<span>Kart</span></a>
+
+          <form action="/products/shop" method="GET" class="search-bar">
+            <input
+              type="text"
+              name="search"
+              placeholder="Search for products, brands and categories"
+              value="<%= typeof query !== 'undefined' && query.search ? query.search : '' %>"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="nav-actions">
+            <!-- Wishlist -->
+            <a href="/wishlist" class="nav-icon">
+              <span style="font-size: 18px">♡</span>
+              <span>Wishlist</span>
+              <% if (typeof wishlistCount !== 'undefined' && wishlistCount > 0)
+              { %>
+              <span class="badge"><%= wishlistCount %></span>
+              <% } %>
+            </a>
+
+            <!-- User Account / Profile with Dropdown -->
+            <div class="nav-icon" style="position: relative">
+              <% if (locals.user && user) { %>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  text-align: center;
+                "
+              >
+                <img
+                  src="<%= user.avatar || '/uploads/default-avatar.png' %>"
+                  alt="User"
+                  width="34"
+                  height="34"
+                  style="
+                    object-fit: cover;
+                    border-radius: 50%;
+                    border: 1px solid #ddd;
+                    margin-bottom: 2px;
+                  "
+                />
+                <span
+                  ><%= user.name ? user.name.split(' ')[0] : 'Account' %></span
+                >
+              </div>
+
+              <div class="acc-dropdown">
+                <div class="acc-dd-head">
+                  <b><%= user.name %></b>
+                  <span><%= user.email %></span>
+                </div>
+                <a href="/account" class="acc-dd-item">📋 My Account</a>
+                <a href="/account/orders" class="acc-dd-item">📦 My Orders</a>
+                <a href="/wishlist" class="acc-dd-item">♡ Wishlist</a>
+                <a href="/account/addresses" class="acc-dd-item"
+                  >📍 Addresses</a
+                >
+                <a href="/logout" class="acc-dd-item danger">↩ Logout</a>
+              </div>
+              <% } else { %>
+              <a href="/login" class="nav-icon" style="text-decoration: none">
+                <span style="font-size: 18px; margin-bottom: 2px">👤</span>
+                <div style="display: flex; gap: 4px; align-items: center">
+                  <span>Login</span>
+                </div>
+              </a>
+              <% } %>
+            </div>
+
+            <!-- Cart -->
+            <a href="/cart" class="nav-icon">
+              <span style="font-size: 18px">🛒</span>
+              <span>Cart</span>
+              <% if (typeof cartCount !== 'undefined' && cartCount > 0) { %>
+              <span class="badge"><%= cartCount %></span>
+              <% } %>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb">Home / Account / <span>My Reviews</span></div>
+    <h1>My Reviews</h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="acc-layout">
+     <aside>
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <% if (user && user.name) { %> <%= user.name.split(' ').map(n =>
+              n[0]).join('').toUpperCase().substring(0,2) %> <% } else { %> SK
+              <% } %>
+            </div>
+            <h3><%= user ? user.name : 'User' %></h3>
+            <span><%= user ? user.email : '' %></span>
+            <div class="profile-badge">⭐ Gold Member</div>
+          </div>
+
+          <div class="acc-nav">
+            <a href="/account" class="acc-nav-item"
+              ><span class="ic">📋</span> Account Overview</a
+            >
+            <a href="/orders/my-orders" class="acc-nav-item"
+              ><span class="ic">📦</span> My Orders
+              <span class="count"></a
+            >
+            <a href="/wishlist" class="acc-nav-item"
+              ><span class="ic">♡</span> Wishlist
+              </a
+            >
+            <a href="/account/addresses" class="acc-nav-item"
+              ><span class="ic">📍</span> Saved Addresses
+             </a
+            >
+            <a href="/account/coupons" class="acc-nav-item">
+              <span class="ic">🎟</span> My Coupons
+              
+            </a>
+            <a href="/reviews/account/reviews" class="acc-nav-item active">
+  <span class="ic">⭐</span> My Reviews 
+  <span class="count"><%= reviews.length %></span>
+</a>
+            <a href="/account/profile" class="acc-nav-item"
+              ><span class="ic">🔒</span> Change-Profile</a
+            >
+            <a href="/logout" class="acc-nav-item danger"
+              ><span class="ic">↩</span> Logout</a
+            >
+          </div>
+        </aside>
+
+    <div>
+      <!-- ডাইনামিক রিভিউ লিস্ট লুপ -->
+      <% if (reviews && reviews.length > 0) { %>
+        <% reviews.forEach(review => { %>
+          <div class="review-card">
+            <div class="rc-top">
+              <div class="rc-thumb" style="background:#F5EBDA;">
+                <% if (review.productId && review.productId.images && review.productId.images.length > 0) { %>
+                  <img src="<%= review.productId.images[0] %>" alt="Product" style="width:100%; height:100%; object-fit:cover;">
+                <% } else { %>
+                  📦
+                <% } %>
+              </div>
+              <div class="rc-info">
+                <b><%= review.productId ? review.productId.name : 'Product Unavailable' %></b>
+                <span>Reviewed on <%= new Date(review.createdAt).toLocaleDateString() %></span>
+              </div>
+              
+              <!-- স্ট্যাটাস ব্যাজ ডাইনামিক -->
+              <% if (review.isApproved) { %>
+                <span class="rc-status approved">Published</span>
+              <% } else { %>
+                <span class="rc-status pending">Pending Approval</span>
+              <% } %>
+            </div>
+
+            <!-- স্টার রেটিং ডাইনামিক -->
+            <div class="rc-stars">
+              <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %>
+            </div>
+
+            <% if (review.title) { %>
+              <div style="font-weight:600; font-size:14px; margin-bottom:4px;"><%= review.title %></div>
+            <% } %>
+
+            <div class="rc-text">"<%= review.comment %>"</div>
+
+            <div class="rc-actions">
+              <span class="danger" onclick="deleteReview('<%= review._id %>')">🗑 Delete</span>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div style="background:#fff; border:1px solid var(--line); border-radius:16px; padding:40px; text-align:center;">
+          <p style="color:var(--text-soft); font-size:14px;">You haven't written any reviews yet.</p>
+        </div>
+      <% } %>
+
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">© 2026 ShopKart. All rights reserved.</div></footer>
+<script>
+  async function deleteReview(reviewId) {
+    if (confirm("Are you sure you want to delete this review?")) {
+      try {
+        const response = await fetch(`/reviews/delete/${reviewId}`, {
+          method: 'DELETE',
+          headers: { 'Accept': 'application/json' }
+        });
+        const data = await response.json();
+        if (data.success) {
+          alert(data.message);
+          location.reload();
+        } else {
+          alert(data.message || "Failed to delete");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Something went wrong!");
+      }
+    }
+  }
+
+     // User Profile Dropdown Toggle
+      function toggleUserDropdown(event) {
+        event.stopPropagation();
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu)
+          menu.style.display =
+            menu.style.display === "block" ? "none" : "block";
+      }
+
+      window.addEventListener("click", () => {
+        const menu = document.getElementById("userDropdownMenu");
+        if (menu) menu.style.display = "none";
+      });
+
+      // Toast notification helper
+      function showToast(message, type = "success") {
+        Toastify({
+          text: message,
+          duration: 3000,
+          close: true,
+          gravity: "top",
+          position: "right",
+          backgroundColor: type === "success" ? "#3E8E6F" : "#E85D4E",
+          stopOnFocus: true,
+        }).showToast();
+      }
+
+      // Wishlist Toggle
+      function toggleWishlist(productId) {
+        fetch("/wishlist/toggle", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message, "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast("Please login first to use wishlist!", "error");
+              setTimeout(() => (location.href = "/login"), 1000);
+            }
+          })
+          .catch((err) => console.error(err));
+      }
+
+      // Add to Cart via AJAX with Toastify
+      function addToCart(productId) {
+        fetch("/cart/add", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ productId, quantity: 1 }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast(data.message || "Product added to cart!", "success");
+              setTimeout(() => location.reload(), 1000);
+            } else {
+              showToast(data.message || "Please login first!", "error");
+              if (
+                data.message &&
+                data.message.toLowerCase().includes("login")
+              ) {
+                setTimeout(() => (location.href = "/login"), 1000);
+              }
+            }
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Something went wrong!", "error");
+          });
+      }
+</script>
+</body>
+</html>

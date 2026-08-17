@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Profile - Delivery Portal</title>
+  
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <style>
+    :root {
+      --primary: #3E8E6F;
+      --primary-dark: #2F6D54;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #333333;
+      --text-soft: #666666;
+      --border-color: #E2E8F0;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; }
+
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-main); text-decoration: none; }
+    .logo span { color: var(--primary); }
+
+    .wrap {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* Profile Grid Layout */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    /* Left Card: Info */
+    .profile-card-left {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .staff-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .staff-role {
+      display: inline-block;
+      background: #D1FAE5;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .stats-box {
+      width: 100%;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .stat-item span:last-child {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Right Card: Form */
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-save:hover {
+      background: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-flex">
+    <a class="logo" href="/staff/dashboard">Delivery<span>Portal</span></a>
+    <a href="/staff/dashboard" style="font-size:13px; font-weight:600; color:var(--text-soft); text-decoration:none;">← Back to Dashboard</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page-title">My Profile</h1>
+  <p class="page-sub">Manage your personal information and view your delivery statistics.</p>
+
+  <div class="profile-grid">
+    
+    <!-- Left Column: Profile Card -->
+    <div class="card profile-card-left">
+      <img src="<%= staff.avatar || '/uploads/default-avatar.png' %>" alt="Staff Avatar" class="avatar-box">
+      <div class="staff-name"><%= staff.name %></div>
+      <div class="staff-role"><%= staff.role %></div>
+      <div style="font-size: 13px; color: var(--text-soft); margin-bottom: 10px;"><%= staff.email %></div>
+
+      <div class="stats-box">
+        <div class="stat-item">
+          <span>Assigned Orders:</span>
+          <span><%= stats.assignedCount %></span>
+        </div>
+        <div class="stat-item">
+          <span>Delivered:</span>
+          <span style="color: #065F46;"><%= stats.deliveredCount %></span>
+        </div>
+        <div class="stat-item">
+          <span>Failed / Returns:</span>
+          <span style="color: #DC2626;"><%= stats.failedCount %></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Edit Profile Form -->
+    <div class="card">
+      <h3 style="font-size: 16px; margin-bottom: 20px; font-weight: 700;">Edit Profile Information</h3>
+      
+      <form action="/staff/profile/update" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control" value="<%= staff.name %>" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address (Read-only)</label>
+          <input type="email" class="form-control" value="<%= staff.email %>" disabled style="background: #E9ECEF; cursor: not-allowed;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="text" name="phone" class="form-control" value="<%= staff.phone || '' %>" placeholder="Enter phone number">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Update Avatar / Profile Picture</label>
+          <input type="file" name="avatar" class="form-control" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn-save">Save Changes</button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script>
+  // ব্যাকএন্ড থেকে যদি flash মেসেজ আসে, তবে সেগুলো Toastify দিয়ে দেখানোর জন্য
+  <% if (locals.success_msg && success_msg.length > 0) { %>
+    Toastify({
+      text: "<%= success_msg %>",
+      duration: 3000,
+      gravity: "top", 
+      position: "right", 
+      backgroundColor: "#10B981", // Success Green
+      stopOnFocus: true
+    }).showToast();
+  <% } %>
+
+  <% if (locals.error_msg && error_msg.length > 0) { %>
+    Toastify({
+      text: "<%= error_msg %>",
+      duration: 3000,
+      gravity: "top", 
+      position: "right", 
+      backgroundColor: "#EF4444", // Error Red
+      stopOnFocus: true
+    }).showToast();
+  <% } %>
+</script>
+
+</body>
+</html>
